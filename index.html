@@ -800,7 +800,7 @@
                 `).join('');
             }
 
-            // ==================== TAB 1 RENDER: STAFF & PAYROLL ====================
+                       // ==================== TAB 1 RENDER: STAFF & PAYROLL ====================
             function renderStaffAndPayroll() {
                 const role = state.currentRole;
                 const canManage = role === 'owner' || role === 'manager';
@@ -1458,7 +1458,7 @@
                 `);
             }
 
-                       // 7. Staff Request Shift Change Modal (Staff Mode)
+            // 7. Staff Request Shift Change Modal (Staff Mode)
             function showStaffRequestShiftModal() {
                 const st = findStaff(state.activeStaffId);
                 if (!st) return;
@@ -2543,6 +2543,16 @@
             };
 
             // ---- Đồng bộ nhiều máy ----
+            // Firebase Realtime Database: URL kết thúc .json, dữ liệu bọc thành chuỗi (Firebase xóa mảng rỗng nên không lưu thẳng object)
+            const isFb = () => /firebaseio\.com|firebasedatabase\.app/.test(syncCfg.endpoint || '');
+            function syncUrl(put) {
+                let u = (syncCfg.endpoint || '').trim();
+                if (isFb()) {
+                    if (u.indexOf('.json') === -1) u = u.replace(/\/+$/, '') + '.json';
+                    if (put) u += (u.indexOf('?') === -1 ? '?' : '&') + 'print=silent';
+                }
+                return u;
+            }
             function syncHeaders() {
                 const h = { 'Content-Type': 'application/json' };
                 if (syncCfg.token) h.Authorization = 'Bearer ' + syncCfg.token;
@@ -2561,7 +2571,7 @@
             async function pushSync(silent) {
                 if (!syncCfg.endpoint) { showToast('Chưa nhập địa chỉ Sync Endpoint.', 'warning'); return; }
                 try {
-                    const r = await fetch(syncCfg.endpoint, { method: 'PUT', headers: syncHeaders(), body: JSON.stringify(syncPayload()) });
+                    const r = await fetch(syncUrl(true), { method: 'PUT', headers: syncHeaders(), body: isFb() ? JSON.stringify(JSON.stringify(syncPayload())) : JSON.stringify(syncPayload()) });
                     if (!r.ok) throw new Error('HTTP ' + r.status);
                     syncCfg.last = nowFormatted(); saveSyncCfg();
                     if (!silent) { showToast('Đã đẩy dữ liệu lên máy chủ đồng bộ.', 'success'); renderSettings(); }
@@ -2570,9 +2580,11 @@
             async function pullSync(onlyNewer) {
                 if (!syncCfg.endpoint) { showToast('Chưa nhập địa chỉ Sync Endpoint.', 'warning'); return; }
                 try {
-                    const r = await fetch(syncCfg.endpoint, { headers: syncHeaders() });
+                    const r = await fetch(syncUrl(false), { headers: syncHeaders() });
                     if (!r.ok) throw new Error('HTTP ' + r.status);
-                    const remote = await r.json();
+                    let remote = await r.json();
+                    if (typeof remote === 'string') { try { remote = JSON.parse(remote); } catch (err) {} }
+                    if (!remote || typeof remote !== 'object') throw new Error('Chưa có dữ liệu trên máy chủ');
                     if (onlyNewer && (remote.updatedAt || 0) <= (state.updatedAt || 0)) return;
                     if (applyRemote(remote)) { syncCfg.last = nowFormatted(); saveSyncCfg(); }
                 } catch (err) { showToast('Tải dữ liệu lỗi: ' + err.message, 'error'); }
