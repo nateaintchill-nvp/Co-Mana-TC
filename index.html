@@ -163,23 +163,23 @@
             <!-- 5 Main Navigation Tabs -->
             <nav class="flex items-center gap-2 overflow-x-auto pt-3 mt-2 border-t border-core-border/60" id="mainNavTabs">
                 <button type="button" data-tab="staff" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-id-card-clip"></i> 1. Nhân Viên & Lương
+                    <i class="fa-solid fa-id-card-clip"></i> Nhân viên
                 </button>
                 <button type="button" data-tab="schedule" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-calendar-week"></i> 2. Lịch Tuần & Giờ Mở Quán
+                    <i class="fa-solid fa-calendar-week"></i> Lịch & ca làm
                 </button>
                 <button type="button" data-tab="events" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-martini-glass-citrus"></i> 3. Sự Kiện / Event
+                    <i class="fa-solid fa-martini-glass-citrus"></i> Sự kiện
                 </button>
                 <button type="button" data-tab="pending" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-stamp"></i> 4. Duyệt Yêu Cầu / Pending
+                    <i class="fa-solid fa-stamp"></i> Chờ duyệt
                     <span id="badgePendingTab" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-core-amber text-core-cream">0</span>
                 </button>
                 <button type="button" data-tab="history" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-clock-rotate-left"></i> 5. Lịch Sử & Restore
+                    <i class="fa-solid fa-clock-rotate-left"></i> Lịch sử
                 </button>
             <button type="button" data-tab="settings" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-gear"></i> 6. Cài Đặt
+                    <i class="fa-solid fa-gear"></i> Cài đặt
                 </button>
             </nav>
         </div>
@@ -2607,6 +2607,65 @@
                 'Ghi đè dữ liệu máy này bằng dữ liệu từ máy chủ?': 'Overwrite this device’s data with data from the server?', 'Gửi yêu cầu xóa liên hệ này cho Chủ quán duyệt?': 'Send a request to delete this contact for Owner approval?', 'Gửi yêu cầu xóa mã QR này cho Chủ quán duyệt?': 'Send a request to delete this QR code for Owner approval?',
                 'Manager đã duyệt': 'Manager approved', 'chưa có': 'none'
             };
+            Object.assign(EN, {
+                'Nhân viên': 'Staff', 'Lịch & ca làm': 'Schedule & Shifts', 'Sự kiện': 'Events', 'Chờ duyệt': 'Pending', 'Lịch sử': 'History', 'Cài đặt': 'Settings',
+                'Biệt danh': 'Nickname', 'Gmail đăng nhập': 'Sign-in Gmail', 'Liên kết thẻ nhân viên': 'Linked staff card', 'Lưu hồ sơ': 'Save profile', 'Đã lưu hồ sơ.': 'Profile saved.',
+                'Đã lưu thông tin liên hệ.': 'Contact info saved.', 'Đã lưu mã QR.': 'QR code saved.', 'Phải còn ít nhất một Chủ Quán.': 'At least one Owner must remain.',
+                'Sửa thông tin liên hệ': 'Edit contact info', 'Sửa mã QR': 'Edit QR code', 'Liên hệ': 'Contacts', 'Mã QR thanh toán': 'Payment QR codes', 'Thêm liên hệ': 'Add contact',
+                'Xóa liên hệ này?': 'Delete this contact?', 'Xóa mã QR này?': 'Delete this QR code?',
+                'Vinyl Night Mở Rộng': 'Extended Vinyl Night',
+                'Đề xuất mở rộng giờ Thứ 5: 8PM - 2AM (Vinyl Night)': 'Propose extending Thursday hours: 8PM - 2AM (Vinyl Night)',
+                'Thay đổi khung giờ Thứ 5 từ 8PM - 0AM sang 8PM - 2AM để tổ chức đêm nhạc đĩa than.': 'Change Thursday hours from 8PM - 12AM to 8PM - 2AM to host a vinyl night.',
+                'Manager đã cập nhật lịch phân ca tuần': 'Manager updated the weekly roster',
+                'Phân bổ đủ nhân sự cho khung giờ 8PM - 0AM (T2-T5) và tăng cường Ca Đêm 8PM - 2AM (T6-CN).': 'Full staffing for the 8PM - 12AM slot (Mon-Thu) with extra staff for the 8PM - 2AM Late Shift (Fri-Sun).',
+                'Áp dụng khung giờ chuẩn (T2-T5: 8PM-0AM | T6-CN: 8PM-2AM)': 'Applied standard hours (Mon-Thu: 8PM-12AM | Fri-Sun: 8PM-2AM)',
+                'Thiết lập lịch phân ca cho 4 nhân viên chính thức của THE CORE.': 'Set up the shift roster for the 4 official THE CORE staff.',
+                'Mốc khởi tạo vận hành đầu tháng 12/2026': 'Operations baseline at the start of December 2026',
+                'Khung giờ đồng nhất 8PM - 0AM tất cả các ngày trong tuần.': 'Uniform 8PM - 12AM hours on every day of the week.',
+                'Chơi trọn bộ đĩa than Frankie Carle & Chet Baker. Phục vụ thực đơn Negroni ủ gỗ sồi.': 'Play full vinyl sets by Frankie Carle & Chet Baker. Serving an oak-aged Negroni menu.',
+                'Giao lưu pha chế 4 món cocktail độc quyền. Giới hạn 30 khách đặt bàn trước.': 'Meet-and-mix session with 4 exclusive cocktails. Limited to 30 guests with advance booking.',
+                'Đêm nhạc mộc dưới ánh đèn vàng tungsten.': 'An acoustic night under warm tungsten lighting.'
+            });
+            const VIX = {
+                'Hàng Đợi Phê Duyệt (Pending Approval Queue)': 'Hàng chờ phê duyệt', 'SPECIAL NIGHTS & VINYL SESSIONS': 'ĐÊM ĐẶC BIỆT & ĐÊM ĐĨA THAN',
+                'Standard Lounge': 'Lounge thường nhật', 'Acoustic & Vinyl': 'Acoustic & đĩa than', 'Classic Cocktails': 'Cocktail cổ điển', 'Peak / Vinyl Night': 'Cao điểm / Đêm đĩa than', 'Late Night Chill': 'Thư giãn đêm muộn', 'Vinyl Night Mở Rộng': 'Đêm đĩa than mở rộng',
+                'Vinyl Jazz & Negroni Night': 'Đêm Jazz đĩa than & Negroni', 'Guest Bartender: Saigon Speakeasy': 'Bartender khách mời: Saigon Speakeasy', 'Acoustic Midnight Session': 'Đêm Acoustic nửa đêm',
+                'Classic Jazz & Analog Vinyl': 'Jazz cổ điển & đĩa than analog', 'Soul, Funk & Signature Mixology': 'Soul, Funk & pha chế đặc trưng', 'Unplugged Guitar & Warm Whisky': 'Guitar mộc & whisky ấm',
+                'Head Bartender': 'Trưởng bartender', 'Floor Host': 'Tiếp đón sảnh', 'Vinyl Selector & Barback': 'Chọn đĩa & phụ bar'
+            };
+            const VIPH = [
+                ['Gửi Pending Chủ Quán', 'Gửi Chủ Quán duyệt'], ['Gửi Yêu Cầu Pending', 'Gửi yêu cầu chờ duyệt'], ['Đang Pending Chủ Quán', 'Đang chờ Chủ Quán duyệt'], ['Chờ Chủ quán duyệt Pending!', 'Chờ Chủ quán duyệt!'],
+                ['Pending chờ Chủ quán duyệt', 'chờ Chủ quán duyệt'], ['Pending qua Manager & Chủ quán', 'chờ Quản lý & Chủ quán duyệt'], ['Trạng thái: Pending cần cả', 'Trạng thái: cần cả'], ['lệnh Pending', 'yêu cầu chờ duyệt'],
+                ['Guest Bartender Takeover', 'đêm bartender khách mời'], ['Vibe / Nhạc', 'Phong cách / Nhạc'], ['Chủ đề / Music Vibe', 'Chủ đề / Phong cách nhạc'], ['Ghi chú chương trình & Checklist', 'Ghi chú chương trình & việc cần chuẩn bị'],
+                ['thẻ VIP Pass', 'thẻ VIP'], ['Token / API key (nếu có)', 'Mã truy cập / khóa API (nếu có)'], ['Token (nếu có)', 'Mã truy cập (nếu có)'], ['địa chỉ Sync Endpoint', 'địa chỉ đồng bộ'],
+                ['Sync Endpoint', 'Địa chỉ đồng bộ'], ['Google Sign-In', 'Đăng nhập Google'], ['thưởng/tips', 'thưởng/tiền boa'], ['Nickname', 'Biệt danh'], ['nickname', 'biệt danh'], ['Token', 'Mã truy cập']
+            ].sort((a, b) => b[0].length - a[0].length);
+            const VIRX = [[/\bPending\b/g, 'chờ duyệt'], [/\bRestore\b/g, 'Khôi phục'], [/\brestore\b/g, 'khôi phục'], [/\bEvents?\b/g, 'sự kiện'], [/\bMANAGER\b/g, 'QUẢN LÝ'], [/\bManager\b/g, 'Quản lý'], [/\bNV\b/g, 'nhân viên'], [/\bVD:/g, 'Ví dụ:']];
+            const TIMERE = /\b(\d{1,2})(AM|PM)\b/g;
+            const MORE_PH = [
+                ['Đề xuất xóa thẻ nhân viên:', 'Propose deleting staff card:'], ['Xóa hồ sơ và gỡ toàn bộ lịch phân ca của', 'Delete the profile and remove all shift assignments of'], ['Đề xuất bớt khung ca:', 'Propose removing shift:'],
+                ['Gỡ bỏ khung ca', 'Remove shift'], ['khỏi lịch tuần.', 'from the weekly roster.'], ['Đề xuất xóa sự kiện:', 'Propose deleting event:'], ['Xóa chương trình', 'Delete program'],
+                ['Đề xuất Restore dữ liệu về mốc', 'Propose restoring data to checkpoint'], ['Khôi phục trạng thái hệ thống về mốc:', 'Restore the system to checkpoint:'], ['Đề xuất sửa thẻ nhân viên:', 'Propose editing staff card:'],
+                ['Cập nhật thông tin chương trình', 'Update program details'], ['Cập nhật khung ca thành', 'Update the shift to'], ['Cập nhật lịch phân ca tuần.', 'Updated the weekly roster.'], ['Cập nhật thời gian ca.', 'Updated shift times.'], ['Cập nhật:', 'Update:'],
+                ['Đề xuất cấp thẻ nhân viên mới:', 'Propose issuing a new staff card:'], ['Thêm nhân sự', 'Add staff member'], ['Đề xuất đổi giờ mở quán', 'Propose changing opening hours for'], ['Đổi khung giờ', 'Change hours for'],
+                ['Đề xuất sửa khung ca:', 'Propose editing shift:'], ['Đề xuất thêm khung ca mới:', 'Propose adding a new shift:'], ['Bổ sung khung ca', 'Add shift'], ['vào bảng phân ca tuần.', 'to the weekly roster.'], ['Bổ sung ca vào lịch tuần.', 'Added the shift to the weekly roster.'],
+                ['Đề xuất sự kiện mới:', 'Propose new event:'], ['Đề xuất sửa sự kiện:', 'Propose editing event:'], ['Tổ chức', 'Host'], ['Xin thêm', 'Request to add'], ['Xin hủy', 'Request to cancel'], ['ca của', 'shift of'], ['Lý do:', 'Reason:'],
+                ['Duyệt thêm nhân viên:', 'Approved adding staff:'], ['Duyệt sửa thẻ NV:', 'Approved editing staff card:'], ['Duyệt xóa thẻ NV:', 'Approved deleting staff card:'], ['Duyệt đổi giờ mở quán:', 'Approved opening hours change:'],
+                ['Duyệt thêm khung ca:', 'Approved adding shift:'], ['Duyệt sửa khung ca:', 'Approved editing shift:'], ['Duyệt bớt khung ca:', 'Approved removing shift:'], ['Duyệt yêu cầu ca của NV:', 'Approved staff shift request:'],
+                ['Duyệt tạo sự kiện:', 'Approved creating event:'], ['Duyệt sửa sự kiện:', 'Approved editing event:'], ['Duyệt xóa sự kiện:', 'Approved deleting event:'], ['Duyệt Restore dữ liệu về mốc', 'Approved restoring data to checkpoint'],
+                ['Khôi phục trạng thái:', 'Restored state:'], ['Khôi phục về:', 'Restored to:'], ['Chốt & trả lương cho', 'Settled & paid salary for'], ['Thanh toán', 'Paid'], ['và lưu vào hồ sơ riêng.', 'and saved to the personal file.'],
+                ['Chủ quán xóa thẻ nhân viên:', 'Owner deleted staff card:'], ['Gỡ hồ sơ', 'Removed profile'], ['khỏi danh sách.', 'from the list.'], ['Chủ quán bớt khung ca:', 'Owner removed shift:'], ['Xóa khung ca', 'Deleted shift'],
+                ['Chủ quán cập nhật thẻ NV:', 'Owner updated staff card:'], ['Chủ quán thêm thẻ nhân viên:', 'Owner added staff card:'], ['Chủ quán chỉnh giờ mở quán', 'Owner changed opening hours for'], ['Chủ quán sửa khung ca:', 'Owner edited shift:'],
+                ['Chủ quán thêm khung ca mới:', 'Owner added a new shift:'], ['Chủ quán cập nhật sự kiện:', 'Owner updated event:'], ['Chủ quán tạo sự kiện mới:', 'Owner created event:'], ['Chủ quán xóa sự kiện:', 'Owner deleted event:'],
+                ['Gỡ chương trình khỏi danh sách Event.', 'Removed the program from the event list.'], ['Chủ quán Restore trạng thái từ mốc', 'Owner restored the state from checkpoint'], ['Tạo mốc sao lưu trạng thái thủ công', 'Created a manual state checkpoint'],
+                ['Lưu toàn bộ', 'Saved all'], ['nhân viên, lịch tuần & giờ mở quán.', 'staff, weekly roster & opening hours.'], ['Điều chỉnh bảng phân ca tuần.', 'Adjusted the weekly shift roster.'], ['Manager gỡ ca của', 'Manager removed the shift of'],
+                ['Manager xếp ca cho', 'Manager assigned a shift to'], ['Đã phân công', 'Assigned'], ['Vị trí:', 'Position:'], ['SĐT:', 'Phone:'], ['Lương:', 'Pay:'], ['/buổi', '/session'], ['Khung giờ', 'Hours'],
+                ['xin sửa liên hệ', 'requests to edit contact'], ['xin xóa liên hệ', 'requests to delete contact'], ['xin sửa mã QR', 'requests to edit QR code'], ['xin xóa mã QR', 'requests to delete QR code'], ['Đổi thành:', 'Change to:'],
+                ['Xóa QR:', 'Delete QR:'], ['Xóa:', 'Delete:'], ['Đổi tên và ảnh QR.', 'Rename and replace the QR image.'], ['Đổi tên QR.', 'Rename the QR code.'], ['• Chỉ cần Chủ quán duyệt.', '• Needs Owner approval only.'], ['Chỉ cần Chủ quán duyệt.', 'Needs Owner approval only.'],
+                ['gửi yêu cầu thay đổi hồ sơ cá nhân, chờ bạn duyệt.', 'sent a request to change their personal profile, awaiting your approval.'], ['Hệ Thống', 'System'], ['Lưu ngày', 'Saved on'], ['Không có ca trong tuần', 'No shifts this week'],
+                ['Ca Đêm (Cuối tuần / Event)', 'Late Shift (Weekend / Event)'], ['Ca Mở Quán', 'Opening Shift'], ['khỏi', 'from'], [' vào ', ' on '], [' ngày ', ' on '], [' thành ', ' to '], [' sang ', ' to ']
+            ];
+            
             const rr = (re, fn) => [re, fn];
             const PAT = [
                 rr(/^(\d+) yêu cầu chờ duyệt$/, (m, n) => n + ' pending request(s)'), rr(/^(\d+) Nhân Viên$/, (m, n) => n + ' Staff'), rr(/^(\d+) Buổi$/, (m, n) => n + ' Sessions'),
@@ -2622,25 +2681,47 @@
                 rr(/^Chỉnh Sửa Sự Kiện: (.+)$/, (m, r) => 'Edit Event: ' + r), rr(/^Hồ sơ: (.+)$/, (m, r) => 'Profile: ' + r), rr(/^(\d+) nhân viên • (\d+) khung ca • (\d+) sự kiện$/, (m, a, b, c) => a + ' staff • ' + b + ' shifts • ' + c + ' events'),
                 rr(/^Xóa tài khoản (.+)\?$/, (m, r) => 'Delete account ' + r + '?')
             ];
+            PAT.push(rr(/^Nickname \(để trống = (.*)\)$/, (m, n) => 'Nickname (leave empty = ' + n + ')'), rr(/^Tuần (\d+) \((.+)\)$/, (m, n, d) => 'Week ' + n + ' (' + d + ')'));
             const PH = [
                 ['— Chờ Chủ quán duyệt Pending!', '— awaiting Owner approval (Pending)!'], ['Chờ Chủ quán duyệt', 'awaiting Owner approval'], ['Đã gửi yêu cầu', 'Request sent:'], ['Đã gửi đề xuất', 'Proposal sent:'], ['Đã gửi', 'Sent'], ['Đã cập nhật', 'Updated'], ['Đã xóa', 'Deleted'],
                 ['Đã thêm', 'Added'], ['Đã tạo', 'Created'], ['Đã khôi phục toàn bộ hệ thống về mốc', 'System restored to checkpoint'], ['Đã khôi phục', 'Restored'], ['Đã từ chối yêu cầu', 'Rejected request'], ['Đã chốt lương', 'Payroll settled:'], ['và lưu biên lai vào hồ sơ của', 'and saved the receipt to the file of'],
                 ['Đã xếp ca cho', 'Assigned shift to'], ['Đã gỡ', 'Removed'], ['Đã lưu', 'Saved'], ['Đã cấp quyền', 'Granted'], ['tự động báo thông tin về Chủ quán', 'Owner notified automatically'], ['thành công', 'successfully'], ['chưa được Chủ quán cấp quyền', 'has not been granted access by the Owner'],
                 ['yêu cầu', 'request'], ['phê duyệt hoàn tất & cập nhật', 'fully approved & applied'], ['đã được', 'was'], ['Đang chờ Chủ quán duyệt bước cuối', 'Awaiting final Owner approval'], ['Manager đã duyệt', 'Manager approved']
             ].sort((a, b) => b[0].length - a[0].length);
+            PH.push(...MORE_PH, ...[
+                ['Đã gửi yêu cầu xóa', 'Delete request sent:'], ['Đã gửi yêu cầu sửa thẻ', 'Edit request sent for card'], ['Đã gửi yêu cầu Restore mốc', 'Restore request sent for checkpoint'], ['Đã gửi đề xuất bớt ca', 'Proposal sent to remove shift'],
+                ['Đã gửi đề xuất xóa sự kiện', 'Proposal sent to delete the event'], ['Đã gửi đề xuất thêm khung ca', 'Proposal sent to add a shift'], ['Đã gửi đề xuất sửa khung ca', 'Proposal sent to edit a shift'], ['Đã gửi đề xuất sửa sự kiện', 'Proposal sent to edit the event'],
+                ['Đã gửi đề xuất sự kiện mới', 'Proposal sent for a new event'], ['Đã gửi đề xuất đổi giờ', 'Proposal sent to change hours:'], ['Đã gửi đề xuất thêm', 'Proposal sent to add'], ['Đã cấp thẻ nhân viên mới cho', 'Issued a new staff card to'],
+                ['tự động gửi thông báo về Chủ quán', 'Owner notified automatically'], ['Mã nhân viên', 'Staff ID'], ['đã tồn tại', 'already exists'], ['Yêu cầu', 'Request'], ['thẻ nhân viên', 'staff card'], ['khung ca', 'shift'], ['khung giờ', 'hours'], ['sự kiện', 'event'],
+                ['thưởng/phạt', 'bonus/penalty'], ['lịch tuần', 'weekly roster'], ['hồ sơ', 'profile'], ['Chủ quán', 'Owner'], ['Chủ Quán', 'Owner'], ['nhân viên', 'staff'], ['từ chối', 'rejected']
+            ]); PH.sort((a, b) => b[0].length - a[0].length);
             const DAYRE = /Thứ [2-7]|Chủ Nhật/g;
+            function enFix(o) {
+                return o.replace(DAYRE, d => DAYS_EN[d]).replace(/\((\d+) ca\)/g, '($1 shifts)').replace(/Tổng (\d+) ca/g, 'Total $1 shifts').replace(TIMERE, (m, h, ap) => (h === '0' ? '12' : h) + ap);
+            }
             function trCore(c) {
-                if (EN[c] !== undefined) return EN[c];
-                for (const [re, fn] of PAT) { if (re.test(c)) return c.replace(re, fn); }
+                if (EN[c] !== undefined) return enFix(EN[c]);
+                for (const [re, fn] of PAT) { if (re.test(c)) return enFix(c.replace(re, fn)); }
                 let o = c;
                 for (const [vi, en] of PH) { if (o.indexOf(vi) !== -1) o = o.split(vi).join(en); }
-                return o.replace(DAYRE, d => DAYS_EN[d]);
+                return enFix(o);
+            }
+            function viCore(c) {
+                if (VIX[c] !== undefined) return VIX[c];
+                let o = c;
+                for (const [a, b] of VIPH) { if (o.indexOf(a) !== -1) o = o.split(a).join(b); }
+                for (const [re, b] of VIRX) o = o.replace(re, b);
+                return o.replace(TIMERE, (m, h, ap) => { let n = +h; if (ap === 'PM' && n < 12) n += 12; if (ap === 'AM' && n === 12) n = 0; return String(n).padStart(2, '0') + ':00'; });
             }
             function trText(s) {
                 const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
                 return m[2] ? m[1] + trCore(m[2]) + m[3] : s;
             }
-            function cf(msg) { return window.confirm(lang === 'en' ? trText(msg) : msg); }
+            function viText(s) {
+                const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+                return m[2] ? m[1] + viCore(m[2]) + m[3] : s;
+            }
+            function cf(msg) { return window.confirm(lang === 'en' ? trText(msg) : viText(msg)); }
 
             const trMap = new WeakMap(), attrMap = new WeakMap();
             const OBS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] };
@@ -2656,7 +2737,7 @@
                 nodes.forEach(n => {
                     let r = trMap.get(n);
                     if (!r || n.nodeValue !== r.t) r = { o: n.nodeValue, t: n.nodeValue };
-                    const out = lang === 'en' ? trText(r.o) : r.o;
+                    const out = lang === 'en' ? trText(r.o) : viText(r.o);
                     if (out !== n.nodeValue) n.nodeValue = out;
                     r.t = out; trMap.set(n, r);
                 });
@@ -2667,7 +2748,7 @@
                         const cur = el.getAttribute(a);
                         let r = rec[a];
                         if (!r || cur !== r.t) r = { o: cur, t: cur };
-                        const out = lang === 'en' ? trText(r.o) : r.o;
+                        const out = lang === 'en' ? trText(r.o) : viText(r.o);
                         if (out !== cur) el.setAttribute(a, out);
                         r.t = out; rec[a] = r;
                     });
@@ -2679,7 +2760,6 @@
             }
             function startTranslator() {
                 trObs = new MutationObserver(muts => {
-                    if (lang !== 'en') return;
                     if (muts.every(m => { const el = m.target.nodeType === 1 ? m.target : m.target.parentElement; return el && el.closest('#liveClock'); })) return;
                     applyLang();
                 });
@@ -2964,7 +3044,7 @@
                     return `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-core-deep border border-core-border">
                         <div class="flex items-center gap-2.5">${avatarHtml(a, 36)}<div><div class="text-xs font-bold text-core-cream">${esc(nick(a))} <span class="text-core-creamDim font-normal">${esc(a.email)}</span></div><div class="text-[11px] text-core-goldLight">${ROLE_LABEL[a.role]}${a.title ? ' • ' + esc(a.title) : ''}${st ? ' • thẻ ' + esc(st.id) + ' ' + esc(st.name) : ''}</div></div></div>
                         <div class="flex gap-1.5">
-                            ${a.role !== 'owner' ? btn('acc-view', a.id, 'Hồ sơ') : ''}
+                            ${btn('acc-view', a.id, 'Hồ sơ')}
                             
                             ${a.id !== me.id ? btn('acc-del', a.id, 'Xóa', dangerCls) : ''}
                         </div></div>`;
@@ -3003,24 +3083,56 @@
             const actions = (label) => `<div class="flex justify-end gap-2 pt-2"><button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button><button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${label}</button></div>`;
             const contactOptions = sel => Object.keys(CONTACT_TYPES).map(k => `<option value="${k}" ${k === sel ? 'selected' : ''}>${CONTACT_TYPES[k].l}</option>`).join('');
 
-            function modalContact(id) {
-                const c = id ? prof(curAcc().id).contacts.find(x => x.id === id) : null;
-                openModal(id ? 'Đề xuất sửa thông tin liên hệ' : 'Thêm thông tin liên hệ', `
-                    <form id="formContact" data-id="${esc(id || '')}" class="space-y-3 text-xs">
-                        ${id ? '<div class="p-2.5 rounded-xl bg-core-amber/15 border border-core-amber/45 text-core-cream">Thay đổi sẽ gửi Chủ quán duyệt trước khi áp dụng.</div>' : ''}
+            let avatarTarget = null;
+            function modalOwnerProfile(id) {
+                const a = state.accounts.find(x => x.id === id);
+                if (!a) return;
+                const me = curAcc(), self = !!me && me.id === a.id, p = prof(a.id);
+                const ob = (act, itemId, label, cls) => `<button type="button" data-st="${act}" data-acc="${esc(a.id)}" data-id="${esc(itemId || '')}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${cls || 'bg-core-card hover:bg-core-cardHover text-core-gold border-core-gold/35'}">${label}</button>`;
+                const rows = p.contacts.map(c => {
+                    const ty = CONTACT_TYPES[c.type] || CONTACT_TYPES.other;
+                    return `<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-core-deep border border-core-border"><div><i class="${ty.i} text-core-gold mr-2"></i><span class="text-core-creamDim">${ty.l}:</span> <strong class="text-core-cream">${esc(c.value)}</strong></div><div class="flex gap-1.5">${ob('oc-edit', c.id, 'Sửa')}${ob('oc-del', c.id, 'Xóa', dangerCls)}</div></div>`;
+                }).join('') || '<p class="text-core-creamDim italic">Chưa có thông tin liên hệ nào.</p>';
+                const qrs = p.qrs.map(q => `<div class="p-2.5 rounded-xl bg-core-deep border border-core-border text-center space-y-2"><img src="${esc(q.image)}" alt="QR" class="w-32 h-32 object-contain bg-white rounded-lg mx-auto"><div class="font-bold text-core-cream">${esc(q.label)}</div><div class="flex justify-center gap-1.5">${ob('oq-edit', q.id, 'Sửa')}${ob('oq-del', q.id, 'Xóa', dangerCls)}</div></div>`).join('');
+                const roleOpts = ['owner', 'manager', 'staff'].map(r => `<option value="${r}" ${r === a.role ? 'selected' : ''}>${ROLE_LABEL[r]}</option>`).join('');
+                const staffOpts = `<option value="">Không liên kết</option>` + state.staff.map(s => `<option value="${esc(s.id)}" ${s.id === a.staffId ? 'selected' : ''}>${esc(s.id)} - ${esc(s.name)}</option>`).join('');
+                openModal(`Hồ sơ: ${a.displayName}`, `<div class="space-y-4 text-xs">
+                    <div class="flex items-center gap-3">${avatarHtml(a, 64)}<div class="flex flex-wrap gap-2">${ob('oa-pick', '', '<i class="fa-solid fa-image mr-1"></i>Đổi ảnh')}${(p.avatar || a.picture) ? ob('oa-del', '', 'Gỡ ảnh', dangerCls) : ''}</div></div>
+                    <form id="formOwnerProf" data-id="${esc(a.id)}" class="space-y-3">
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            ${field('Tên hiển thị', `<input name="displayName" required value="${esc(a.displayName)}" class="${INP}">`)}
+                            ${field('Biệt danh', `<input name="nickname" value="${esc(p.nickname)}" maxlength="30" class="${INP}">`)}
+                            ${field('Chức danh', `<input name="title" value="${esc(a.title || '')}" class="${INP}">`)}
+                            ${field('Gmail đăng nhập', `<input type="email" name="email" required value="${esc(a.email)}" class="${INP}">`)}
+                            ${field('Vai trò', `<select name="role" ${self ? 'disabled' : ''} class="${INP}">${roleOpts}</select>`)}
+                            ${field('Liên kết thẻ nhân viên', `<select name="staffId" class="${INP}">${staffOpts}</select>`)}
+                        </div>
+                        <div class="flex justify-end"><button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Lưu hồ sơ</button></div>
+                    </form>
+                    <div class="space-y-2"><h4 class="font-bold text-core-gold">Liên hệ</h4>${rows}${ob('oc-add', '', '<i class="fa-solid fa-plus mr-1"></i>Thêm liên hệ')}</div>
+                    <div class="space-y-2"><h4 class="font-bold text-core-gold">Mã QR thanh toán</h4>${qrs ? `<div class="grid grid-cols-2 gap-3">${qrs}</div>` : '<p class="text-core-creamDim italic">Chưa có mã QR nào.</p>'}${ob('oq-add', '', '<i class="fa-solid fa-qrcode mr-1"></i>Thêm mã QR')}</div>
+                </div>`);
+            }
+            function modalContact(id, accId) {
+                const aid = accId || curAcc().id, pend = !!id && !accId;
+                const c = id ? prof(aid).contacts.find(x => x.id === id) : null;
+                openModal(id ? (pend ? 'Đề xuất sửa thông tin liên hệ' : 'Sửa thông tin liên hệ') : 'Thêm thông tin liên hệ', `
+                    <form id="formContact" data-acc="${esc(accId || '')}" data-id="${esc(id || '')}" class="space-y-3 text-xs">
+                        ${pend ? '<div class="p-2.5 rounded-xl bg-core-amber/15 border border-core-amber/45 text-core-cream">Thay đổi sẽ gửi Chủ quán duyệt trước khi áp dụng.</div>' : ''}
                         ${field('Loại', `<select name="type" class="${INP}">${contactOptions(c ? c.type : 'phone')}</select>`)}
                         ${field('Số điện thoại / link / tên tài khoản', `<input name="value" required value="${c ? esc(c.value) : ''}" class="${INP}">`)}
-                        ${actions(id ? 'Gửi duyệt' : 'Thêm')}
+                        ${actions(id ? (pend ? 'Gửi duyệt' : 'Lưu') : 'Thêm')}
                     </form>`);
             }
-            function modalQr(id) {
-                const q = id ? prof(curAcc().id).qrs.find(x => x.id === id) : null;
-                openModal(id ? 'Đề xuất sửa mã QR' : 'Thêm mã QR thanh toán', `
-                    <form id="formQr" data-id="${esc(id || '')}" class="space-y-3 text-xs">
-                        ${id ? '<div class="p-2.5 rounded-xl bg-core-amber/15 border border-core-amber/45 text-core-cream">Thay đổi sẽ gửi Chủ quán duyệt trước khi áp dụng.</div>' : ''}
+            function modalQr(id, accId) {
+                const aid = accId || curAcc().id, pend = !!id && !accId;
+                const q = id ? prof(aid).qrs.find(x => x.id === id) : null;
+                openModal(id ? (pend ? 'Đề xuất sửa mã QR' : 'Sửa mã QR') : 'Thêm mã QR thanh toán', `
+                    <form id="formQr" data-acc="${esc(accId || '')}" data-id="${esc(id || '')}" class="space-y-3 text-xs">
+                        ${pend ? '<div class="p-2.5 rounded-xl bg-core-amber/15 border border-core-amber/45 text-core-cream">Thay đổi sẽ gửi Chủ quán duyệt trước khi áp dụng.</div>' : ''}
                         ${field('Tên gợi nhớ (VD: Vietcombank - Minh Vũ)', `<input name="label" required value="${q ? esc(q.label) : ''}" class="${INP}">`)}
                         ${field(id ? 'Ảnh QR mới (bỏ trống nếu giữ ảnh cũ)' : 'Ảnh QR', `<input type="file" name="image" accept="image/*" ${id ? '' : 'required'} class="${INP}">`)}
-                        ${actions(id ? 'Gửi duyệt' : 'Thêm QR')}
+                        ${actions(id ? (pend ? 'Gửi duyệt' : 'Lưu') : 'Thêm QR')}
                     </form>`);
             }
             function modalAccAdd() {
@@ -3034,16 +3146,7 @@
                         ${actions('Tạo tài khoản')}
                     </form>`);
             }
-                        function modalViewProfile(id) {
-                const a = state.accounts.find(x => x.id === id);
-                if (!a) return;
-                const p = prof(a.id);
-                openModal(`Hồ sơ: ${a.displayName}`, `<div class="space-y-3 text-xs">
-                    <div class="flex items-center gap-3">${avatarHtml(a, 56)}<div><div class="font-bold text-core-cream text-sm">${esc(nick(a))}</div><div class="text-core-goldLight">${ROLE_LABEL[a.role]} • ${esc(a.email)}</div></div></div>
-                    <div class="space-y-1.5">${p.contacts.map(c => `<div class="p-2.5 rounded-xl bg-core-deep border border-core-border"><i class="${(CONTACT_TYPES[c.type] || CONTACT_TYPES.other).i} text-core-gold mr-2"></i>${esc(c.value)}</div>`).join('') || '<p class="text-core-creamDim italic">Chưa có liên hệ.</p>'}</div>
-                    <div class="grid grid-cols-2 gap-3">${p.qrs.map(q => `<div class="text-center"><img src="${esc(q.image)}" class="w-full max-w-[180px] mx-auto bg-white rounded-lg"><div class="mt-1 text-core-cream">${esc(q.label)}</div></div>`).join('') || '<p class="text-core-creamDim italic col-span-2">Chưa có QR.</p>'}</div></div>`);
-            }
-
+                        
             // ---- Yêu cầu Pending cho hồ sơ cá nhân (chỉ cần Chủ quán duyệt) ----
             function sendProfReq(type, title, summary, payload) {
                 const a = curAcc();
@@ -3102,8 +3205,16 @@
                         saveState(); renderAll(); showToast('Đã lưu thông tin Chủ Quán.', 'success');
                         break;
                     case 'setup-lock': setupUnlocked = false; renderSettings(); break;
+                    case 'oa-pick': if (owner) { avatarTarget = b.dataset.acc; $('stFileAvatar').click(); } break;
+                    case 'oa-del': if (owner) { const aid = b.dataset.acc, ac = state.accounts.find(x => x.id === aid); prof(aid).avatar = ''; if (ac) ac.picture = ''; saveState(); renderAll(); modalOwnerProfile(aid); } break;
+                    case 'oc-add': if (owner) modalContact('', b.dataset.acc); break;
+                    case 'oc-edit': if (owner) modalContact(id, b.dataset.acc); break;
+                    case 'oc-del': if (owner && cf('Xóa liên hệ này?')) { const aid = b.dataset.acc, pr = prof(aid); pr.contacts = pr.contacts.filter(x => x.id !== id); saveState(); renderAll(); modalOwnerProfile(aid); } break;
+                    case 'oq-add': if (owner) modalQr('', b.dataset.acc); break;
+                    case 'oq-edit': if (owner) modalQr(id, b.dataset.acc); break;
+                    case 'oq-del': if (owner && cf('Xóa mã QR này?')) { const aid = b.dataset.acc, pr = prof(aid); pr.qrs = pr.qrs.filter(x => x.id !== id); saveState(); renderAll(); modalOwnerProfile(aid); } break;
                     case 'acc-add': if (owner) modalAccAdd(); break;
-                    case 'acc-view': if (owner) modalViewProfile(id); break;
+                    case 'acc-view': if (owner) modalOwnerProfile(id); break;
                     case 'acc-del': {
                         if (!owner || id === a.id) break;
                         const t = state.accounts.find(x => x.id === id);
@@ -3115,7 +3226,7 @@
                         break;
                     }
                     case 'nick-save': p.nickname = $('stNick').value.trim(); saveState(); renderAll(); showToast('Đã cập nhật nickname.', 'success'); break;
-                    case 'avatar-pick': $('stFileAvatar').click(); break;
+                    case 'avatar-pick': avatarTarget = null; $('stFileAvatar').click(); break;
                     case 'avatar-del': p.avatar = ''; saveState(); renderAll(); break;
                     case 'contact-add': modalContact(''); break;
                     case 'contact-edit': modalContact(id); break;
@@ -3145,7 +3256,7 @@
                     try { applyRemote(JSON.parse(await t.files[0].text())); } catch (err) { showToast('File không đọc được.', 'error'); }
                     t.value = '';
                 } else if (t.id === 'stFileAvatar' && t.files[0]) {
-                    try { prof(sessionId).avatar = await readImg(t.files[0], 160); saveState(); renderAll(); showToast('Đã đổi ảnh đại diện.', 'success'); }
+                    try { const tid = avatarTarget || sessionId; prof(tid).avatar = await readImg(t.files[0], 160); avatarTarget = null; saveState(); renderAll(); showToast('Đã đổi ảnh đại diện.', 'success'); const fp = $('formOwnerProf'); if (fp && fp.dataset.id === tid) modalOwnerProfile(tid); }
                     catch (err) { showToast('Không đọc được ảnh.', 'error'); }
                     t.value = '';
                 }
@@ -3169,6 +3280,30 @@
                     state.accounts.push(mkAccount(o));
                     saveState(); closeModal(); renderAll();
                     showToast(`Đã cấp quyền ${ROLE_LABEL[o.role]} cho ${o.email}.`, 'success');
+                } else if (f.id === 'formOwnerProf' && a.role === 'owner') {
+                    const id = f.dataset.id, tg = state.accounts.find(x => x.id === id);
+                    if (!tg) return;
+                    const email = str('email').toLowerCase(), role = str('role') || tg.role, staffId = str('staffId');
+                    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showToast('Email không hợp lệ.', 'error'); return; }
+                    if (state.accounts.some(x => x.id !== id && x.email === email)) { showToast('Email này đã được cấp quyền.', 'error'); return; }
+                    if (tg.role === 'owner' && role !== 'owner' && state.accounts.filter(x => x.role === 'owner').length < 2) { showToast('Phải còn ít nhất một Chủ Quán.', 'error'); return; }
+                    if (role === 'staff' && !staffId) { showToast('Tài khoản Nhân Viên cần liên kết một thẻ nhân viên.', 'error'); return; }
+                    tg.email = email; tg.displayName = str('displayName') || tg.displayName; tg.title = str('title'); tg.role = role; tg.staffId = role === 'staff' ? staffId : '';
+                    prof(id).nickname = str('nickname');
+                    saveState(); renderAll(); modalOwnerProfile(id); showToast('Đã lưu hồ sơ.', 'success');
+                } else if (f.id === 'formContact' && a.role === 'owner' && f.dataset.acc) {
+                    const type = str('type'), value = str('value'), id = f.dataset.id, pr = prof(f.dataset.acc);
+                    if (!value) return;
+                    if (!id) pr.contacts.push({ id: 'C' + rnd(), type, value });
+                    else { const c = pr.contacts.find(x => x.id === id); if (c) { c.type = type; c.value = value; } }
+                    saveState(); renderAll(); modalOwnerProfile(f.dataset.acc); showToast('Đã lưu thông tin liên hệ.', 'success');
+                } else if (f.id === 'formQr' && a.role === 'owner' && f.dataset.acc) {
+                    const label = str('label'), id = f.dataset.id, file = fd.get('image'), pr = prof(f.dataset.acc);
+                    let image = '';
+                    try { if (file && file.size) image = await readImg(file, 480); } catch (err) { showToast('Không đọc được ảnh QR.', 'error'); return; }
+                    if (!id) { if (!image) return; pr.qrs.push({ id: 'Q' + rnd(), label, image }); }
+                    else { const q = pr.qrs.find(x => x.id === id); if (q) { q.label = label; if (image) q.image = image; } }
+                    saveState(); renderAll(); modalOwnerProfile(f.dataset.acc); showToast('Đã lưu mã QR.', 'success');
                 } else if (f.id === 'formContact' && a.role !== 'owner') {
                     const type = str('type'), value = str('value'), id = f.dataset.id, pr = prof(a.id);
                     if (!value) return;
