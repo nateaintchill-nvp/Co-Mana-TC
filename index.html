@@ -9,7 +9,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
@@ -17,9 +17,10 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Cinzel"', 'serif'],
-                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                        display: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                        serif: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                        mono: ['Inter', 'sans-serif'],
                     },
                     colors: {
                         core: {
@@ -74,6 +75,12 @@
             box-shadow: 0 0 0 3px #111C16, 0 0 0 4px rgba(212, 175, 55, 0.22), 0 20px 45px rgba(0, 0, 0, 0.85);
         }
     #rolePills, #staffSelectBox, .role-pill { display: none !important; }
+        body { font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+        h1, h2, h3, .font-display, .font-serif { font-weight: 700; }
+        .font-mono, .tabular-nums { font-variant-numeric: tabular-nums; }
+        body .text-xs { font-size: .8125rem; line-height: 1.3rem; }
+        body .text-\[11px\] { font-size: .78rem; }
+        body .text-\[10px\] { font-size: .72rem; }
         .vinyl-gesture { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
     </style>
 </head>
@@ -95,7 +102,7 @@
                                     <circle cx="50" cy="50" r="35" fill="none" stroke="#262928" stroke-width="1"/>
                                     <circle cx="50" cy="50" r="29" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="3 2"/>
                                     <circle cx="50" cy="50" r="21" fill="#192920" stroke="#D4AF37" stroke-width="1.5"/>
-                                    <text x="50" y="48" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-size="8.5" font-weight="bold">CORE</text>
+                                    <text x="50" y="48" text-anchor="middle" fill="#D4AF37" font-family="Be Vietnam Pro, sans-serif" font-size="8.5" font-weight="bold">CORE</text>
                                     <text x="50" y="57" text-anchor="middle" fill="#F3EAD8" font-family="sans-serif" font-size="4.5" letter-spacing="1">VINYL</text>
                                 </g>
                                 <circle cx="50" cy="50" r="3.5" fill="#D96B27" stroke="#0B130F" stroke-width="1"/>
@@ -104,12 +111,7 @@
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-[0.14em] text-core-gold">THE CORE</h1>
-                                <span class="font-display text-[10px] tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full bg-core-card text-core-cream border border-core-gold/40">Speakeasy Bar</span>
                             </div>
-                            <p class="text-xs text-core-creamDim mt-0.5 flex items-center gap-1.5">
-                                <i class="fa-solid fa-record-vinyl text-core-amber"></i>
-                                <span>Vinyl Listening Lounge • Điều Hành Nhân Sự, Giờ Mở Quán & Sự Kiện</span>
-                            </p>
                         </div>
                     </div>
 
@@ -142,6 +144,13 @@
                         </div>
                     </div>
 
+                    <div class="flex items-center gap-2">
+                        <div id="liveClock" data-notr class="px-3 py-1.5 rounded-xl bg-core-card border border-core-gold/35 text-right leading-tight">
+                            <div id="clockTime" class="text-sm font-bold text-core-gold tabular-nums"></div>
+                            <div id="clockDate" class="text-[11px] text-core-creamDim"></div>
+                        </div>
+                        <button type="button" data-st="lang" id="btnLang" class="px-3 py-2 rounded-xl bg-core-card border border-core-gold/35 hover:border-core-gold text-xs font-bold transition"><span id="langVi" class="text-core-gold">VI</span> <span class="text-core-border">|</span> <span id="langEn" class="text-core-creamDim">EN</span></button>
+                    </div>
                     <!-- Desktop Notification Bell -->
                     <button type="button" id="btnNotifDesktop" class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-core-card border border-core-gold/35 hover:border-core-gold text-xs font-medium text-core-cream transition">
                         <i class="fa-solid fa-bell text-core-gold"></i>
@@ -800,7 +809,7 @@
                 `).join('');
             }
 
-                       // ==================== TAB 1 RENDER: STAFF & PAYROLL ====================
+            // ==================== TAB 1 RENDER: STAFF & PAYROLL ====================
             function renderStaffAndPayroll() {
                 const role = state.currentRole;
                 const canManage = role === 'owner' || role === 'manager';
@@ -2520,6 +2529,176 @@
                 });
             }
 
+            // ==================== NGÔN NGỮ (VI/EN) & ĐỒNG HỒ ====================
+            const LANG_KEY = 'the_core_lang';
+            let lang = 'vi';
+            try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'vi'; } catch (err) {}
+            const DAYS_EN = { 'Thứ 2': 'Mon', 'Thứ 3': 'Tue', 'Thứ 4': 'Wed', 'Thứ 5': 'Thu', 'Thứ 6': 'Fri', 'Thứ 7': 'Sat', 'Chủ Nhật': 'Sun' };
+            const EN = {
+                '1. Nhân Viên & Lương': '1. Staff & Payroll', '2. Lịch Tuần & Giờ Mở Quán': '2. Weekly Schedule & Opening Hours',
+                '3. Sự Kiện / Event': '3. Events', '4. Duyệt Yêu Cầu / Pending': '4. Approvals / Pending', '5. Lịch Sử & Restore': '5. History & Restore', '6. Cài Đặt': '6. Settings',
+                'Thông Báo Chủ Quán': 'Owner Notifications',
+                'Chế độ': 'Mode', 'CHỦ QUÁN': 'OWNER', 'MANAGER': 'MANAGER', 'Chủ Quán': 'Owner', 'Nhân Viên': 'Staff', 'Manager': 'Manager', 'Chủ quán': 'Owner',
+                ': Toàn quyền chỉnh sửa trực tiếp thẻ nhân viên, chốt lương, sắp lịch tuần, đổi giờ mở quán (8PM-0AM / 8PM-2AM), tạo Event & Restore ngay lập tức.': ': Full direct control over staff cards, payroll, weekly roster, opening hours (8PM-0AM / 8PM-2AM), events and restore.',
+                ': Sắp lịch tuần áp dụng ngay &': ': Weekly roster changes apply immediately &', 'tự động gửi thông báo về Chủ quán': 'automatically notify the Owner',
+                '. Các thay đổi về': '. Changes to', 'thẻ nhân viên, giờ mở quán, sự kiện, restore': 'staff cards, opening hours, events, restore', 'sẽ gửi lệnh': 'will be sent as', 'Pending chờ Chủ quán duyệt': 'Pending requests awaiting Owner approval',
+                ': Xem thẻ định danh, lịch tuần, giờ mở quán & bảng lương. Yêu cầu đổi/xin ca cần': ': View ID card, weekly roster, opening hours & payroll. Shift change requests need', 'cả Manager & Chủ quán duyệt': 'both Manager & Owner approval',
+                'Thẻ Định Danh Nhân Viên, Chấm Buổi & Trả Lương': 'Staff ID Cards, Sessions & Payroll',
+                'Quản lý thẻ VIP Pass nhân sự, điều chỉnh số buổi làm, thưởng/phạt và chốt biên lai trả lương vào kho lưu trữ riêng từng người.': 'Manage staff VIP pass cards, adjust sessions worked, bonuses/penalties, and file payroll receipts in each person’s own archive.',
+                'Tìm tên, mã TC-xx...': 'Search name, ID TC-xx...', 'Thêm Nhân Viên Mới': 'Add New Staff', 'Đề Xuất Thêm NV (Pending)': 'Propose New Staff (Pending)',
+                'Tổng Nhân Sự Đang Hoạt Động': 'Active Staff', 'Đội ngũ quầy bar & dịch vụ': 'Bar & service team', 'Tổng Số Buổi Làm Kỳ Này': 'Total Sessions This Period', 'Tính theo ca vận hành thực tế': 'Based on actual shifts worked',
+                'Dự Chi Quỹ Lương Kỳ Này': 'Estimated Payroll This Period', 'Bao gồm lương buổi + thưởng/phạt': 'Includes session pay + bonuses/penalties',
+                'Thẻ của bạn': 'Your card', 'Đơn giá / buổi': 'Rate / session', 'Số buổi làm': 'Sessions', 'Thưởng / Phạt': 'Bonus / Penalty', 'Tạm tính nhận': 'Estimated pay',
+                'Hồ Sơ & Lịch Sử Riêng': 'Profile & Personal History', 'Chốt & Trả Lương': 'Settle & Pay', 'Sửa Thẻ': 'Edit Card', 'Xóa': 'Delete', 'Sửa': 'Edit', 'Hủy': 'Cancel',
+                'Sửa thẻ trực tiếp': 'Edit card directly', 'Đề xuất sửa thẻ (Pending)': 'Propose card edit (Pending)', 'Xóa trực tiếp': 'Delete directly', 'Đề xuất xóa (Pending)': 'Propose deletion (Pending)',
+                'Không tìm thấy thẻ nhân viên phù hợp.': 'No matching staff cards found.',
+                'THỜI GIAN HOẠT ĐỘNG QUÁN': 'BAR OPERATING HOURS', 'Khung Giờ Mở Cửa & Các Ca Vận Hành': 'Opening Hours & Operating Shifts',
+                ': Nhấn vào từng ngày để chỉnh giờ mở/đóng cửa trực tiếp (VD: T2-T5: 8PM-0AM | T6-CN: 8PM-2AM), hoặc thêm/bớt khung ca.': ': Tap a day to edit opening/closing hours directly (e.g. Mon-Thu: 8PM-0AM | Fri-Sun: 8PM-2AM), or add/remove shifts.',
+                ': Mọi chỉnh sửa giờ mở quán hoặc thêm/bớt khung ca sẽ gửi lệnh': ': Any change to opening hours or shifts will be sent as', ': Theo dõi khung giờ hoạt động tiêu chuẩn của THE CORE — SPEAKEASY BAR.': ': View the standard operating hours of THE CORE — SPEAKEASY BAR.',
+                'Thêm Khung Giờ / Ca': 'Add Time Slot / Shift', 'Đề Xuất Thêm Khung Giờ (Pending)': 'Propose Time Slot (Pending)', 'Bảng Phân Ca Nhân Viên Trong Tuần': 'Weekly Staff Shift Roster',
+                ': Bấm': ': Tap', '+ Xếp Ca': '+ Assign', 'hoặc nhấn vào tên nhân viên để thêm/gỡ trực tiếp.': 'or a staff name to add/remove directly.',
+                ': Sắp lịch nhân viên áp dụng ngay &': ': Roster changes apply immediately &', 'tự động báo thông tin về Hộp thư Chủ quán': 'automatically notify the Owner’s inbox',
+                ': Nhấn nút bên phải để gửi yêu cầu đổi/xin ca (Pending qua Manager & Chủ quán).': ': Use the button on the right to request a shift change (Pending via Manager & Owner).',
+                'Lưu Lịch Tuần Vào Hồ Sơ NV': 'Archive Weekly Roster to Staff Files', 'Gửi Yêu Cầu Đổi / Xin Ca': 'Request Shift Change', 'Khung Giờ / Ca': 'Time Slot / Shift',
+                'Ca Mở Quán': 'Opening Shift', 'Ca Đêm (Cuối tuần / Event)': 'Late Shift (Weekend / Event)', 'Sửa giờ': 'Edit time', 'Bớt ca': 'Remove shift', 'Gỡ khỏi ca': 'Remove from shift',
+                'Chương Trình & Sự Kiện Tại THE CORE': 'Programs & Events at THE CORE', 'Lên kế hoạch các đêm nhạc đĩa than, Guest Bartender Takeover và sự kiện đặc biệt mở rộng giờ phục vụ.': 'Plan vinyl nights, Guest Bartender takeovers and special events with extended hours.',
+                'Tạo Chương Trình / Event': 'Create Program / Event', 'Đề Xuất Event Mới (Pending)': 'Propose New Event (Pending)', 'Sắp diễn ra': 'Upcoming', 'Đang lên kế hoạch': 'Planning', 'Hoàn thành': 'Completed',
+                'Khung giờ:': 'Time slot:', 'Vibe / Nhạc:': 'Vibe / Music:', 'Nhân sự:': 'Staff:', 'Đề xuất sửa': 'Propose edit', 'Đề xuất xóa': 'Propose delete', 'Chưa có sự kiện nào được lên lịch.': 'No events scheduled yet.',
+                'Hàng Đợi Phê Duyệt (Pending Approval Queue)': 'Pending Approval Queue', 'Yêu cầu từ Nhân viên': 'Staff requests', '(xin đổi/hủy/thêm ca): Bắt buộc qua': '(change/cancel/add shift): must be approved by', 'cả Manager và Chủ quán duyệt': 'both Manager and Owner', 'mới tự động áp dụng.': 'before they apply automatically.',
+                'Yêu cầu từ Manager': 'Manager requests', '(sửa/xóa thẻ NV, đổi giờ mở quán, sự kiện, restore lịch sử): Chỉ cần': '(edit/delete staff cards, opening hours, events, history restore): only need', 'Chủ quán duyệt': 'Owner approval',
+                'Đang thao tác:': 'Acting as:', 'Từ chối': 'Reject', 'Đang chờ Chủ quán duyệt': 'Awaiting Owner approval', 'Đã duyệt & Áp dụng': 'Approved & Applied', 'Đã từ chối': 'Rejected', 'Chờ phê duyệt': 'Awaiting approval',
+                'Manager: Đã duyệt': 'Manager: Approved', 'Manager: Chờ duyệt': 'Manager: Pending', 'Chủ Quán: Đã duyệt': 'Owner: Approved', 'Chủ Quán: Chờ duyệt': 'Owner: Pending', 'Không có yêu cầu nào trong hàng đợi Pending.': 'No requests in the Pending queue.', 'Người gửi:': 'Sent by:',
+                'Lịch Sử Quản Lý & Khôi Phục Trạng Thái (Restore)': 'Management History & State Restore', ': Toàn quyền bấm': ': Full access to press', 'Restore Ngay': 'Restore Now', 'để khôi phục toàn bộ trạng thái hệ thống về bất kỳ mốc lịch sử nào.': 'to restore the whole system to any history checkpoint.',
+                ': Khi bấm': ': When you press', 'Restore (Gửi duyệt)': 'Restore (Send for approval)', ', lệnh sẽ tạo yêu cầu Pending gửi lên Chủ quán phê duyệt.': ', a Pending request is sent to the Owner for approval.', ': Chỉ xem nhật ký lịch sử vận hành của quán.': ': View-only access to the operations history log.',
+                '+ Tạo Mốc Lưu Thủ Công': '+ Create Manual Checkpoint', 'Đang Pending Chủ Quán': 'Pending Owner', 'Bởi:': 'By:', 'Bản chụp dữ liệu:': 'Data snapshot:', 'Chưa có mốc lịch sử nào được ghi nhận.': 'No history checkpoints recorded yet.',
+                '• Hệ Thống Quản Lý Nội Bộ': '• Internal Management System', 'Khôi phục dữ liệu gốc': 'Reset to default data',
+                'Thông Báo Gửi Chủ Quán': 'Notifications to Owner', 'Tự động cập nhật khi Manager sắp xếp lịch nhân viên': 'Updated automatically when the Manager arranges staff schedules', 'Đánh dấu đã đọc tất cả': 'Mark all as read', 'Chưa có thông báo nào gửi về Chủ quán.': 'No notifications for the Owner yet.',
+                'Mã Thẻ': 'Card ID', 'Vị Trí': 'Position', 'Điện Thoại': 'Phone', 'Lương / Buổi': 'Pay / Session', 'Chưa có biên lai trả lương nào được lưu trữ.': 'No payroll receipts archived yet.', 'Chưa có lịch sử ca làm việc nào được lưu trữ.': 'No shift history archived yet.',
+                'Thêm Thẻ Nhân Viên Mới': 'Add New Staff Card', 'Đề Xuất Thêm Nhân Viên (Pending)': 'Propose New Staff (Pending)', 'Mã định danh *': 'ID code *', 'Họ và tên *': 'Full name *', 'Vị trí / Chức danh *': 'Position / Title *', 'Số điện thoại': 'Phone number', 'Đơn giá lương / buổi (VNĐ) *': 'Pay rate / session (VND) *',
+                'VD: Đặng Quốc Bảo': 'e.g. John Smith', 'VD: Classic Bartender': 'e.g. Classic Bartender', 'Lưu Thay Đổi': 'Save Changes', 'Gửi Pending Chủ Quán': 'Send to Owner (Pending)',
+                'Số tiền thưởng/tips (số dương) hoặc khấu trừ (số âm) VNĐ:': 'Bonus/tips (positive) or deduction (negative) in VND:', 'Lưu Điều Chỉnh': 'Save Adjustment',
+                'Giờ mở cửa (VD: 20:00)': 'Opening time (e.g. 20:00)', 'Giờ đóng cửa (VD: 00:00 hoặc 02:00)': 'Closing time (e.g. 00:00 or 02:00)', 'Ghi chú chương trình ngày': 'Daily program note', 'Áp Dụng Ngay': 'Apply Now',
+                'Thêm Khung Giờ / Ca Mới': 'Add New Time Slot / Shift', 'Tên khung ca *': 'Shift name *', 'Khung thời gian *': 'Time range *', 'VD: Ca Event Đặc Biệt': 'e.g. Special Event Shift', 'VD: 18:00 - 20:00 hoặc 00:00 - 03:00': 'e.g. 18:00 - 20:00 or 00:00 - 03:00', 'Lưu Khung Ca': 'Save Shift',
+                'Lịch phân ca sẽ áp dụng ngay &': 'The roster applies immediately &', 'Chọn nhân viên phân công:': 'Select staff to assign:', 'Xác Nhận Xếp Ca': 'Confirm Assignment',
+                'Yêu cầu của nhân viên cần': 'Staff requests need', 'trước khi tự động cập nhật vào lịch tuần.': 'before they are applied to the weekly roster.', 'Loại yêu cầu': 'Request type', 'Xin đăng ký thêm ca': 'Request an extra shift', 'Xin hủy / nghỉ ca đã xếp': 'Request to cancel / skip an assigned shift',
+                'Ngày trong tuần': 'Day of week', 'Khung ca làm việc': 'Work shift', 'Lý do gửi yêu cầu *': 'Reason for request *', 'VD: Xin tăng ca đêm Vinyl Night / Bận việc gia đình': 'e.g. Extra late shift for Vinyl Night / Family matter', 'Gửi Yêu Cầu Pending': 'Submit Pending Request',
+                'Tạo Chương Trình / Sự Kiện Mới': 'Create New Program / Event', 'Tên chương trình / Event *': 'Program / Event name *', 'Ngày tổ chức *': 'Event date *', 'Khung giờ *': 'Time slot *', 'Chủ đề / Music Vibe': 'Theme / Music vibe', 'Trạng thái': 'Status', 'Nhân sự phụ trách': 'Staff in charge', 'Ghi chú chương trình & Checklist': 'Program notes & checklist', 'Lưu Sự Kiện': 'Save Event',
+                'Đồng bộ nhiều máy': 'Multi-device Sync', 'Chỉ Chủ quán thấy mục này. Dữ liệu được đẩy/tải qua một máy chủ JSON do bạn cung cấp (HTTP PUT để lưu, GET để lấy). Có thể sao lưu thủ công bằng file.': 'Only the Owner sees this. Data is pushed/pulled via a JSON server you provide (HTTP PUT to save, GET to fetch). You can also back up manually with a file.',
+                'Token / API key (nếu có)': 'Token / API key (optional)', 'Tự động đẩy khi có thay đổi và tải khi mở máy': 'Auto-push on changes and auto-pull when opening the app', 'Đẩy lên': 'Push', 'Tải về': 'Pull', 'Xuất file': 'Export file', 'Nhập file': 'Import file',
+                'Tài khoản & phân quyền': 'Accounts & Permissions', 'Chỉ Chủ quán mới tạo được Chủ quán khác, định danh Manager và tài khoản Nhân viên.': 'Only an Owner can create another Owner, assign Managers and create Staff accounts.', 'Hồ sơ': 'Profile', 'Tạo tài khoản mới': 'Create new account',
+                'Thông tin Chủ Quán': 'Owner Information', 'Tên hiển thị, chức danh và cấu hình đăng nhập Google.': 'Display name, title and Google sign-in configuration.', 'Tên hiển thị': 'Display name', 'Chức danh': 'Title', 'Lưu thông tin': 'Save info', 'Khóa lại khu vực thiết lập': 'Lock setup area',
+                'Khu vực thiết lập Chủ Quán': 'Owner Setup Area', 'Đang khóa.': 'Locked.', 'Mục này chỉ mở được khi được cấp quyền thiết lập.': 'This section can only be opened with setup permission.', 'Bảo mật tài khoản': 'Account Security', 'Đăng nhập Google:': 'Google sign-in:', 'Đăng xuất': 'Sign out',
+                'Hồ sơ cá nhân': 'Personal Profile', 'Đổi nickname và ảnh đại diện áp dụng ngay.': 'Nickname and profile photo changes apply immediately.', 'Lưu': 'Save', 'Đổi ảnh': 'Change photo', 'Gỡ ảnh': 'Remove photo', 'Liên hệ & tài khoản cá nhân': 'Contacts & Personal Accounts',
+                'Thêm mới áp dụng ngay. Sửa hoặc xóa phải chờ Chủ quán duyệt.': 'New entries apply immediately. Edits and deletions need Owner approval.', 'Thêm số điện thoại / mạng xã hội': 'Add phone / social account', 'Chưa có thông tin liên hệ nào.': 'No contact info yet.', 'Chờ Chủ quán duyệt': 'Awaiting Owner approval',
+                'QR thanh toán cá nhân': 'Personal Payment QR', 'Dùng để Chủ quán chuyển lương. Thêm mới áp dụng ngay. Sửa hoặc xóa phải chờ Chủ quán duyệt.': 'Used by the Owner to pay salary. New entries apply immediately. Edits and deletions need Owner approval.', 'Thêm mã QR': 'Add QR code', 'Chưa có mã QR nào.': 'No QR codes yet.',
+                'Khác': 'Other', 'Thêm thông tin liên hệ': 'Add contact info', 'Đề xuất sửa thông tin liên hệ': 'Propose contact info edit', 'Thay đổi sẽ gửi Chủ quán duyệt trước khi áp dụng.': 'The change will be sent to the Owner for approval before it applies.', 'Loại': 'Type', 'Số điện thoại / link / tên tài khoản': 'Phone / link / account name',
+                'Gửi duyệt': 'Submit for approval', 'Thêm': 'Add', 'Thêm mã QR thanh toán': 'Add payment QR code', 'Đề xuất sửa mã QR': 'Propose QR code edit', 'Tên gợi nhớ (VD: Vietcombank - Minh Vũ)': 'Label (e.g. Vietcombank - John Smith)', 'Ảnh QR': 'QR image', 'Ảnh QR mới (bỏ trống nếu giữ ảnh cũ)': 'New QR image (leave empty to keep the old one)', 'Thêm QR': 'Add QR',
+                'Tạo tài khoản': 'Create account', 'Vai trò': 'Role', 'Chủ Quán (đồng sở hữu)': 'Owner (co-owner)', 'Gmail của người được cấp quyền': 'Gmail of the authorized person', 'Liên kết thẻ nhân viên (bắt buộc với vai trò Nhân Viên)': 'Linked staff card (required for the Staff role)', 'Không liên kết': 'No link', 'VD: Quản lý ca tối': 'e.g. Evening shift lead',
+                'Chưa có liên hệ.': 'No contacts.', 'Chưa có QR.': 'No QR.', 'Đăng nhập bằng tài khoản Google đã được cấp quyền': 'Sign in with an authorized Google account', 'Khu vực thiết lập đang mở': 'Setup area is open', 'Chế độ thiết lập: Gmail đăng nhập tiếp theo sẽ trở thành Chủ Quán đầu tiên': 'Setup mode: the next Gmail to sign in becomes the first Owner',
+                'Hệ thống chưa sẵn sàng trên máy này.': 'The system is not ready on this device.', 'Thiết lập Google & đồng bộ': 'Google & sync setup', 'Token (nếu có)': 'Token (optional)', 'Tải từ máy chủ': 'Load from server', 'Nhập từ file': 'Import from file', 'Khóa lại': 'Lock again',
+                'Google Sign-In không chạy khi mở file trực tiếp (file://). Hãy mở qua http://localhost hoặc đưa file lên hosting HTTPS.': 'Google Sign-In does not work when opening the file directly (file://). Open it via http://localhost or upload it to HTTPS hosting.',
+                'Không tải được Google Sign-In. Kiểm tra mạng và địa chỉ truy cập.': 'Could not load Google Sign-In. Check your network and the site address.',
+                'Không đọc được ảnh.': 'Could not read the image.', 'Không đọc được ảnh QR.': 'Could not read the QR image.', 'File không đọc được.': 'Could not read the file.', 'Dữ liệu đồng bộ không hợp lệ.': 'Invalid sync data.', 'Email không hợp lệ.': 'Invalid email.', 'Email này đã được cấp quyền.': 'This email already has access.',
+                'Hệ thống chưa được thiết lập trên máy này.': 'The system has not been set up on this device.', 'Đã mở khu vực thiết lập Chủ Quán.': 'Owner setup area unlocked.', 'Chưa nhập địa chỉ Sync Endpoint.': 'Sync Endpoint address not entered.', 'Bạn là Chủ Quán đầu tiên của hệ thống.': 'You are the first Owner of the system.',
+                'Đã đẩy dữ liệu lên máy chủ đồng bộ.': 'Data pushed to the sync server.', 'Đã đồng bộ dữ liệu về máy này.': 'Data synced to this device.', 'Đã lưu thông tin Chủ Quán.': 'Owner information saved.', 'Phiên đăng nhập Google không hợp lệ.': 'Invalid Google sign-in session.', 'Không đọc được phản hồi từ Google.': 'Could not read the response from Google.',
+                'Đã thêm thông tin liên hệ.': 'Contact info added.', 'Đã thêm mã QR.': 'QR code added.', 'Đã cập nhật nickname.': 'Nickname updated.', 'Đã đổi ảnh đại diện.': 'Profile photo changed.', 'Đã xóa tài khoản.': 'Account deleted.', 'Đã gửi yêu cầu, chờ Chủ quán duyệt!': 'Request sent, awaiting Owner approval!',
+                'Đã tạo mốc sao lưu trạng thái mới!': 'New backup checkpoint created!', 'Đã lưu lịch phân ca tuần vào kho lịch sử riêng của từng nhân viên!': 'Weekly roster saved to each staff member’s personal history!', 'Tất cả nhân viên đều đã được xếp vào ca này.': 'All staff are already assigned to this shift.',
+                'Nhân viên chưa có buổi làm hoặc khoản thưởng để chốt lương!': 'This staff member has no sessions or bonus to settle!', 'Lỗi bộ nhớ trình duyệt khi lưu dữ liệu.': 'Browser storage error while saving data.', 'Đã gỡ nhân viên khỏi ca làm.': 'Staff removed from the shift.',
+                'Ghi đè dữ liệu máy này bằng dữ liệu từ máy chủ?': 'Overwrite this device’s data with data from the server?', 'Gửi yêu cầu xóa liên hệ này cho Chủ quán duyệt?': 'Send a request to delete this contact for Owner approval?', 'Gửi yêu cầu xóa mã QR này cho Chủ quán duyệt?': 'Send a request to delete this QR code for Owner approval?',
+                'Manager đã duyệt': 'Manager approved', 'chưa có': 'none'
+            };
+            const rr = (re, fn) => [re, fn];
+            const PAT = [
+                rr(/^(\d+) yêu cầu chờ duyệt$/, (m, n) => n + ' pending request(s)'), rr(/^(\d+) Nhân Viên$/, (m, n) => n + ' Staff'), rr(/^(\d+) Buổi$/, (m, n) => n + ' Sessions'),
+                rr(/^NHÂN VIÊN \((.*)\)$/, (m, n) => 'STAFF (' + n + ')'), rr(/^(\d+) chưa đọc \/ (\d+) thông báo$/, (m, a, b) => a + ' unread / ' + b + ' notifications'),
+                rr(/^Duyệt \((.+)\)$/, (m, r) => 'Approve (' + trCore(r) + ')'), rr(/^Nguồn: (.+)$/, (m, r) => 'Source: ' + trCore(r)), rr(/^• Vai trò: (.+)$/, (m, r) => '• Role: ' + trCore(r)),
+                rr(/^Lần đồng bộ gần nhất: (.+)$/, (m, r) => 'Last sync: ' + trCore(r)), rr(/^Hồ Sơ & Kho Lịch Sử Riêng: (.+)$/, (m, r) => 'Profile & Personal History: ' + r),
+                rr(/^Lịch Sử Trả Lương \((\d+)\)$/, (m, n) => 'Payroll History (' + n + ')'), rr(/^Lịch Sử Ca Làm \((\d+)\)$/, (m, n) => 'Shift History (' + n + ')'),
+                rr(/^Biên lai (.+) • Ngày trả: (.+)$/, (m, a, b) => 'Receipt ' + a + ' • Paid on: ' + b), rr(/^Số buổi: (.+) \| Thưởng\/Phạt: (.+)$/, (m, a, b) => 'Sessions: ' + a + ' | Bonus/Penalty: ' + b),
+                rr(/^Chỉnh Sửa Thẻ: (.+)$/, (m, r) => 'Edit Card: ' + r), rr(/^Đề Xuất Sửa Thẻ: (.+) \(Pending\)$/, (m, r) => 'Propose Card Edit: ' + r + ' (Pending)'),
+                rr(/^Điều Chỉnh Thưởng \/ Phạt: (.+)$/, (m, r) => 'Adjust Bonus / Penalty: ' + r), rr(/^Chỉnh Giờ Mở Quán: (.+)$/, (m, r) => 'Edit Opening Hours: ' + trCore(r)),
+                rr(/^Đề Xuất Đổi Giờ Mở Quán: (.+)$/, (m, r) => 'Propose Opening Hours Change: ' + trCore(r)), rr(/^Sửa Khung Giờ: (.+)$/, (m, r) => 'Edit Time Slot: ' + trCore(r)),
+                rr(/^Xếp Nhân Viên: (.+) — (.+)$/, (m, a, b) => 'Assign Staff: ' + trCore(a) + ' — ' + trCore(b)), rr(/^Gửi Yêu Cầu Đổi \/ Xin Ca \((.+)\)$/, (m, r) => 'Request Shift Change (' + r + ')'),
+                rr(/^Chỉnh Sửa Sự Kiện: (.+)$/, (m, r) => 'Edit Event: ' + r), rr(/^Hồ sơ: (.+)$/, (m, r) => 'Profile: ' + r), rr(/^(\d+) nhân viên • (\d+) khung ca • (\d+) sự kiện$/, (m, a, b, c) => a + ' staff • ' + b + ' shifts • ' + c + ' events'),
+                rr(/^Xóa tài khoản (.+)\?$/, (m, r) => 'Delete account ' + r + '?')
+            ];
+            const PH = [
+                ['— Chờ Chủ quán duyệt Pending!', '— awaiting Owner approval (Pending)!'], ['Chờ Chủ quán duyệt', 'awaiting Owner approval'], ['Đã gửi yêu cầu', 'Request sent:'], ['Đã gửi đề xuất', 'Proposal sent:'], ['Đã gửi', 'Sent'], ['Đã cập nhật', 'Updated'], ['Đã xóa', 'Deleted'],
+                ['Đã thêm', 'Added'], ['Đã tạo', 'Created'], ['Đã khôi phục toàn bộ hệ thống về mốc', 'System restored to checkpoint'], ['Đã khôi phục', 'Restored'], ['Đã từ chối yêu cầu', 'Rejected request'], ['Đã chốt lương', 'Payroll settled:'], ['và lưu biên lai vào hồ sơ của', 'and saved the receipt to the file of'],
+                ['Đã xếp ca cho', 'Assigned shift to'], ['Đã gỡ', 'Removed'], ['Đã lưu', 'Saved'], ['Đã cấp quyền', 'Granted'], ['tự động báo thông tin về Chủ quán', 'Owner notified automatically'], ['thành công', 'successfully'], ['chưa được Chủ quán cấp quyền', 'has not been granted access by the Owner'],
+                ['yêu cầu', 'request'], ['phê duyệt hoàn tất & cập nhật', 'fully approved & applied'], ['đã được', 'was'], ['Đang chờ Chủ quán duyệt bước cuối', 'Awaiting final Owner approval'], ['Manager đã duyệt', 'Manager approved']
+            ].sort((a, b) => b[0].length - a[0].length);
+            const DAYRE = /Thứ [2-7]|Chủ Nhật/g;
+            function trCore(c) {
+                if (EN[c] !== undefined) return EN[c];
+                for (const [re, fn] of PAT) { if (re.test(c)) return c.replace(re, fn); }
+                let o = c;
+                for (const [vi, en] of PH) { if (o.indexOf(vi) !== -1) o = o.split(vi).join(en); }
+                return o.replace(DAYRE, d => DAYS_EN[d]);
+            }
+            function trText(s) {
+                const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+                return m[2] ? m[1] + trCore(m[2]) + m[3] : s;
+            }
+            function cf(msg) { return window.confirm(lang === 'en' ? trText(msg) : msg); }
+
+            const trMap = new WeakMap(), attrMap = new WeakMap();
+            const OBS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] };
+            let trObs = null;
+            function applyLang() {
+                if (trObs) trObs.disconnect();
+                document.documentElement.lang = lang;
+                const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                    acceptNode: n => { const p = n.parentElement; return (!p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.tagName) || p.closest('[data-notr]')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+                });
+                const nodes = [];
+                while (w.nextNode()) nodes.push(w.currentNode);
+                nodes.forEach(n => {
+                    let r = trMap.get(n);
+                    if (!r || n.nodeValue !== r.t) r = { o: n.nodeValue, t: n.nodeValue };
+                    const out = lang === 'en' ? trText(r.o) : r.o;
+                    if (out !== n.nodeValue) n.nodeValue = out;
+                    r.t = out; trMap.set(n, r);
+                });
+                document.body.querySelectorAll('[placeholder],[title]').forEach(el => {
+                    const rec = attrMap.get(el) || {};
+                    ['placeholder', 'title'].forEach(a => {
+                        if (!el.hasAttribute(a)) return;
+                        const cur = el.getAttribute(a);
+                        let r = rec[a];
+                        if (!r || cur !== r.t) r = { o: cur, t: cur };
+                        const out = lang === 'en' ? trText(r.o) : r.o;
+                        if (out !== cur) el.setAttribute(a, out);
+                        r.t = out; rec[a] = r;
+                    });
+                    attrMap.set(el, rec);
+                });
+                const v = $('langVi'), e = $('langEn');
+                if (v && e) { v.className = lang === 'vi' ? 'text-core-gold' : 'text-core-creamDim'; e.className = lang === 'en' ? 'text-core-gold' : 'text-core-creamDim'; }
+                if (trObs) trObs.observe(document.body, OBS);
+            }
+            function startTranslator() {
+                trObs = new MutationObserver(muts => {
+                    if (lang !== 'en') return;
+                    if (muts.every(m => { const el = m.target.nodeType === 1 ? m.target : m.target.parentElement; return el && el.closest('#liveClock'); })) return;
+                    applyLang();
+                });
+                applyLang();
+            }
+            function setLang(l) {
+                lang = l;
+                try { localStorage.setItem(LANG_KEY, l); } catch (err) {}
+                applyLang(); tickClock();
+            }
+            function tickClock() {
+                const tEl = $('clockTime'), dEl = $('clockDate');
+                if (!tEl || !dEl) return;
+                const now = new Date(), en = lang === 'en';
+                tEl.textContent = now.toLocaleTimeString(en ? 'en-US' : 'vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: en });
+                dEl.textContent = now.toLocaleDateString(en ? 'en-US' : 'vi-VN', en ? { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' } : { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+            }
+            function startClock() { tickClock(); setInterval(tickClock, 1000); }
+
             // ---- Ghi đè các hàm lõi để gắn thêm tính năng mới ----
             const _ss = saveState;
             saveState = function (d) {
@@ -2675,6 +2854,7 @@
                 $('authGate').innerHTML = `
                 <div class="art-deco-frame bg-core-deep rounded-2xl w-full max-w-md p-6 space-y-4 m-auto text-xs">
                     <div class="text-center">
+                        <div class="text-right -mb-2"><button type="button" data-st="lang" class="px-2.5 py-1 rounded-lg border border-core-border text-core-creamDim font-bold">VI | EN</button></div>
                         <div class="vinyl-gesture w-20 h-20 mx-auto mb-2">${vin}</div>
                         <h1 class="font-display text-2xl font-extrabold tracking-[0.14em] text-core-gold">THE CORE</h1>
                         <p class="text-core-creamDim mt-1">${sub}</p>
@@ -2716,6 +2896,7 @@
                 renderAll();
             }
             function initAuth() {
+                startClock(); startTranslator();
                 const wrap = $('staffSelectBox').parentElement;
                 const vg0 = document.querySelector('.vinyl-wrap > div');
                 if (vg0) vg0.classList.add('vinyl-gesture');
@@ -2889,6 +3070,7 @@
                 const b = e.target.closest('[data-st]');
                 if (!b) return;
                 const act = b.dataset.st, id = b.dataset.id;
+                if (act === 'lang') { setLang(lang === 'vi' ? 'en' : 'vi'); return; }
                 if (act === 'gate-pull' && gateSetupOpen()) {
                     syncCfg.endpoint = $('gEndpoint').value.trim(); syncCfg.token = $('gToken').value; saveSyncCfg();
                     pullSync(false); return;
@@ -2903,7 +3085,7 @@
                 switch (act) {
                     case 'logout': doLogout(); break;
                     case 'sync-push': if (owner) pushSync(false); break;
-                    case 'sync-pull': if (owner && confirm('Ghi đè dữ liệu máy này bằng dữ liệu từ máy chủ?')) pullSync(false); break;
+                    case 'sync-pull': if (owner && cf('Ghi đè dữ liệu máy này bằng dữ liệu từ máy chủ?')) pullSync(false); break;
                     case 'sync-export': {
                         if (!owner) break;
                         const url = URL.createObjectURL(new Blob([JSON.stringify(syncPayload())], { type: 'application/json' }));
@@ -2925,7 +3107,7 @@
                     case 'acc-del': {
                         if (!owner || id === a.id) break;
                         const t = state.accounts.find(x => x.id === id);
-                        if (t && confirm(`Xóa tài khoản ${t.email}?`)) {
+                        if (t && cf(`Xóa tài khoản ${t.email}?`)) {
                             state.accounts = state.accounts.filter(x => x.id !== id);
                             delete state.profiles[id];
                             saveState(); renderAll(); showToast('Đã xóa tài khoản.', 'info');
@@ -2939,14 +3121,14 @@
                     case 'contact-edit': modalContact(id); break;
                     case 'contact-del': {
                         const c = p.contacts.find(x => x.id === id);
-                        if (c && confirm('Gửi yêu cầu xóa liên hệ này cho Chủ quán duyệt?')) sendProfReq('PROF_CONTACT_DELETE', `${a.displayName} xin xóa liên hệ ${(CONTACT_TYPES[c.type] || CONTACT_TYPES.other).l}`, `Xóa: ${c.value}`, { accId: a.id, contactId: id });
+                        if (c && cf('Gửi yêu cầu xóa liên hệ này cho Chủ quán duyệt?')) sendProfReq('PROF_CONTACT_DELETE', `${a.displayName} xin xóa liên hệ ${(CONTACT_TYPES[c.type] || CONTACT_TYPES.other).l}`, `Xóa: ${c.value}`, { accId: a.id, contactId: id });
                         break;
                     }
                     case 'qr-add': modalQr(''); break;
                     case 'qr-edit': modalQr(id); break;
                     case 'qr-del': {
                         const q = p.qrs.find(x => x.id === id);
-                        if (q && confirm('Gửi yêu cầu xóa mã QR này cho Chủ quán duyệt?')) sendProfReq('PROF_QR_DELETE', `${a.displayName} xin xóa mã QR "${q.label}"`, `Xóa QR: ${q.label}`, { accId: a.id, qrId: id });
+                        if (q && cf('Gửi yêu cầu xóa mã QR này cho Chủ quán duyệt?')) sendProfReq('PROF_QR_DELETE', `${a.displayName} xin xóa mã QR "${q.label}"`, `Xóa QR: ${q.label}`, { accId: a.id, qrId: id });
                         break;
                     }
                 }
