@@ -85,17 +85,142 @@
         body .text-\[11px\] { font-size: .78rem; }
         body .text-\[10px\] { font-size: .72rem; }
         .vinyl-gesture { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+        /* ===== BỐ CỤC NÚT: điện thoại (mặc định) → tablet (≥768px) → PC (≥1024px) ===== */
+        #hdrTop { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand tools" "user clock"; gap: .625rem; align-items: center; }
+        #hdrBrand { grid-area: brand; min-width: 0; }
+        #hdrBrand h1 { white-space: nowrap; }
+        #hdrTools { grid-area: tools; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
+        #hdrUser { grid-area: user; min-width: 0; justify-self: start; max-width: 100%; }
+        #userChip { min-width: 0; padding-left: 0; }
+        #userChip > div { min-width: 0; }
+        #userChip > div > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #userChip button { flex-shrink: 0; width: 2.25rem; height: 2.25rem; }
+        #hdrTop #liveClock { grid-area: clock; justify-self: end; white-space: nowrap; }
+        #hdrTop #btnLang, #hdrTop #btnNotifMobile { min-height: 2.75rem; min-width: 2.75rem; white-space: nowrap; }
+
+        /* Điện thoại: 6 mục thành thanh điều hướng cố định ở đáy, bấm bằng ngón cái */
+        #mainNavTabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: .35rem .25rem calc(.35rem + env(safe-area-inset-bottom)); background: #0B130F; border-top: 1px solid rgba(212, 175, 55, .35); }
+        #mainNavTabs .nav-tab-btn { position: relative; flex-direction: column; justify-content: flex-start; gap: .2rem; min-height: 3.5rem; padding: .45rem 0 .25rem; font-size: .66rem; line-height: .85rem; white-space: normal; text-align: center; }
+        #mainNavTabs .nav-tab-btn > i { font-size: 1rem; }
+        #mainNavTabs #badgePendingTab { position: absolute; top: .1rem; left: calc(50% + .35rem); padding: 0 .3rem; font-size: .65rem; }
+
+        /* Điện thoại: header cuộn theo trang để chừa chỗ cho nội dung */
+        @media (max-width: 767px) {
+            #appHeader { position: static; -webkit-backdrop-filter: none; backdrop-filter: none; }
+            body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+            #toastContainer { bottom: calc(5.25rem + env(safe-area-inset-bottom)); right: 0; }
+            input:not([type=checkbox]), select, textarea { font-size: 16px !important; } /* tránh iPhone tự phóng to */
+        }
+
+        #roleBanner { display: flex; flex-direction: column; gap: .5rem; }
+        #roleBannerText { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; cursor: pointer; }
+        #roleBannerText.is-open { -webkit-line-clamp: unset; }
+        #roleBannerText > i { margin-right: .4rem; }
+        #btnQuickPending { align-self: flex-start; white-space: nowrap; }
+
+        .sec-head { display: flex; flex-direction: column; gap: .875rem; }
+        .cta-bar { display: flex; flex-direction: column; gap: .625rem; }
+        .cta-bar:empty, .cta-slot:empty { display: none; }
+        .cta-bar button, .cta-bar input { min-height: 2.75rem; }
+        .cta-bar button { width: 100%; justify-content: center; }
+
+        .staff-card { container-type: inline-size; }
+        .pay-box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pay-box .pay-total { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #2D4637; padding-top: .6rem; }
+        .pay-box .pay-total > span:first-child { margin: 0; }
+        .step-btn { min-width: 2rem; min-height: 2rem; font-size: 1.1rem; }
+        .pay-box button[data-action="edit-bonus"] { min-height: 2.5rem; }
+
+        .staff-actions { display: grid; gap: .5rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .staff-actions .staff-action-btn { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; gap: .35rem; text-align: center; line-height: 1.15rem; }
+        .staff-actions .staff-action-btn i { margin: 0; }
+        .staff-actions .a-pay { grid-column: 1 / -1; order: 1; }
+        .staff-actions .a-edit { grid-column: span 3; order: 2; }
+        .staff-actions .a-del { grid-column: span 3; order: 3; }
+        .staff-actions .a-his { grid-column: 1 / -1; order: 4; }
+        @container (min-width: 30rem) {
+            .pay-box { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .pay-box .pay-total { grid-column: auto; display: block; border: 0; padding: 0; text-align: right; }
+            .pay-box .pay-total > span:first-child { margin-bottom: .25rem; }
+            .staff-actions { display: flex; align-items: center; }
+            .staff-actions .a-his { order: 0; margin-right: auto; }
+            .staff-actions .a-pay { order: 1; }
+            .staff-actions .staff-action-btn { min-height: 2.5rem; white-space: nowrap; }
+        }
+
+        .row-actions { display: flex; gap: .5rem; align-items: center; }
+        .row-actions:empty { display: none; }
+        .row-actions > * { flex: 1; min-height: 2.75rem; display: flex; align-items: center; justify-content: center; }
+
+        .shift-btns button { min-height: 2rem; padding-left: .6rem; padding-right: .6rem; }
+        .btn-remove-slot { min-width: 1.75rem; min-height: 1.75rem; }
+        .btn-assign-slot { min-height: 2.25rem; }
+        @media (max-width: 1023px) {
+            #scheduleTable th:first-child, #scheduleTable td:first-child { position: sticky; left: 0; z-index: 1; background: #0B130F; width: 8.5rem; min-width: 8.5rem; }
+        }
+
+        /* Hộp thoại: điện thoại trượt từ đáy lên, nút Hủy / Lưu luôn nhìn thấy */
+        #appModalBox { display: flex; flex-direction: column; max-height: 92vh; max-height: 92dvh; }
+        #appModalBody { flex: 1; min-height: 0; }
+        .form-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+        .form-actions button { min-height: 2.75rem; }
+        #appModalBody > form > .form-actions { position: sticky; bottom: -1.25rem; margin: 0 -1.25rem -1.25rem; padding: .75rem 1.25rem; background: #111C16; border-top: 1px solid #2D4637; }
+        @media (max-width: 639px) {
+            #appModalBox { margin: auto 0 0; border-radius: 1rem 1rem 0 0; }
+            .form-actions button { flex: 1; }
+        }
+
+        @media (max-width: 479px) {
+            #hdrTop #liveClock { padding-left: .5rem; padding-right: .5rem; }
+            #hdrTop #clockDate { font-size: .66rem; }
+            #hdrUser { gap: 0; }
+            #userChip { gap: .35rem; }
+        }
+
+        @media (min-width: 640px) {
+            .cta-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+            .cta-bar button { width: auto; }
+            .cta-search { flex: 1; min-width: 14rem; }
+            #roleBanner { flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
+            #btnQuickPending { align-self: center; }
+            .row-actions { justify-content: flex-end; }
+            .row-actions > * { flex: 0 0 auto; min-height: 2.5rem; }
+        }
+
+        /* Tablet: header một hàng, 6 mục chia đều */
+        @media (min-width: 768px) {
+            #hdrTop { display: flex; gap: .625rem; }
+            #hdrBrand { margin-right: auto; }
+            #mainNavTabs { position: static; z-index: auto; padding: .75rem 0 0; margin-top: .75rem; gap: .35rem; background: transparent; border-top: 1px solid rgba(45, 70, 55, .6); }
+            #mainNavTabs .nav-tab-btn { justify-content: center; min-height: 3.5rem; padding: .4rem .25rem; font-size: .75rem; line-height: 1rem; }
+            #mainNavTabs #badgePendingTab { top: .25rem; left: calc(50% + .6rem); }
+            #roleBannerText { -webkit-line-clamp: 3; }
+        }
+
+        /* PC: tab nằm ngang, nút canh phải theo tiêu đề */
+        @media (min-width: 1024px) {
+            #mainNavTabs { display: flex; }
+            #mainNavTabs .nav-tab-btn { position: static; flex-direction: row; min-height: 2.5rem; gap: .5rem; padding: .5rem 1rem; font-size: .875rem; white-space: nowrap; }
+            #mainNavTabs .nav-tab-btn > i { font-size: .875rem; }
+            #mainNavTabs #badgePendingTab { position: static; padding: 0 .5rem; font-size: .75rem; }
+            #roleBannerText { display: block; cursor: default; }
+            .sec-head { flex-direction: row; align-items: center; justify-content: space-between; }
+            .sec-head > div:first-child { flex: 1; min-width: 0; }
+            .sec-head .cta-bar { flex-shrink: 0; flex-wrap: nowrap; }
+            .cta-search { flex: none; width: 15rem; min-width: 0; }
+        }
+
+        /* Điện thoại xoay ngang: không ghim header để khỏi che nội dung */
+        @media (max-height: 500px) { #appHeader { position: static; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-core-gold selection:text-core-deep">
 
     <!-- ==================== HEADER ==================== -->
-    <header class="sticky top-0 z-40 bg-core-deep/95 backdrop-blur-md border-b border-core-gold/30 shadow-2xl">
+    <header id="appHeader" class="sticky top-0 z-40 bg-core-deep/95 backdrop-blur-md border-b border-core-gold/30 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
-                
-                <!-- Brand Emblem: Spinning Vinyl SVG + Title -->
-                <div class="flex items-center justify-between">
+            <div id="hdrTop">
+                <div id="hdrBrand">
                     <div class="flex items-center gap-3.5 vinyl-wrap">
                         <div class="w-12 h-12 shrink-0">
                             <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
@@ -117,18 +242,17 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Mobile Notification Bell -->
-                    <button type="button" id="btnNotifMobile" class="lg:hidden relative p-2.5 rounded-xl bg-core-card border border-core-gold/40 text-core-gold">
-                        <i class="fa-solid fa-bell"></i>
-                        <span id="badgeNotifMobile" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-core-amber text-core-cream">0</span>
-                    </button>
                 </div>
 
-                <!-- Right Controls: Role Switcher + Owner Notification Bell -->
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <div class="flex flex-wrap items-center gap-1.5 bg-core-card p-1.5 rounded-xl border border-core-gold/30">
-                        <span class="text-xs text-core-creamDim pl-1.5 hidden sm:inline"><i class="fa-solid fa-key text-core-gold mr-1"></i>Chế độ:</span>
+                <!-- Đồng hồ -->
+                <div id="liveClock" data-notr class="px-3 py-1.5 rounded-xl bg-core-card border border-core-gold/35 text-right leading-tight">
+                            <div id="clockTime" class="text-sm font-bold text-core-gold tabular-nums"></div>
+                            <div id="clockDate" class="text-[11px] text-core-creamDim"></div>
+                        </div>
+
+                <!-- Tài khoản đang đăng nhập -->
+                <div id="hdrUser" class="flex items-center gap-1.5 bg-core-card p-1.5 rounded-xl border border-core-gold/30">
+                        <span class="text-xs text-core-creamDim pl-1.5 hidden"><i class="fa-solid fa-key text-core-gold mr-1"></i>Chế độ:</span>
                         <div class="flex rounded-lg bg-core-deep p-1 gap-1" id="rolePills">
                             <button type="button" data-role="owner" class="role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-crown"></i> Chủ Quán
@@ -147,14 +271,13 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2">
-                        <div id="liveClock" data-notr class="px-3 py-1.5 rounded-xl bg-core-card border border-core-gold/35 text-right leading-tight">
-                            <div id="clockTime" class="text-sm font-bold text-core-gold tabular-nums"></div>
-                            <div id="clockDate" class="text-[11px] text-core-creamDim"></div>
-                        </div>
-                        <button type="button" data-st="lang" id="btnLang" class="px-3 py-2 rounded-xl bg-core-card border border-core-gold/35 hover:border-core-gold text-xs font-bold transition"><span id="langVi" class="text-core-gold">VI</span> <span class="text-core-border">|</span> <span id="langEn" class="text-core-creamDim">EN</span></button>
-                    </div>
-                    <!-- Desktop Notification Bell -->
+                <!-- Ngôn ngữ + Thông báo -->
+                <div id="hdrTools">
+                    <button type="button" data-st="lang" id="btnLang" class="px-3 py-2 rounded-xl bg-core-card border border-core-gold/35 hover:border-core-gold text-xs font-bold transition"><span id="langVi" class="text-core-gold">VI</span> <span class="text-core-border">|</span> <span id="langEn" class="text-core-creamDim">EN</span></button>
+                    <button type="button" id="btnNotifMobile" class="lg:hidden relative p-2.5 rounded-xl bg-core-card border border-core-gold/40 text-core-gold">
+                        <i class="fa-solid fa-bell"></i>
+                        <span id="badgeNotifMobile" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-core-amber text-core-cream">0</span>
+                    </button>
                     <button type="button" id="btnNotifDesktop" class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-core-card border border-core-gold/35 hover:border-core-gold text-xs font-medium text-core-cream transition">
                         <i class="fa-solid fa-bell text-core-gold"></i>
                         <span>Thông Báo Chủ Quán</span>
@@ -164,7 +287,7 @@
             </div>
 
             <!-- 5 Main Navigation Tabs -->
-            <nav class="flex items-center gap-2 overflow-x-auto pt-3 mt-2 border-t border-core-border/60" id="mainNavTabs">
+            <nav id="mainNavTabs">
                 <button type="button" data-tab="staff" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-id-card-clip"></i> Nhân viên
                 </button>
@@ -190,8 +313,8 @@
 
     <!-- ==================== PERMISSION & STATUS BANNER ==================== -->
     <div class="bg-core-card/80 border-b border-core-gold/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div id="roleBannerText" class="flex items-center gap-2 text-core-cream"></div>
+        <div id="roleBanner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 text-xs">
+            <div id="roleBannerText" class="text-core-cream" title="Bấm để xem đầy đủ"></div>
             <div class="flex items-center gap-2">
                 <button type="button" id="btnQuickPending" class="px-3 py-1 rounded-full bg-core-amber/20 text-core-cream border border-core-amber/50 hover:bg-core-amber/30 transition flex items-center gap-1.5 font-medium">
                     <span class="w-2 h-2 rounded-full bg-core-amber animate-ping"></span>
@@ -206,17 +329,17 @@
 
         <!-- ==================== TAB 1: NHÂN VIÊN & LƯƠNG ==================== -->
         <section id="panel-staff" class="tab-panel space-y-5">
-            <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="speakeasy-card rounded-2xl p-4 sm:p-5 sec-head">
                 <div>
                     <h2 class="font-display text-lg sm:text-xl font-bold text-core-gold tracking-wide">Thẻ Định Danh Nhân Viên, Chấm Buổi & Trả Lương</h2>
                     <p class="text-xs text-core-creamDim mt-1">Quản lý thẻ VIP Pass nhân sự, điều chỉnh số buổi làm, thưởng/phạt và chốt biên lai trả lương vào kho lưu trữ riêng từng người.</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <div class="relative">
+                <div class="cta-bar">
+                    <div class="relative cta-search">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-core-gold/70 text-xs"></i>
-                        <input type="text" id="inputSearchStaff" placeholder="Tìm tên, mã TC-xx..." class="bg-core-deep border border-core-gold/35 rounded-xl pl-8 pr-3 py-2 text-xs text-core-cream placeholder-core-creamDim/50 focus:outline-none focus:border-core-gold w-48 sm:w-56">
+                        <input type="text" id="inputSearchStaff" placeholder="Tìm tên, mã TC-xx..." class="bg-core-deep border border-core-gold/35 rounded-xl pl-8 pr-3 py-2 text-xs text-core-cream placeholder-core-creamDim/50 focus:outline-none focus:border-core-gold w-full">
                     </div>
-                    <div id="staffHeaderActions"></div>
+                    <div id="staffHeaderActions" class="cta-slot"></div>
                 </div>
             </div>
 
@@ -232,7 +355,7 @@
             
             <!-- Operating Hours Panel -->
             <div class="speakeasy-card rounded-2xl p-4 sm:p-5 space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="sec-head">
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="px-2.5 py-0.5 rounded-full bg-core-gold/15 text-core-gold border border-core-gold/40 text-[11px] font-bold">
@@ -242,7 +365,7 @@
                         </div>
                         <p id="hoursSubText" class="text-xs text-core-creamDim mt-1"></p>
                     </div>
-                    <div id="hoursHeaderActions" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+                    <div id="hoursHeaderActions" class="cta-bar"></div>
                 </div>
 
                 <!-- 7 Days Grid -->
@@ -251,16 +374,16 @@
 
             <!-- Weekly Schedule Matrix -->
             <div class="speakeasy-card rounded-2xl p-4 sm:p-5 space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="sec-head">
                     <div>
                         <h3 class="font-display text-lg font-bold text-core-gold tracking-wide">Bảng Phân Ca Nhân Viên Trong Tuần</h3>
                         <p id="scheduleSubText" class="text-xs text-core-creamDim mt-1"></p>
                     </div>
-                    <div id="scheduleHeaderActions" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+                    <div id="scheduleHeaderActions" class="cta-bar"></div>
                 </div>
 
                 <div class="overflow-x-auto rounded-xl border border-core-gold/25">
-                    <table class="w-full text-left border-collapse min-w-[920px]">
+                    <table id="scheduleTable" class="w-full text-left border-collapse min-w-[920px]">
                         <thead id="scheduleMatrixHead" class="bg-core-deep border-b border-core-gold/30 text-xs uppercase tracking-wider text-core-creamDim"></thead>
                         <tbody id="scheduleMatrixBody" class="divide-y divide-core-border/60 text-xs"></tbody>
                     </table>
@@ -270,7 +393,7 @@
 
         <!-- ==================== TAB 3: SỰ KIỆN / EVENT ==================== -->
         <section id="panel-events" class="tab-panel hidden space-y-5">
-            <div class="speakeasy-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="speakeasy-card rounded-2xl p-5 sm:p-6 sec-head">
                 <div>
                     <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-core-amber/20 border border-core-amber/45 text-core-amber text-[11px] font-bold mb-2">
                         <i class="fa-solid fa-record-vinyl"></i> SPECIAL NIGHTS & VINYL SESSIONS
@@ -278,7 +401,7 @@
                     <h2 class="font-display text-xl font-bold text-core-gold tracking-wide">Chương Trình & Sự Kiện Tại THE CORE</h2>
                     <p class="text-xs text-core-creamDim mt-1">Lên kế hoạch các đêm nhạc đĩa than, Guest Bartender Takeover và sự kiện đặc biệt mở rộng giờ phục vụ.</p>
                 </div>
-                <div id="eventHeaderActions" class="shrink-0"></div>
+                <div id="eventHeaderActions" class="cta-bar"></div>
             </div>
 
             <div id="eventsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -286,7 +409,7 @@
 
         <!-- ==================== TAB 4: DUYỆT YÊU CẦU / PENDING ==================== -->
         <section id="panel-pending" class="tab-panel hidden space-y-5">
-            <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="speakeasy-card rounded-2xl p-4 sm:p-5 sec-head">
                 <div>
                     <h2 class="font-display text-lg font-bold text-core-gold tracking-wide flex items-center gap-2">
                         <i class="fa-solid fa-stamp text-core-amber"></i> Hàng Đợi Phê Duyệt (Pending Approval Queue)
@@ -306,14 +429,14 @@
 
         <!-- ==================== TAB 5: LỊCH SỬ & RESTORE ==================== -->
         <section id="panel-history" class="tab-panel hidden space-y-5">
-            <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="speakeasy-card rounded-2xl p-4 sm:p-5 sec-head">
                 <div>
                     <h2 class="font-display text-lg font-bold text-core-gold tracking-wide flex items-center gap-2">
                         <i class="fa-solid fa-clock-rotate-left text-core-goldLight"></i> Lịch Sử Quản Lý & Khôi Phục Trạng Thái (Restore)
                     </h2>
                     <p id="historyRoleDesc" class="text-xs text-core-creamDim mt-1"></p>
                 </div>
-                <div id="historyHeaderActions" class="shrink-0"></div>
+                <div id="historyHeaderActions" class="cta-bar"></div>
             </div>
 
             <div id="historyListContainer" class="space-y-3.5"></div>
@@ -356,15 +479,15 @@
     </div>
 
     <!-- ==================== UNIVERSAL MODAL ==================== -->
-    <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-core-bg art-deco-frame rounded-2xl max-w-2xl w-full overflow-hidden my-auto">
+    <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm sm:p-4 overflow-y-auto">
+        <div id="appModalBox" class="bg-core-bg art-deco-frame rounded-2xl max-w-2xl w-full overflow-hidden my-auto">
             <div class="p-4 sm:p-5 bg-core-deep border-b border-core-gold/30 flex items-center justify-between gap-3">
                 <h3 id="appModalTitle" class="font-display text-base sm:text-lg font-bold text-core-gold tracking-wide">Tiêu Đề</h3>
                 <button type="button" id="btnCloseAppModal" class="w-8 h-8 rounded-lg bg-core-card text-core-creamDim hover:text-core-gold border border-core-border flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div id="appModalBody" class="p-5 max-h-[78vh] overflow-y-auto"></div>
+            <div id="appModalBody" class="p-5 overflow-y-auto"></div>
         </div>
     </div>
 
@@ -872,7 +995,7 @@
                     const isSelf = role === 'staff' && state.activeStaffId === s.id;
 
                     return `
-                    <div class="speakeasy-card rounded-2xl p-5 flex flex-col justify-between gap-4 relative overflow-hidden ${isSelf ? 'ring-2 ring-core-amber' : ''}">
+                    <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 relative overflow-hidden staff-card ${isSelf ? 'ring-2 ring-core-amber' : ''}">
                         <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-core-gold to-transparent"></div>
                         
                         <!-- Card Header -->
@@ -898,13 +1021,13 @@
                         </div>
 
                         <!-- Session & Bonus Counter Box -->
-                        <div class="bg-core-deep/85 rounded-xl p-3.5 border border-core-border grid grid-cols-3 gap-2 items-center text-xs">
+                        <div class="bg-core-deep/85 rounded-xl p-3.5 border border-core-border grid gap-3 items-center text-xs pay-box">
                             <div>
                                 <span class="text-[11px] text-core-creamDim block mb-1">Số buổi làm</span>
                                 <div class="inline-flex items-center gap-2 bg-core-card px-2 py-1 rounded-lg border border-core-gold/30">
-                                    ${canManage ? `<button type="button" data-action="dec-session" data-id="${escapeHTML(s.id)}" class="staff-action-btn text-core-creamDim hover:text-rose-400 font-bold px-1">-</button>` : ''}
+                                    ${canManage ? `<button type="button" data-action="dec-session" data-id="${escapeHTML(s.id)}" class="staff-action-btn step-btn text-core-creamDim hover:text-rose-400 font-bold px-1" aria-label="Bớt 1 buổi">-</button>` : ''}
                                     <span class="font-bold text-core-cream">${s.sessions}</span>
-                                    ${canManage ? `<button type="button" data-action="inc-session" data-id="${escapeHTML(s.id)}" class="staff-action-btn text-core-creamDim hover:text-emerald-400 font-bold px-1">+</button>` : ''}
+                                    ${canManage ? `<button type="button" data-action="inc-session" data-id="${escapeHTML(s.id)}" class="staff-action-btn step-btn text-core-creamDim hover:text-emerald-400 font-bold px-1" aria-label="Thêm 1 buổi">+</button>` : ''}
                                 </div>
                             </div>
                             <div>
@@ -914,27 +1037,27 @@
                                     : `<span class="font-mono text-core-goldLight font-semibold">${formatVND(s.bonus)}</span>`
                                 }
                             </div>
-                            <div class="text-right">
+                            <div class="text-right pay-total">
                                 <span class="text-[11px] text-core-creamDim block mb-1">Tạm tính nhận</span>
                                 <span class="font-bold text-emerald-400 font-mono text-sm">${formatVND(totalPay)}</span>
                             </div>
                         </div>
 
                         <!-- Card Footer Actions -->
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-core-border/60">
-                            <button type="button" data-action="view-history" data-id="${escapeHTML(s.id)}" class="staff-action-btn px-3 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-gold border border-core-gold/35 text-xs font-semibold transition flex items-center gap-1.5">
+                        <div class="staff-actions pt-3 border-t border-core-border/60">
+                            <button type="button" data-action="view-history" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-his px-3 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-gold border border-core-gold/35 text-xs font-semibold transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-box-archive"></i> Hồ Sơ & Lịch Sử Riêng
                             </button>
 
-                            <div class="flex flex-wrap items-center gap-1.5">
+                            <div class="contents">
                                 ${canManage ? `
-                                    <button type="button" data-action="settle-pay" data-id="${escapeHTML(s.id)}" class="staff-action-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition">
+                                    <button type="button" data-action="settle-pay" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-pay px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition">
                                         <i class="fa-solid fa-money-check-dollar mr-1"></i>Chốt & Trả Lương
                                     </button>
-                                    <button type="button" data-action="edit-staff" data-id="${escapeHTML(s.id)}" class="staff-action-btn px-2.5 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-cream border border-core-border text-xs font-medium transition" title="${role === 'owner' ? 'Sửa thẻ trực tiếp' : 'Đề xuất sửa thẻ (Pending)'}">
+                                    <button type="button" data-action="edit-staff" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-edit px-2.5 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-cream border border-core-border text-xs font-medium transition" title="${role === 'owner' ? 'Sửa thẻ trực tiếp' : 'Đề xuất sửa thẻ (Pending)'}">
                                         <i class="fa-solid fa-pen"></i> Sửa Thẻ
                                     </button>
-                                    <button type="button" data-action="delete-staff" data-id="${escapeHTML(s.id)}" class="staff-action-btn px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-xs font-medium transition" title="${role === 'owner' ? 'Xóa trực tiếp' : 'Đề xuất xóa (Pending)'}">
+                                    <button type="button" data-action="delete-staff" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-del px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-xs font-medium transition" title="${role === 'owner' ? 'Xóa trực tiếp' : 'Đề xuất xóa (Pending)'}">
                                         <i class="fa-solid fa-trash"></i> Xóa
                                     </button>
                                 ` : ''}
@@ -1039,7 +1162,7 @@
                     let shiftBtns = '';
                     if (role === 'owner' || role === 'manager') {
                         shiftBtns = `
-                            <div class="flex items-center gap-1.5 mt-2">
+                            <div class="shift-btns flex flex-wrap items-center gap-1.5 mt-2">
                                 <button type="button" data-shift-id="${escapeHTML(sh.id)}" class="btn-edit-shift text-[10px] px-2 py-0.5 rounded bg-core-card hover:bg-core-cardHover text-core-gold border border-core-gold/35">Sửa giờ</button>
                                 ${state.shifts.length > 1 ? `<button type="button" data-shift-id="${escapeHTML(sh.id)}" class="btn-del-shift text-[10px] px-2 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35">Bớt ca</button>` : ''}
                             </div>
@@ -1102,7 +1225,7 @@
                                 <p class="text-xs text-core-creamDim/90 bg-core-deep/75 p-3 rounded-xl border border-core-border/70 leading-relaxed">${escapeHTML(ev.notes)}</p>
                             </div>
                             ${canEdit ? `
-                                <div class="flex items-center justify-end gap-2 pt-2 border-t border-core-border/60">
+                                <div class="row-actions pt-3 border-t border-core-border/60">
                                     <button type="button" data-event-id="${escapeHTML(ev.id)}" class="btn-edit-event px-3 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-gold border border-core-gold/35 text-xs font-semibold">
                                         <i class="fa-solid fa-pen mr-1"></i>${role === 'owner' ? 'Sửa' : 'Đề xuất sửa'}
                                     </button>
@@ -1169,7 +1292,7 @@
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-2 shrink-0">
+                            <div class="row-actions shrink-0">
                                 ${canApprove ? `
                                     <button type="button" data-req-id="${escapeHTML(req.id)}" data-decision="approve" class="btn-process-req px-4 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition shadow">
                                         <i class="fa-solid fa-check mr-1"></i>Duyệt (${role === 'manager' ? 'Manager' : 'Chủ Quán'})
@@ -1240,7 +1363,7 @@
                                 <p class="text-xs text-core-creamDim">${escapeHTML(h.detail)}</p>
                                 <div class="text-[11px] text-core-goldLight pt-1"><i class="fa-solid fa-database text-core-gold mr-1"></i>Bản chụp dữ liệu: <strong>${escapeHTML(snapInfo)}</strong></div>
                             </div>
-                            <div class="shrink-0">${btnHtml}</div>
+                            <div class="row-actions shrink-0">${btnHtml}</div>
                         </div>
                     `;
                 }).join('');
@@ -1317,6 +1440,18 @@
                 `);
             }
 
+            // Mã trống kế tiếp: tính cả thẻ đang chờ duyệt, không dùng lại mã đã xóa nằm giữa danh sách
+            function pendingStaffIds() {
+                return state.pendingRequests
+                    .filter(r => r.status === 'pending' && r.actionType === 'STAFF_ADD')
+                    .map(r => r.payload.staffObj.id);
+            }
+            function nextStaffId() {
+                const nums = state.staff.map(s => s.id).concat(pendingStaffIds())
+                    .map(id => parseInt((/^TC-(\d+)$/.exec(id) || [])[1], 10) || 0);
+                return 'TC-' + String(Math.max(0, ...nums) + 1).padStart(2, '0');
+            }
+
             // 2. Add / Edit Staff Modal
             function showStaffFormModal(staffId) {
                 const role = state.currentRole;
@@ -1324,7 +1459,7 @@
 
                 const isEdit = Boolean(staffId);
                 const st = isEdit ? findStaff(staffId) : null;
-                const suggestedId = isEdit ? st.id : `TC-0${state.staff.length + 1}`;
+                const suggestedId = isEdit ? st.id : nextStaffId();
                 const title = isEdit
                     ? (role === 'owner' ? `Chỉnh Sửa Thẻ: ${st.name}` : `Đề Xuất Sửa Thẻ: ${st.name} (Pending)`)
                     : (role === 'owner' ? 'Thêm Thẻ Nhân Viên Mới' : 'Đề Xuất Thêm Nhân Viên (Pending)');
@@ -1346,14 +1481,14 @@
                             </div>
                             <div>
                                 <label class="text-core-creamDim block mb-1">Số điện thoại</label>
-                                <input type="text" name="phone" value="${isEdit ? escapeHTML(st.phone) : ''}" placeholder="0909 xxx xxx" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="tel" name="phone" value="${isEdit ? escapeHTML(st.phone) : ''}" placeholder="0909 xxx xxx" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="text-core-creamDim block mb-1">Đơn giá lương / buổi (VNĐ) *</label>
-                                <input type="number" name="wage" value="${isEdit ? st.wage : 300000}" step="10000" min="0" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="number" name="wage" value="${isEdit ? st.wage : 300000}" step="1000" min="0" inputmode="numeric" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                         </div>
-                        <div class="flex justify-end gap-2 pt-3">
+                        <div class="form-actions pt-3">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">
                                 ${role === 'owner' ? 'Lưu Thay Đổi' : 'Gửi Pending Chủ Quán'}
@@ -1371,9 +1506,9 @@
                     <form id="formBonusSubmit" data-staff-id="${escapeHTML(st.id)}" class="space-y-3 text-xs">
                         <div>
                             <label class="text-core-creamDim block mb-1">Số tiền thưởng/tips (số dương) hoặc khấu trừ (số âm) VNĐ:</label>
-                            <input type="number" name="bonus" value="${st.bonus}" step="10000" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2.5 text-sm text-core-cream">
+                            <input type="number" name="bonus" value="${st.bonus}" step="1000" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2.5 text-sm text-core-cream">
                         </div>
-                        <div class="flex justify-end gap-2 pt-2">
+                        <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Lưu Điều Chỉnh</button>
                         </div>
@@ -1404,7 +1539,7 @@
                             <label class="text-core-creamDim block mb-1">Ghi chú chương trình ngày</label>
                             <input type="text" name="note" value="${escapeHTML(h.note)}" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
-                        <div class="flex justify-end gap-2 pt-2">
+                        <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Áp Dụng Ngay' : 'Gửi Pending Chủ Quán'}</button>
                         </div>
@@ -1429,7 +1564,7 @@
                             <label class="text-core-creamDim block mb-1">Khung thời gian *</label>
                             <input type="text" name="timeRange" value="${isEdit ? escapeHTML(sh.timeRange) : ''}" placeholder="VD: 18:00 - 20:00 hoặc 00:00 - 03:00" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
-                        <div class="flex justify-end gap-2 pt-2">
+                        <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Lưu Khung Ca' : 'Gửi Pending Chủ Quán'}</button>
                         </div>
@@ -1462,7 +1597,7 @@
                                 ${available.map(s => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)} (${escapeHTML(s.role)})</option>`).join('')}
                             </select>
                         </div>
-                        <div class="flex justify-end gap-2 pt-2">
+                        <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Xác Nhận Xếp Ca</button>
                         </div>
@@ -1505,7 +1640,7 @@
                             <label class="text-core-creamDim block mb-1">Lý do gửi yêu cầu *</label>
                             <input type="text" name="reason" placeholder="VD: Xin tăng ca đêm Vinyl Night / Bận việc gia đình" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
-                        <div class="flex justify-end gap-2 pt-2">
+                        <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Gửi Yêu Cầu Pending</button>
                         </div>
@@ -1558,7 +1693,7 @@
                             <label class="text-core-creamDim block mb-1">Ghi chú chương trình & Checklist</label>
                             <textarea name="notes" rows="3" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">${isEdit ? escapeHTML(ev.notes) : ''}</textarea>
                         </div>
-                        <div class="flex justify-end gap-2 pt-2">
+                        <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Lưu Sự Kiện' : 'Gửi Pending Chủ Quán'}</button>
                         </div>
@@ -1646,6 +1781,10 @@
             document.addEventListener('click', function (e) {
                 const target = e.target;
 
+                // Mở rộng / thu gọn mô tả quyền trên điện thoại
+                const bannerText = target.closest('#roleBannerText');
+                if (bannerText) { bannerText.classList.toggle('is-open'); return; }
+
                 // Role switchers
                 const rolePill = target.closest('.role-pill');
                 if (rolePill) {
@@ -1660,6 +1799,7 @@
                 if (navTab) {
                     activeMainTab = navTab.getAttribute('data-tab');
                     renderHeaderAndRole();
+                    window.scrollTo({ top: 0 });
                     return;
                 }
 
@@ -2060,16 +2200,19 @@
             document.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const form = e.target;
+                // Dùng getAttribute: form thẻ NV có ô name="id" nên form.id trả về ô input chứ không phải id của form
+                const formId = form.getAttribute('id');
 
                 // 1. Add / Edit Staff Form
-                if (form.id === 'formStaffSubmit') {
+                if (formId === 'formStaffSubmit') {
                     const editId = form.getAttribute('data-edit-id');
                     const fd = new FormData(form);
                     const id = String(fd.get('id') || '').trim().toUpperCase();
                     const name = String(fd.get('name') || '').trim();
                     const roleStr = String(fd.get('role') || '').trim();
                     const phone = String(fd.get('phone') || '').trim() || 'Chưa cập nhật';
-                    const wage = parseInt(fd.get('wage'), 10) || 300000;
+                    const wageRaw = parseInt(fd.get('wage'), 10);
+                    const wage = Number.isNaN(wageRaw) ? 300000 : wageRaw;
 
                     if (!id || !name || !roleStr) return;
 
@@ -2107,7 +2250,7 @@
                             showToast(`Đã gửi yêu cầu sửa thẻ ${name} — Chờ Chủ quán duyệt Pending!`, 'warning');
                         }
                     } else {
-                        if (findStaff(id)) {
+                        if (findStaff(id) || pendingStaffIds().includes(id)) {
                             showToast(`Mã nhân viên ${id} đã tồn tại!`, 'error');
                             return;
                         }
@@ -2146,7 +2289,7 @@
                 }
 
                 // 2. Bonus Form
-                if (form.id === 'formBonusSubmit') {
+                if (formId === 'formBonusSubmit') {
                     const stId = form.getAttribute('data-staff-id');
                     const st = findStaff(stId);
                     if (st) {
@@ -2161,7 +2304,7 @@
                 }
 
                 // 3. Operating Hour Day Form
-                if (form.id === 'formHourDaySubmit') {
+                if (formId === 'formHourDaySubmit') {
                     const dayIdx = parseInt(form.getAttribute('data-day-idx'), 10);
                     const fd = new FormData(form);
                     const openTime = String(fd.get('openTime') || '20:00');
@@ -2200,7 +2343,7 @@
                 }
 
                 // 4. Add / Edit Shift Slot Form
-                if (form.id === 'formShiftSlotSubmit') {
+                if (formId === 'formShiftSlotSubmit') {
                     const shiftId = form.getAttribute('data-shift-id');
                     const fd = new FormData(form);
                     const name = String(fd.get('name') || '').trim();
@@ -2268,7 +2411,7 @@
                 }
 
                 // 5. Assign Slot Form
-                if (form.id === 'formAssignSlotSubmit') {
+                if (formId === 'formAssignSlotSubmit') {
                     const slotKey = form.getAttribute('data-slot');
                     const fd = new FormData(form);
                     const staffId = String(fd.get('staffId') || '');
@@ -2301,7 +2444,7 @@
                 }
 
                 // 6. Staff Shift Request Form
-                if (form.id === 'formStaffReqSubmit') {
+                if (formId === 'formStaffReqSubmit') {
                     const st = findStaff(state.activeStaffId);
                     if (!st) return;
                     const fd = new FormData(form);
@@ -2333,7 +2476,7 @@
                 }
 
                 // 7. Event Form
-                if (form.id === 'formEventSubmit') {
+                if (formId === 'formEventSubmit') {
                     const editId = form.getAttribute('data-event-id');
                     const fd = new FormData(form);
                     const evtObj = {
@@ -3217,7 +3360,7 @@
 
             // ---- Modal helpers ----
             const field = (label, inner) => `<div><label class="text-core-creamDim block mb-1">${label}</label>${inner}</div>`;
-            const actions = (label) => `<div class="flex justify-end gap-2 pt-2"><button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button><button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${label}</button></div>`;
+            const actions = (label) => `<div class="form-actions pt-2"><button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button><button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${label}</button></div>`;
             const contactOptions = sel => Object.keys(CONTACT_TYPES).map(k => `<option value="${k}" ${k === sel ? 'selected' : ''}>${CONTACT_TYPES[k].l}</option>`).join('');
 
             let avatarTarget = null;
@@ -3244,7 +3387,7 @@
                             ${field('Vai trò', `<select name="role" ${self ? 'disabled' : ''} class="${INP}">${roleOpts}</select>`)}
                             ${field('Liên kết thẻ nhân viên', `<select name="staffId" class="${INP}">${staffOpts}</select>`)}
                         </div>
-                        <div class="flex justify-end"><button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Lưu hồ sơ</button></div>
+                        <div class="form-actions pt-2"><button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Lưu hồ sơ</button></div>
                     </form>
                     <div class="space-y-2"><h4 class="font-bold text-core-gold">Liên hệ</h4>${rows}${ob('oc-add', '', '<i class="fa-solid fa-plus mr-1"></i>Thêm liên hệ')}</div>
                     <div class="space-y-2"><h4 class="font-bold text-core-gold">Mã QR thanh toán</h4>${qrs ? `<div class="grid grid-cols-2 gap-3">${qrs}</div>` : '<p class="text-core-creamDim italic">Chưa có mã QR nào.</p>'}${ob('oq-add', '', '<i class="fa-solid fa-qrcode mr-1"></i>Thêm mã QR')}</div>
@@ -3405,13 +3548,13 @@
             // ---- Sự kiện submit ----
             document.addEventListener('submit', async function (e) {
                 e.preventDefault();
-                const f = e.target, fd = new FormData(f);
+                const f = e.target, fd = new FormData(f), fid = f.getAttribute('id');
                 const str = k => String(fd.get(k) || '').trim();
 
                                 const a = curAcc();
                 if (!a) return;
 
-                if (f.id === 'formAccAdd' && a.role === 'owner') {
+                if (fid === 'formAccAdd' && a.role === 'owner') {
                     const o = { role: str('role'), email: str('email').toLowerCase(), displayName: str('displayName'), staffId: str('staffId'), title: str('title') };
                     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) { showToast('Email không hợp lệ.', 'error'); return; }
                     if (state.accounts.some(x => x.email === o.email)) { showToast('Email này đã được cấp quyền.', 'error'); return; }
@@ -3420,7 +3563,7 @@
                     state.accounts.push(mkAccount(o));
                     saveState(); closeModal(); renderAll();
                     showToast(`Đã cấp quyền ${ROLE_LABEL[o.role]} cho ${o.email}.`, 'success');
-                } else if (f.id === 'formOwnerProf' && a.role === 'owner') {
+                } else if (fid === 'formOwnerProf' && a.role === 'owner') {
                     const id = f.dataset.id, tg = state.accounts.find(x => x.id === id);
                     if (!tg) return;
                     const email = str('email').toLowerCase(), role = str('role') || tg.role, staffId = str('staffId');
@@ -3431,20 +3574,20 @@
                     tg.email = email; tg.displayName = str('displayName') || tg.displayName; tg.title = str('title'); tg.role = role; tg.staffId = role === 'staff' ? staffId : '';
                     prof(id).nickname = str('nickname');
                     saveState(); renderAll(); modalOwnerProfile(id); showToast('Đã lưu hồ sơ.', 'success');
-                } else if (f.id === 'formContact' && a.role === 'owner' && f.dataset.acc) {
+                } else if (fid === 'formContact' && a.role === 'owner' && f.dataset.acc) {
                     const type = str('type'), value = str('value'), id = f.dataset.id, pr = prof(f.dataset.acc);
                     if (!value) return;
                     if (!id) pr.contacts.push({ id: 'C' + rnd(), type, value });
                     else { const c = pr.contacts.find(x => x.id === id); if (c) { c.type = type; c.value = value; } }
                     saveState(); renderAll(); modalOwnerProfile(f.dataset.acc); showToast('Đã lưu thông tin liên hệ.', 'success');
-                } else if (f.id === 'formQr' && a.role === 'owner' && f.dataset.acc) {
+                } else if (fid === 'formQr' && a.role === 'owner' && f.dataset.acc) {
                     const label = str('label'), id = f.dataset.id, file = fd.get('image'), pr = prof(f.dataset.acc);
                     let image = '';
                     try { if (file && file.size) image = await readImg(file, 480); } catch (err) { showToast('Không đọc được ảnh QR.', 'error'); return; }
                     if (!id) { if (!image) return; pr.qrs.push({ id: 'Q' + rnd(), label, image }); }
                     else { const q = pr.qrs.find(x => x.id === id); if (q) { q.label = label; if (image) q.image = image; } }
                     saveState(); renderAll(); modalOwnerProfile(f.dataset.acc); showToast('Đã lưu mã QR.', 'success');
-                } else if (f.id === 'formContact' && a.role !== 'owner') {
+                } else if (fid === 'formContact' && a.role !== 'owner') {
                     const type = str('type'), value = str('value'), id = f.dataset.id, pr = prof(a.id);
                     if (!value) return;
                     if (!id) {
@@ -3453,7 +3596,7 @@
                     } else {
                         sendProfReq('PROF_CONTACT_EDIT', `${a.displayName} xin sửa liên hệ ${(CONTACT_TYPES[type] || CONTACT_TYPES.other).l}`, `Đổi thành: ${value}`, { accId: a.id, contactId: id, type, value });
                     }
-                } else if (f.id === 'formQr' && a.role !== 'owner') {
+                } else if (fid === 'formQr' && a.role !== 'owner') {
                     const label = str('label'), id = f.dataset.id, file = fd.get('image'), pr = prof(a.id);
                     let image = '';
                     try { if (file && file.size) image = await readImg(file, 480); } catch (err) { showToast('Không đọc được ảnh QR.', 'error'); return; }
