@@ -397,8 +397,11 @@
                         • <strong class="text-core-goldLight">Yêu cầu từ Manager</strong> (sửa/xóa thẻ NV, đổi giờ mở quán, sự kiện, restore lịch sử): Chỉ cần <strong class="text-core-gold">Chủ quán duyệt</strong>.
                     </p>
                 </div>
-                <div class="px-3.5 py-2 rounded-xl bg-core-deep border border-core-gold/30 text-xs text-core-creamDim shrink-0">
-                    Đang thao tác: <strong id="pendingCurrentRoleLabel" class="text-core-gold uppercase">CHỦ QUÁN</strong>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <div id="pendingHeaderActions"></div>
+                    <div class="px-3.5 py-2 rounded-xl bg-core-deep border border-core-gold/30 text-xs text-core-creamDim">
+                        Đang thao tác: <strong id="pendingCurrentRoleLabel" class="text-core-gold uppercase">CHỦ QUÁN</strong>
+                    </div>
                 </div>
             </div>
 
@@ -551,7 +554,7 @@
 
             let state = loadState();
             let activeMainTab = 'staff';
-            let openStaffDetailId = null; // Theo dõi thẻ nhân viên đang mở trong modal để cập nhật trực tiếp
+            let openStaffDetailId = null;
 
             // ==================== UTILITY HELPERS ====================
             function escapeHTML(str) {
@@ -588,13 +591,11 @@
                 return state.staff.find(s => s.id === id);
             }
 
-            // Tìm tài khoản đã liên kết với thẻ nhân viên để lấy ảnh profile
             function findLinkedAccount(staffId) {
                 if (!staffId || !Array.isArray(state.accounts)) return null;
                 return state.accounts.find(a => a.staffId === staffId) || null;
             }
 
-            // Hiển thị avatar của thẻ nhân viên (lấy từ tài khoản liên kết nếu có)
             function staffAvatarHtml(st, px) {
                 const acc = findLinkedAccount(st.id);
                 const profObj = acc && state.profiles && state.profiles[acc.id] ? state.profiles[acc.id] : null;
@@ -607,7 +608,6 @@
                 return `<div style="${style}" class="rounded-full bg-core-deep border-2 border-core-gold/55 flex items-center justify-center font-display font-bold text-core-gold shrink-0 text-base">${escapeHTML(initial)}</div>`;
             }
 
-            // Đếm số ca được phân công trong lịch tuần hiện tại của nhân viên
             function countWeeklyAssignedShifts(staffId) {
                 let count = 0;
                 for (let d = 0; d < 7; d++) {
@@ -620,7 +620,6 @@
                 return count;
             }
 
-            // Kiểm tra quyền xem thông tin tiền bạc của một thẻ nhân viên
             function canSeeFinancialsOf(staffId) {
                 if (state.currentRole === 'owner' || state.currentRole === 'manager') return true;
                 return Boolean(state.activeStaffId && state.activeStaffId === staffId);
@@ -785,7 +784,6 @@
                 const role = state.currentRole;
                 const canManage = role === 'owner' || role === 'manager';
 
-                // Header action button
                 const actionBox = document.getElementById('staffHeaderActions');
                 if (role === 'owner') {
                     actionBox.innerHTML = `<button type="button" id="btnOpenAddStaff" class="px-4 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-user-plus"></i> Thêm Thẻ Nhân Sự</button>`;
@@ -795,7 +793,6 @@
                     actionBox.innerHTML = '';
                 }
 
-                // Payroll summary bar: Chủ quán & Manager xem toàn quán; Nhân viên chỉ xem phần lương cá nhân mình
                 const summaryBar = document.getElementById('payrollSummaryBar');
                 if (canManage) {
                     let totalFund = 0;
@@ -852,7 +849,6 @@
                     }
                 }
 
-                // Filter compact staff cards
                 const keyword = (document.getElementById('inputSearchStaff').value || '').toLowerCase().trim();
                 const list = state.staff.filter(s =>
                     s.name.toLowerCase().includes(keyword) ||
@@ -866,7 +862,6 @@
                     return;
                 }
 
-                // Thẻ rút gọn: chỉ hiển thị Ảnh đại diện, Tên, Chức danh (bấm vào mở chi tiết phân quyền)
                 grid.innerHTML = list.map(s => {
                     const isSelf = state.activeStaffId && state.activeStaffId === s.id;
                     return `
@@ -905,7 +900,6 @@
                     hoursActions.innerHTML = '';
                 }
 
-                // Render 7 operating hour cards
                 document.getElementById('operatingHoursCards').innerHTML = state.operatingHours.map(h => {
                     const isWeekend = h.dayIndex >= 4;
                     const canClick = role === 'owner' || role === 'manager';
@@ -921,7 +915,6 @@
                     `;
                 }).join('');
 
-                // Schedule matrix header & actions
                 const schSub = document.getElementById('scheduleSubText');
                 const schActions = document.getElementById('scheduleHeaderActions');
                 if (role === 'owner') {
@@ -937,7 +930,6 @@
                         : '';
                 }
 
-                // Table Head
                 document.getElementById('scheduleMatrixHead').innerHTML = `
                     <tr>
                         <th class="p-3.5 font-bold text-core-gold w-48 border-r border-core-border">Khung Giờ / Ca</th>
@@ -950,7 +942,6 @@
                     </tr>
                 `;
 
-                // Table Body
                 document.getElementById('scheduleMatrixBody').innerHTML = state.shifts.map(sh => {
                     let cells = '';
                     for (let d = 0; d < 7; d++) {
@@ -1066,10 +1057,19 @@
                 const container = document.getElementById('pendingQueueContainer');
                 const role = state.currentRole;
 
-                // Bảo mật: Nhân viên không được nhìn thấy thông tin lương trong yêu cầu thêm/sửa thẻ nhân sự của Manager
+                // Bảo mật: Nhân viên không được nhìn thấy thông tin lương trong yêu cầu thêm/sửa thẻ nhân sự
                 const visibleList = role === 'staff'
                     ? state.pendingRequests.filter(r => r.actionType !== 'STAFF_ADD' && r.actionType !== 'STAFF_EDIT')
                     : state.pendingRequests;
+
+                // Nút dọn dẹp các mục đã xử lý dành riêng cho Chủ quán
+                const headerActionsEl = document.getElementById('pendingHeaderActions');
+                const processedCount = state.pendingRequests.filter(r => r.status !== 'pending').length;
+                if (headerActionsEl) {
+                    headerActionsEl.innerHTML = (role === 'owner' && processedCount > 0)
+                        ? `<button type="button" id="btnClearProcessedReqs" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 text-xs font-semibold transition"><i class="fa-solid fa-trash-can mr-1"></i>Xóa mục đã xử lý (${processedCount})</button>`
+                        : '';
+                }
 
                 if (visibleList.length === 0) {
                     container.innerHTML = `<div class="speakeasy-card rounded-2xl p-10 text-center text-xs text-core-creamDim">Không có yêu cầu nào trong hàng đợi chờ duyệt.</div>`;
@@ -1087,6 +1087,9 @@
                         if (role === 'owner' && !req.ownerApproved) canApprove = true;
                     }
 
+                    // Chủ quán có thể xóa các mục đã từ chối hoặc đã duyệt khỏi danh sách chờ duyệt (kết quả đã lưu trong Lịch sử)
+                    const canDeleteProcessed = role === 'owner' && !isPending;
+
                     const statusBadge = req.status === 'approved'
                         ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"><i class="fa-solid fa-check mr-1"></i>Đã duyệt & Áp dụng</span>'
                         : (req.status === 'rejected'
@@ -1094,7 +1097,7 @@
                             : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-core-amber/20 text-core-cream border border-core-amber"><i class="fa-solid fa-hourglass-half text-core-amber mr-1"></i>Chờ phê duyệt</span>');
 
                     return `
-                        <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${isPending ? 'border-core-amber/70' : 'opacity-75'}">
+                        <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${isPending ? 'border-core-amber/70' : 'opacity-80'}">
                             <div class="space-y-1.5">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="text-xs font-mono px-2 py-0.5 rounded bg-core-deep text-core-gold border border-core-gold/35">${escapeHTML(req.id)}</span>
@@ -1114,7 +1117,7 @@
                                         </span>
                                     ` : ''}
                                     <span class="px-2.5 py-1 rounded-lg border ${req.ownerApproved ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-core-deep border-core-border text-core-creamDim'}">
-                                        ${req.ownerApproved ? '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>Chủ Quán: Đã duyệt' : '<i class="fa-regular fa-clock text-core-amber mr-1"></i>Chủ Quán: Chờ duyệt'}
+                                        ${req.ownerApproved ? '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>Chủ Quán: Đã duyệt' : (req.status === 'rejected' ? '<i class="fa-solid fa-circle-xmark text-rose-400 mr-1"></i>Từ chối' : '<i class="fa-regular fa-clock text-core-amber mr-1"></i>Chủ Quán: Chờ duyệt')}
                                     </span>
                                 </div>
                             </div>
@@ -1127,7 +1130,11 @@
                                     <button type="button" data-req-id="${escapeHTML(req.id)}" data-decision="reject" class="btn-process-req px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 font-semibold text-xs transition">
                                         Từ chối
                                     </button>
-                                ` : (isPending ? `<span class="text-xs text-core-creamDim italic">Đang chờ phê duyệt</span>` : '')}
+                                ` : (isPending
+                                    ? `<span class="text-xs text-core-creamDim italic">Đang chờ phê duyệt</span>`
+                                    : (canDeleteProcessed
+                                        ? `<button type="button" data-del-req="${escapeHTML(req.id)}" class="btn-delete-req px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 font-semibold text-xs transition"><i class="fa-solid fa-trash mr-1"></i>Xóa mục này</button>`
+                                        : ''))}
                             </div>
                         </div>
                     `;
@@ -1141,7 +1148,7 @@
                 const actionsEl = document.getElementById('historyHeaderActions');
 
                 if (role === 'owner') {
-                    descEl.innerHTML = 'Chế độ <strong>Chủ Quán</strong>: Toàn quyền bấm <strong>Restore Ngay</strong> để khôi phục toàn bộ trạng thái hệ thống về bất kỳ mốc lịch sử nào.';
+                    descEl.innerHTML = 'Chế độ <strong>Chủ Quán</strong>: Lưu toàn bộ nhật ký vận hành, kết quả duyệt/từ chối yêu cầu và cho phép bấm <strong>Restore Ngay</strong> để khôi phục trạng thái.';
                     actionsEl.innerHTML = `<button type="button" id="btnManualSnapshot" class="px-3.5 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition shadow"><i class="fa-solid fa-camera mr-1"></i>+ Tạo Mốc Lưu Thủ Công</button>`;
                 } else if (role === 'manager') {
                     descEl.innerHTML = 'Chế độ <strong>Manager</strong>: Khi bấm <strong>Restore (Gửi duyệt)</strong>, lệnh sẽ tạo yêu cầu gửi lên Chủ quán phê duyệt.';
@@ -1152,7 +1159,6 @@
                 }
 
                 const listEl = document.getElementById('historyListContainer');
-                // Ẩn các dòng lịch sử chứa số tiền lương đối với nhân viên thường
                 const visibleHistory = role === 'staff'
                     ? state.history.filter(h => !/lương|Lương|₫|VND/i.test((h.title || '') + ' ' + (h.detail || '')))
                     : state.history;
@@ -1214,7 +1220,7 @@
 
             // ==================== WORKFLOW ACTIONS & MODALS ====================
 
-            // 1. CHI TIẾT THẺ NHÂN SỰ (Phân quyền chặt chẽ khi bấm vào thẻ)
+            // 1. CHI TIẾT THẺ NHÂN SỰ
             function showStaffDetailModal(staffId) {
                 const st = findStaff(staffId);
                 if (!st) return;
@@ -1226,7 +1232,6 @@
                 const weeklyScheduled = countWeeklyAssignedShifts(st.id);
                 const displaySessions = (Number(st.sessions) || 0) > 0 ? Number(st.sessions) : weeklyScheduled;
 
-                // NẾU NHÂN VIÊN XEM THẺ NGƯỜI KHÁC HOẶC QUẢN LÝ -> CHỈ HIỆN: Ảnh profile, Chức danh, SĐT, Số buổi làm trong tuần
                 if (!canViewMoney) {
                     openModal(`Thông Tin Nhân Sự: ${st.name}`, `
                         <div class="space-y-4 text-xs">
@@ -1253,7 +1258,6 @@
                     return;
                 }
 
-                // NẾU LÀ CHÍNH CHỦ, MANAGER HOẶC CHỦ QUÁN -> HIỂN THỊ ĐẦY ĐỦ THÔNG TIN & LƯƠNG
                 const totalPay = ((Number(st.sessions) || 0) * (Number(st.wage) || 0)) + (Number(st.bonus) || 0);
 
                 const payHtml = st.payrollHistory.length === 0
@@ -1279,7 +1283,6 @@
 
                 openModal(`Hồ Sơ & Bảng Lương: ${st.name} (${st.id})`, `
                     <div class="space-y-4 text-xs">
-                        <!-- Thông tin cá nhân -->
                         <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-core-deep border border-core-gold/30">
                             <div class="flex items-center gap-3.5">
                                 ${staffAvatarHtml(st, 64)}
@@ -1304,7 +1307,6 @@
                             ` : ''}
                         </div>
 
-                        <!-- Bảng chấm buổi & tính lương -->
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                             <div class="p-3 rounded-xl bg-core-card border border-core-border">
                                 <span class="text-core-creamDim block mb-1">Đơn giá / buổi</span>
@@ -1341,7 +1343,6 @@
                             </div>
                         ` : ''}
 
-                        <!-- Lịch sử lương & lịch sử ca -->
                         <div class="flex gap-2 border-b border-core-border pb-2 pt-1">
                             <button type="button" data-sub="pay" class="modal-sub-btn px-3 py-1.5 rounded-lg bg-core-gold text-core-deep font-bold">Lịch Sử Trả Lương (${st.payrollHistory.length})</button>
                             <button type="button" data-sub="shift" class="modal-sub-btn px-3 py-1.5 rounded-lg bg-core-card text-core-creamDim font-semibold">Lịch Sử Ca Làm (${st.shiftHistory.length})</button>
@@ -1626,7 +1627,7 @@
                 const p = req.payload;
                 if (req.actionType === 'STAFF_ADD') {
                     if (!findStaff(p.staffObj.id)) state.staff.push(p.staffObj);
-                    recordHistory(`Duyệt thêm nhân sự: ${p.staffObj.name} (${p.staffObj.id})`, `Vị trí: ${p.staffObj.role}`, 'Chủ Quán');
+                    recordHistory(`Duyệt thêm nhân sự: ${p.staffObj.name} (${p.staffObj.id})`, `Người gửi: ${req.requesterName} • Vị trí: ${p.staffObj.role}`, 'Chủ Quán');
                 } else if (req.actionType === 'STAFF_EDIT') {
                     const st = findStaff(p.staffId);
                     if (st) {
@@ -1635,7 +1636,7 @@
                         st.phone = p.phone;
                         st.wage = p.wage;
                     }
-                    recordHistory(`Duyệt sửa thẻ NV: ${p.name} (${p.staffId})`, `Vị trí: ${p.role}`, 'Chủ Quán');
+                    recordHistory(`Duyệt sửa thẻ NV: ${p.name} (${p.staffId})`, `Người gửi: ${req.requesterName} • Vị trí: ${p.role}`, 'Chủ Quán');
                 } else if (req.actionType === 'STAFF_DELETE') {
                     state.staff = state.staff.filter(s => s.id !== p.staffId);
                     Object.keys(state.schedule).forEach(k => {
@@ -1644,7 +1645,7 @@
                     if (Array.isArray(state.accounts)) {
                         state.accounts.forEach(ac => { if (ac.staffId === p.staffId) ac.staffId = ''; });
                     }
-                    recordHistory(`Duyệt xóa thẻ NV: ${p.staffId}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt xóa thẻ NV: ${p.staffId}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'HOURS_EDIT') {
                     state.operatingHours[p.dayIndex] = {
                         ...state.operatingHours[p.dayIndex],
@@ -1653,21 +1654,21 @@
                         label: p.label,
                         note: p.note
                     };
-                    recordHistory(`Duyệt đổi giờ mở quán: ${req.title}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt đổi giờ mở quán: ${req.title}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'SHIFT_ADD') {
                     state.shifts.push(p.shiftObj);
-                    recordHistory(`Duyệt thêm khung ca: ${p.shiftObj.name}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt thêm khung ca: ${p.shiftObj.name}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'SHIFT_EDIT') {
                     const sh = state.shifts.find(s => s.id === p.shiftId);
                     if (sh) {
                         sh.name = p.name;
                         sh.timeRange = p.timeRange;
                     }
-                    recordHistory(`Duyệt sửa khung ca: ${p.name}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt sửa khung ca: ${p.name}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'SHIFT_DELETE') {
                     state.shifts = state.shifts.filter(s => s.id !== p.shiftId);
                     for (let d = 0; d < 7; d++) delete state.schedule[`${p.shiftId}_${d}`];
-                    recordHistory(`Duyệt bớt khung ca: ${p.shiftId}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt bớt khung ca: ${p.shiftId}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'STAFF_SHIFT_CHANGE') {
                     if (p.reqAction === 'ADD') {
                         if (!state.schedule[p.slotKey]) state.schedule[p.slotKey] = [];
@@ -1675,17 +1676,17 @@
                     } else {
                         state.schedule[p.slotKey] = (state.schedule[p.slotKey] || []).filter(id => id !== p.staffId);
                     }
-                    recordHistory(`Duyệt yêu cầu ca của NV: ${req.title}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt yêu cầu ca của NV (${req.id}): ${req.title}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'EVENT_ADD') {
                     state.events.unshift(p.eventObj);
-                    recordHistory(`Duyệt tạo sự kiện: ${p.eventObj.name}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt tạo sự kiện: ${p.eventObj.name}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'EVENT_EDIT') {
                     const idx = state.events.findIndex(e => e.id === p.eventObj.id);
                     if (idx !== -1) state.events[idx] = p.eventObj;
-                    recordHistory(`Duyệt sửa sự kiện: ${p.eventObj.name}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt sửa sự kiện: ${p.eventObj.name}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'EVENT_DELETE') {
                     state.events = state.events.filter(e => e.id !== p.eventId);
-                    recordHistory(`Duyệt xóa sự kiện: ${p.eventId}`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt xóa sự kiện: ${p.eventId}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
                 } else if (req.actionType === 'RESTORE_SNAPSHOT') {
                     const hisItem = state.history.find(h => h.id === p.historyId);
                     if (hisItem && hisItem.snapshot) {
@@ -2030,7 +2031,31 @@
                     return;
                 }
 
-                // Pending Queue Approve / Reject
+                // Pending Queue Approve / Reject / Delete (Owner)
+                const delReqBtn = target.closest('.btn-delete-req');
+                if (delReqBtn) {
+                    if (state.currentRole !== 'owner') return;
+                    const reqId = delReqBtn.getAttribute('data-del-req');
+                    const req = state.pendingRequests.find(r => r.id === reqId);
+                    if (!req || req.status === 'pending') return;
+                    state.pendingRequests = state.pendingRequests.filter(r => r.id !== reqId);
+                    saveState();
+                    renderAll();
+                    showToast(`Đã xóa mục ${reqId} khỏi danh sách chờ duyệt (kết quả vẫn được lưu trong Lịch sử).`, 'info');
+                    return;
+                }
+
+                if (target.closest('#btnClearProcessedReqs')) {
+                    if (state.currentRole !== 'owner') return;
+                    const count = state.pendingRequests.filter(r => r.status !== 'pending').length;
+                    if (count === 0) return;
+                    state.pendingRequests = state.pendingRequests.filter(r => r.status === 'pending');
+                    saveState();
+                    renderAll();
+                    showToast(`Đã dọn sạch ${count} mục đã duyệt/từ chối khỏi hàng đợi (vẫn lưu trong Lịch sử).`, 'info');
+                    return;
+                }
+
                 const procReqBtn = target.closest('.btn-process-req');
                 if (procReqBtn) {
                     const reqId = procReqBtn.getAttribute('data-req-id');
@@ -2038,11 +2063,20 @@
                     const req = state.pendingRequests.find(r => r.id === reqId);
                     if (!req || req.status !== 'pending') return;
 
+                    const actorLabel = state.currentRole === 'owner' ? 'Chủ Quán' : (state.currentRole === 'manager' ? 'Manager' : 'Hệ Thống');
+
                     if (decision === 'reject') {
                         req.status = 'rejected';
+                        req.rejectedBy = actorLabel;
+                        req.decidedAt = nowFormatted();
+                        recordHistory(
+                            `Từ chối yêu cầu (${req.id}): ${req.title}`,
+                            `Kết quả: Đã từ chối bởi ${actorLabel} • Người gửi: ${req.requesterName} • ${req.summary}`,
+                            actorLabel
+                        );
                         saveState();
                         renderAll();
-                        showToast(`Đã từ chối yêu cầu ${req.id}.`, 'error');
+                        showToast(`Đã từ chối yêu cầu ${req.id} và lưu kết quả vào Lịch sử.`, 'error');
                         return;
                     }
 
@@ -2059,9 +2093,15 @@
 
                     if (done) {
                         req.status = 'approved';
+                        req.decidedAt = nowFormatted();
                         executePendingApproval(req);
-                        showToast(`Yêu cầu ${req.id} đã được phê duyệt hoàn tất & cập nhật!`, 'success');
+                        showToast(`Yêu cầu ${req.id} đã được phê duyệt hoàn tất & lưu vào Lịch sử!`, 'success');
                     } else {
+                        recordHistory(
+                            `Manager duyệt bước 1 yêu cầu (${req.id}): ${req.title}`,
+                            `Người gửi: ${req.requesterName} • Đang chờ Chủ quán phê duyệt bước cuối.`,
+                            'Manager'
+                        );
                         showToast(`Manager đã duyệt ${req.id}. Đang chờ Chủ quán duyệt bước cuối!`, 'info');
                     }
                     saveState();
@@ -2511,11 +2551,11 @@
             try { syncCfg = JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (err) { syncCfg = {}; }
             let sessionId = null, applyingRemote = false, pushTimer = null;
 
-            // ---- Khóa khu vực thiết lập: xoay ngược đĩa than 5 vòng để mở (khi chưa đồng bộ) ----
+            // ---- Khóa khu vực thiết lập Chủ Quán: luôn khóa mặc định sau đăng nhập, xoay ngược đĩa than 5 vòng để mở ----
             let setupUnlocked = false;
             const TURNS_NEEDED = 5;
             const isSynced = () => !!(syncCfg.endpoint && syncCfg.last);
-            const ownerSetupOpen = () => isSynced() || setupUnlocked;
+            const ownerSetupOpen = () => setupUnlocked;
             const gateSetupOpen = () => !isSynced() && setupUnlocked;
             let vg = null, vgTimer = null;
             function endVg() {
@@ -2523,11 +2563,11 @@
                 vg = null; clearTimeout(vgTimer);
             }
             function unlockSetup() {
-                if (isSynced()) return;
                 const a = curAcc();
+                if (!a && isSynced()) return;
                 if (a && a.role !== 'owner') return;
                 setupUnlocked = true;
-                showToast('Đã mở khu vực thiết lập Chủ Quán.', 'success');
+                showToast('Đã mở khóa khu vực cài đặt Chủ Quán.', 'success');
                 if (a) renderSettings(); else renderGate();
             }
             document.addEventListener('pointerdown', function (e) {
@@ -2621,6 +2661,7 @@
                 'Bạn': 'You', 'Số điện thoại': 'Phone number', 'Số buổi làm trong tuần': 'Sessions this week', 'Chưa cập nhật': 'Not updated',
                 'Đơn giá / buổi': 'Rate / session', 'Số buổi làm': 'Sessions', 'Thưởng / Phạt': 'Bonus / Penalty', 'Tạm tính nhận': 'Estimated pay',
                 'Chốt & Trả Lương Kỳ Này': 'Settle & Pay This Period', 'Sửa Thẻ': 'Edit Card', 'Xóa': 'Delete', 'Sửa': 'Edit', 'Hủy': 'Cancel',
+                'Xóa mục này': 'Delete this item',
                 'THỜI GIAN HOẠT ĐỘNG QUÁN': 'BAR OPERATING HOURS', 'Khung Giờ Mở Cửa & Các Ca Vận Hành': 'Opening Hours & Operating Shifts',
                 'Bảng Phân Ca Nhân Viên Trong Tuần': 'Weekly Staff Shift Roster', '+ Xếp Ca': '+ Assign',
                 'Lưu Lịch Tuần Vào Hồ Sơ NV': 'Archive Weekly Roster to Staff Files', 'Gửi Yêu Cầu Đổi / Xin Ca': 'Request Shift Change', 'Khung Giờ / Ca': 'Time Slot / Shift',
@@ -2632,7 +2673,8 @@
                 '• Hệ Thống Quản Lý Nội Bộ': '• Internal Management System', 'Khôi phục dữ liệu gốc': 'Reset to default data',
                 'Đồng bộ nhiều máy': 'Multi-device Sync', 'Tài khoản & phân quyền': 'Accounts & Permissions', 'Hồ sơ': 'Profile', 'Tạo tài khoản mới': 'Create new account',
                 'Thông tin Chủ Quán': 'Owner Information', 'Bảo mật tài khoản': 'Account Security', 'Đăng xuất': 'Sign out',
-                'Hồ sơ cá nhân': 'Personal Profile', 'Liên hệ & tài khoản cá nhân': 'Contacts & Personal Accounts', 'QR thanh toán cá nhân': 'Personal Payment QR'
+                'Hồ sơ cá nhân': 'Personal Profile', 'Liên hệ & tài khoản cá nhân': 'Contacts & Personal Accounts', 'QR thanh toán cá nhân': 'Personal Payment QR',
+                'Khu vực cài đặt Chủ Quán': 'Owner Settings Area', 'Khóa lại khu vực thiết lập': 'Lock settings area'
             };
             const VIX = {
                 'Hàng Đợi Phê Duyệt (Pending Approval Queue)': 'Hàng chờ phê duyệt',
@@ -2756,7 +2798,11 @@
             };
             const _epa = executePendingApproval;
             executePendingApproval = function (req) {
-                if (String(req.actionType).indexOf('PROF_') === 0) { applyProfileReq(req); return; }
+                if (String(req.actionType).indexOf('PROF_') === 0) {
+                    applyProfileReq(req);
+                    recordHistory(`Duyệt cập nhật hồ sơ (${req.id}): ${req.title}`, `Người gửi: ${req.requesterName} • ${req.summary}`, 'Chủ Quán');
+                    return;
+                }
                 _epa(req);
             };
 
@@ -3041,6 +3087,7 @@
             }
             function loginAs(acc) {
                 sessionId = acc.id;
+                setupUnlocked = false; // Luôn khóa khu vực cài đặt Chủ quán khi mới đăng nhập
                 try { localStorage.setItem(SESSION_KEY, acc.id); } catch (err) {}
                 state.currentRole = acc.role;
                 state.activeStaffId = acc.role === 'owner' ? '' : (acc.staffId || '');
@@ -3071,6 +3118,7 @@
                 const acc = state.accounts.find(a => a.id === sid);
                 if (acc) {
                     sessionId = acc.id;
+                    setupUnlocked = false;
                     state.currentRole = acc.role;
                     state.activeStaffId = acc.role === 'owner' ? '' : (acc.staffId || '');
                     renderAll();
@@ -3085,7 +3133,6 @@
                 if (fr) fr.classList.toggle('hidden', !(a && a.role === 'owner'));
             }
 
-            // ---- Helper dựng danh sách thẻ nhân sự để liên kết tài khoản (cho cả Manager & Nhân viên) ----
             function buildStaffLinkOptions(selectedStaffId, excludeAccountId) {
                 let html = `<option value="">-- Chưa liên kết thẻ --</option>`;
                 state.staff.forEach(s => {
@@ -3114,7 +3161,29 @@
             }
 
             function ownerSettings(me) {
-                if (!ownerSetupOpen()) return card('Khu vực thiết lập Chủ Quán', 'Đang khóa.', '<p class="text-xs text-core-creamDim">Mục này chỉ mở được khi được cấp quyền thiết lập.</p>');
+                if (!ownerSetupOpen()) {
+                    const vin = (document.querySelector('.vinyl-wrap > div') || {}).innerHTML || '';
+                    return card(
+                        '<i class="fa-solid fa-lock mr-1.5 text-core-amber"></i>Khu vực cài đặt Chủ Quán đang khóa',
+                        'Bảo vệ thông tin tài khoản, phân quyền và cấu hình đồng bộ.',
+                        `<div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-core-deep border border-core-gold/30 text-xs">
+                            <div class="vinyl-gesture w-20 h-20 shrink-0">${vin}</div>
+                            <div class="text-center sm:text-left space-y-1">
+                                <div class="font-bold text-core-cream">Xoay ngược đĩa than 5 vòng để mở khóa</div>
+                                <p class="text-core-creamDim">Chạm giữ và xoay đĩa than bên cạnh (hoặc đĩa than trên thanh tiêu đề) ngược chiều kim đồng hồ 5 vòng để mở khu vực thiết lập Chủ Quán.</p>
+                            </div>
+                        </div>`
+                    );
+                }
+
+                const lockBar = `
+                    <div class="speakeasy-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border-core-gold/50">
+                        <div class="text-xs text-core-cream">
+                            <i class="fa-solid fa-lock-open text-emerald-400 mr-1.5"></i>Khu vực cài đặt Chủ Quán đang mở khóa. Hãy khóa lại sau khi thao tác xong.
+                        </div>
+                        ${btn('setup-lock', '', '<i class="fa-solid fa-lock mr-1"></i>Khóa lại khu vực thiết lập', 'bg-core-amber/20 hover:bg-core-amber/30 text-core-cream border-core-amber/60')}
+                    </div>`;
+
                 const ownerProfile = card('Thông tin Chủ Quán', 'Tên hiển thị, chức danh và cấu hình đăng nhập Google.', `
                     <div class="grid sm:grid-cols-2 gap-3 text-xs">
                         ${field('Tên hiển thị', `<input id="stOwnName" value="${esc(me.displayName)}" class="${INP}">`)}
@@ -3122,7 +3191,7 @@
                         <div class="sm:col-span-2">${field('Google OAuth Client ID', `<input id="stCid" value="${esc(gClientId())}" class="${INP}">`)}</div>
                     </div>
                     ${btn('owner-save', '', 'Lưu thông tin')}`);
-                const lockBtn = isSynced() ? '' : `<div class="text-right">${btn('setup-lock', '', '<i class="fa-solid fa-lock mr-1"></i>Khóa lại khu vực thiết lập')}</div>`;
+
                 const sync = card('Đồng bộ nhiều máy', 'Chỉ Chủ quán thấy mục này. Dữ liệu được đẩy/tải qua một máy chủ JSON do bạn cung cấp (HTTP PUT để lưu, GET để lấy). Có thể sao lưu thủ công bằng file.', `
                     <div class="space-y-2 text-xs">
                         <input id="stEndpoint" placeholder="Sync Endpoint (https://...)" value="${esc(syncCfg.endpoint || '')}" class="${INP}">
@@ -3138,6 +3207,7 @@
                         </div>
                         <p id="syncStatus" class="text-core-creamDim">${syncStatusHtml()}</p>
                     </div>`);
+
                 const rows = state.accounts.map(a => {
                     const st = a.staffId ? state.staff.find(s => s.id === a.staffId) : null;
                     const linkBadge = a.role === 'owner'
@@ -3152,8 +3222,12 @@
                             ${a.id !== me.id ? btn('acc-del', a.id, 'Xóa', dangerCls) : ''}
                         </div></div>`;
                 }).join('');
+
                 const acc = card('Tài khoản & phân quyền', 'Mỗi cá nhân (Manager hoặc Nhân viên, ngoại trừ Chủ quán) đều được liên kết với một thẻ nhân sự ở mục Nhân viên để định danh & bảo mật lương.', `<div class="space-y-2">${rows}</div>${btn('acc-add', '', '<i class="fa-solid fa-user-plus mr-1"></i>Tạo tài khoản & phân quyền', 'bg-core-gold hover:bg-core-goldLight text-core-deep border-transparent')}`);
-                return ownerProfile + sync + acc + lockBtn;
+
+                const bottomLock = `<div class="text-right">${btn('setup-lock', '', '<i class="fa-solid fa-lock mr-1"></i>Khóa lại khu vực thiết lập', 'bg-core-amber/20 hover:bg-core-amber/30 text-core-cream border-core-amber/60')}</div>`;
+
+                return lockBar + ownerProfile + sync + acc + bottomLock;
             }
 
             function memberSettings(a) {
@@ -3260,7 +3334,6 @@
                     </form>`);
             }
 
-            // Tự động bật/tắt ô chọn thẻ nhân sự khi đổi vai trò giữa Chủ quán và Manager/Nhân viên
             document.addEventListener('change', function (e) {
                 if (e.target.id === 'selAddAccRole') {
                     const isOwn = e.target.value === 'owner';
@@ -3279,7 +3352,6 @@
                         if (isOwn) sel.value = '';
                     }
                 } else if (e.target.id === 'selAddAccStaff') {
-                    // Tự động điền tên & chức danh theo thẻ được chọn nếu người dùng chưa nhập
                     const st = findStaff(e.target.value);
                     const f = $('formAccAdd');
                     if (st && f) {
@@ -3351,7 +3423,11 @@
                         { const cid = $('stCid').value.trim(); try { localStorage.setItem(CID_KEY, cid); } catch (err) {} state.googleClientId = cid; }
                         saveState(); renderAll(); showToast('Đã lưu thông tin Chủ Quán.', 'success');
                         break;
-                    case 'setup-lock': setupUnlocked = false; renderSettings(); break;
+                    case 'setup-lock':
+                        setupUnlocked = false;
+                        renderSettings();
+                        showToast('Đã khóa lại khu vực cài đặt Chủ Quán.', 'info');
+                        break;
                     case 'oa-pick': if (owner) { avatarTarget = b.dataset.acc; $('stFileAvatar').click(); } break;
                     case 'oa-del': if (owner) { const aid = b.dataset.acc, ac = state.accounts.find(x => x.id === aid); prof(aid).avatar = ''; if (ac) ac.picture = ''; saveState(); renderAll(); modalOwnerProfile(aid); } break;
                     case 'oc-add': if (owner) modalContact('', b.dataset.acc); break;
@@ -3443,7 +3519,6 @@
                     const id = f.dataset.id, tg = state.accounts.find(x => x.id === id);
                     if (!tg) return;
                     const email = str('email').toLowerCase();
-                    // Trường hợp Chủ quán tự sửa hồ sơ chính mình: select[name=role] bị disabled nên lấy tg.role
                     const role = str('role') || tg.role;
                     const staffId = role === 'owner' ? '' : str('staffId');
 
