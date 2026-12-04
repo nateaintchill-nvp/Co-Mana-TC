@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwQjEzMEYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyOCIgZmlsbD0iIzExMUMxNiIgc3Ryb2tlPSIjRDRBRjM3IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMi41IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRDQ2MzciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMzIiIHk9IjM5LjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJCZSBWaWV0bmFtIFBybyxBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIyMSIgbGV0dGVyLXNwYWNpbmc9Ii0xIiBmaWxsPSIjRDRBRjM3Ij5UQzwvdGV4dD48L3N2Zz4=">
+    <meta name="theme-color" content="#0B130F">
+    <script>(function(){try{var l=document.querySelector("link[rel=icon]"),i=new Image();i.onload=function(){var c=document.createElement("canvas");c.width=c.height=180;c.getContext("2d").drawImage(i,0,0,180,180);var u=c.toDataURL("image/png"),a=document.createElement("link");a.rel="apple-touch-icon";a.href=u;document.head.appendChild(a);var b=document.createElement("link");b.rel="alternate icon";b.type="image/png";b.href=u;document.head.appendChild(b);};i.src=l.href;}catch(e){}})();</script>
     <title>THE CORE — SPEAKEASY BAR | Hệ Thống Quản Lý Vận Hành</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -646,7 +649,7 @@
                 const actorNames = { owner: 'Chủ Quán', manager: 'Manager', staff: 'Nhân Viên' };
                 const actor = actorOverride || actorNames[state.currentRole] || 'Hệ Thống';
                 state.history.unshift({
-                    id: 'HIS-' + Math.floor(100 + Math.random() * 900),
+                    id: 'HIS-' + uidn(),
                     time: nowFormatted(),
                     actor: actor,
                     title: title,
@@ -660,7 +663,7 @@
 
             function addOwnerNotification(title, detail) {
                 state.notifications.unshift({
-                    id: 'NOTIF-' + Math.floor(100 + Math.random() * 900),
+                    id: 'NOTIF-' + uidn(),
                     time: nowFormatted(),
                     title: title,
                     detail: detail,
@@ -1757,7 +1760,7 @@
                             return;
                         }
                         st.payrollHistory.unshift({
-                            id: 'PAY-' + Math.floor(100 + Math.random() * 900),
+                            id: 'PAY-' + uidn(),
                             date: nowFormatted().split(' ')[0],
                             sessions: st.sessions,
                             wage: st.wage,
@@ -1785,7 +1788,7 @@
                             showToast(`Đã xóa thẻ nhân viên ${st.name} (${id}).`, 'info');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
-                                id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                                id: 'REQ-' + uidn(),
                                 createdAt: nowFormatted(),
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
@@ -1837,7 +1840,7 @@
                         showToast(`Đã xóa khung ca "${sh.name}".`, 'info');
                     } else if (state.currentRole === 'manager') {
                         state.pendingRequests.unshift({
-                            id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                            id: 'REQ-' + uidn(),
                             createdAt: nowFormatted(),
                             requesterRole: 'manager',
                             requesterName: 'Manager THE CORE',
@@ -1934,7 +1937,7 @@
                         showToast(`Đã xóa sự kiện "${ev.name}".`, 'info');
                     } else if (state.currentRole === 'manager') {
                         state.pendingRequests.unshift({
-                            id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                            id: 'REQ-' + uidn(),
                             createdAt: nowFormatted(),
                             requesterRole: 'manager',
                             requesterName: 'Manager THE CORE',
@@ -2018,7 +2021,7 @@
                         showToast(`Đã khôi phục toàn bộ hệ thống về mốc ${hisObj.id}!`, 'success');
                     } else if (state.currentRole === 'manager') {
                         state.pendingRequests.unshift({
-                            id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                            id: 'REQ-' + uidn(),
                             createdAt: nowFormatted(),
                             requesterRole: 'manager',
                             requesterName: 'Manager THE CORE',
@@ -2086,7 +2089,7 @@
                             showToast(`Đã cập nhật thẻ nhân viên ${name}.`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
-                                id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                                id: 'REQ-' + uidn(),
                                 createdAt: nowFormatted(),
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
@@ -2121,7 +2124,7 @@
                             showToast(`Đã cấp thẻ nhân viên mới cho ${name} (${id})!`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
-                                id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                                id: 'REQ-' + uidn(),
                                 createdAt: nowFormatted(),
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
@@ -2176,7 +2179,7 @@
                         showToast(`Đã cập nhật khung giờ ${dayName}: ${label}.`, 'success');
                     } else if (state.currentRole === 'manager') {
                         state.pendingRequests.unshift({
-                            id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                            id: 'REQ-' + uidn(),
                             createdAt: nowFormatted(),
                             requesterRole: 'manager',
                             requesterName: 'Manager THE CORE',
@@ -2215,7 +2218,7 @@
                             showToast(`Đã cập nhật khung ca "${name}".`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
-                                id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                                id: 'REQ-' + uidn(),
                                 createdAt: nowFormatted(),
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
@@ -2243,7 +2246,7 @@
                             showToast(`Đã thêm khung ca "${name}" vào lịch tuần!`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
-                                id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                                id: 'REQ-' + uidn(),
                                 createdAt: nowFormatted(),
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
@@ -2310,7 +2313,7 @@
                     const actionLabel = reqAction === 'ADD' ? 'Xin thêm' : 'Xin hủy';
 
                     state.pendingRequests.unshift({
-                        id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                        id: 'REQ-' + uidn(),
                         createdAt: nowFormatted(),
                         requesterRole: 'staff',
                         requesterName: `${st.name} (${st.id})`,
@@ -2334,7 +2337,7 @@
                     const editId = form.getAttribute('data-event-id');
                     const fd = new FormData(form);
                     const evtObj = {
-                        id: editId || ('EVT-' + Math.floor(10 + Math.random() * 90)),
+                        id: editId || ('EVT-' + uidn()),
                         name: String(fd.get('name') || '').trim(),
                         date: String(fd.get('date') || ''),
                         timeSlot: String(fd.get('timeSlot') || '').trim(),
@@ -2355,7 +2358,7 @@
                             showToast(`Đã cập nhật sự kiện "${evtObj.name}".`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
-                                id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                                id: 'REQ-' + uidn(),
                                 createdAt: nowFormatted(),
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
@@ -2382,7 +2385,7 @@
                             showToast(`Đã tạo sự kiện "${evtObj.name}"!`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
-                                id: 'REQ-' + Math.floor(100 + Math.random() * 900),
+                                id: 'REQ-' + uidn(),
                                 createdAt: nowFormatted(),
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
@@ -2608,6 +2611,9 @@
                 'Manager đã duyệt': 'Manager approved', 'chưa có': 'none'
             };
             Object.assign(EN, {
+                'Đồng bộ ngay': 'Sync now', 'Ghi đè máy chủ': 'Overwrite server', 'Ghi đè máy này': 'Overwrite this device', 'Sao chép mã đồng bộ': 'Copy sync code', 'Dán mã đồng bộ': 'Paste sync code', 'Dùng mã': 'Use code',
+                'Mã đồng bộ không hợp lệ.': 'Invalid sync code.', 'Đã sao chép mã đồng bộ. Hãy giữ bí mật mã này.': 'Sync code copied. Keep it secret.', 'Đã đồng bộ.': 'Synced.',
+                'Ghi đè dữ liệu trên máy chủ bằng dữ liệu máy này?': 'Overwrite the server data with this device’s data?', 'Chưa có dữ liệu trên máy chủ': 'No data on the server yet', 'Dữ liệu không hợp lệ': 'Invalid data',
                 'Nhân viên': 'Staff', 'Lịch & ca làm': 'Schedule & Shifts', 'Sự kiện': 'Events', 'Chờ duyệt': 'Pending', 'Lịch sử': 'History', 'Cài đặt': 'Settings',
                 'Biệt danh': 'Nickname', 'Gmail đăng nhập': 'Sign-in Gmail', 'Liên kết thẻ nhân viên': 'Linked staff card', 'Lưu hồ sơ': 'Save profile', 'Đã lưu hồ sơ.': 'Profile saved.',
                 'Đã lưu thông tin liên hệ.': 'Contact info saved.', 'Đã lưu mã QR.': 'QR code saved.', 'Phải còn ít nhất một Chủ Quán.': 'At least one Owner must remain.',
@@ -2694,7 +2700,7 @@
                 ['Đã gửi đề xuất sự kiện mới', 'Proposal sent for a new event'], ['Đã gửi đề xuất đổi giờ', 'Proposal sent to change hours:'], ['Đã gửi đề xuất thêm', 'Proposal sent to add'], ['Đã cấp thẻ nhân viên mới cho', 'Issued a new staff card to'],
                 ['tự động gửi thông báo về Chủ quán', 'Owner notified automatically'], ['Mã nhân viên', 'Staff ID'], ['đã tồn tại', 'already exists'], ['Yêu cầu', 'Request'], ['thẻ nhân viên', 'staff card'], ['khung ca', 'shift'], ['khung giờ', 'hours'], ['sự kiện', 'event'],
                 ['thưởng/phạt', 'bonus/penalty'], ['lịch tuần', 'weekly roster'], ['hồ sơ', 'profile'], ['Chủ quán', 'Owner'], ['Chủ Quán', 'Owner'], ['nhân viên', 'staff'], ['từ chối', 'rejected']
-            ]); PH.sort((a, b) => b[0].length - a[0].length);
+            ]); PH.push(['Lỗi gần nhất:', 'Last error:'], ['Đồng bộ lỗi:', 'Sync error:'], ['chưa có', 'none']); PH.sort((a, b) => b[0].length - a[0].length);
             const DAYRE = /Thứ [2-7]|Chủ Nhật/g;
             function enFix(o) {
                 return o.replace(DAYRE, d => DAYS_EN[d]).replace(/\((\d+) ca\)/g, '($1 shifts)').replace(/Tổng (\d+) ca/g, 'Total $1 shifts').replace(TIMERE, (m, h, ap) => (h === '0' ? '12' : h) + ap);
@@ -2780,12 +2786,16 @@
             function startClock() { tickClock(); setInterval(tickClock, 1000); }
 
             // ---- Ghi đè các hàm lõi để gắn thêm tính năng mới ----
+            let lastHash = '';
             const _ss = saveState;
             saveState = function (d) {
-                if (!applyingRemote) (d || state).updatedAt = Date.now();
+                if (!applyingRemote && !d) {
+                    const h = contentOf(syncPayload());
+                    if (h !== lastHash) { state.updatedAt = Date.now(); lastHash = h; schedulePush(); }
+                }
                 _ss(d);
-                if (!applyingRemote) schedulePush();
             };
+            lastHash = contentOf(syncPayload());
             const _cdd = createDefaultData;
             createDefaultData = function () {
                 const d = _cdd();
@@ -2822,33 +2832,152 @@
                 delete o.currentRole; delete o.activeStaffId;
                 return o;
             }
+            const BASE_KEY = 'the_core_sync_base';
+            const autoOn = () => !!syncCfg.endpoint && syncCfg.auto !== false;
+            let syncBusy = false, baseCache;
+            function uidn() { return Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6); }
+            function stable(o) {
+                if (Array.isArray(o)) return '[' + o.map(stable).join(',') + ']';
+                if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + stable(o[k])).join(',') + '}';
+                return JSON.stringify(o);
+            }
+            function contentOf(o) { const c = Object.assign({}, o); delete c.updatedAt; return stable(c); }
+            function readBase() {
+                if (baseCache !== undefined) return baseCache;
+                try { baseCache = JSON.parse(localStorage.getItem(BASE_KEY)) || null; } catch (err) { baseCache = null; }
+                return baseCache;
+            }
+            function writeBase(o) { baseCache = o; try { localStorage.setItem(BASE_KEY, JSON.stringify(o)); } catch (err) {} }
+            function parseRemote(raw) {
+                if (typeof raw === 'string') { try { return JSON.parse(raw); } catch (err) { return null; } }
+                if (raw && typeof raw.d === 'string') { try { return JSON.parse(raw.d); } catch (err) { return null; } }
+                return raw;
+            }
+            function syncStatusHtml() { return 'Lần đồng bộ gần nhất: ' + esc(syncCfg.last || 'chưa có') + (syncCfg.err ? ' • Lỗi gần nhất: ' + esc(syncCfg.err) : ''); }
+            function updateSyncStatus() { const el = $('syncStatus'); if (el) el.innerHTML = syncStatusHtml(); }
+
+            // Gộp 3 chiều: bản gốc (lần đồng bộ trước) + bản máy này + bản máy chủ, theo từng mục (id)
+            const KEYED = { accounts: 'id', staff: 'id', events: 'id', notifications: 'id', pendingRequests: 'id', history: 'id', shifts: 'id', operatingHours: 'dayIndex' };
+            const FRONT = ['events', 'notifications', 'pendingRequests', 'history'];
+            function pickItem(b, l, r, locNewer) {
+                const sb = b === undefined ? null : stable(b), sl = l === undefined ? null : stable(l), sr = r === undefined ? null : stable(r);
+                if (sl === sr) return l;
+                const lc = sl !== sb, rc = sr !== sb;
+                if (lc && !rc) return l;
+                if (rc && !lc) return r;
+                return locNewer ? l : r;
+            }
+            function mergeList(name, base, loc, rem, locNewer) {
+                const key = KEYED[name], idx = arr => { const m = new Map(); (arr || []).forEach(x => m.set(x[key], x)); return m; };
+                const B = idx(base), L = idx(loc), R = idx(rem), out = [];
+                const onlyLoc = (loc || []).map(x => x[key]).filter(k => !R.has(k)), fromRem = (rem || []).map(x => x[key]);
+                const keys = FRONT.indexOf(name) !== -1 ? onlyLoc.concat(fromRem) : fromRem.concat(onlyLoc);
+                keys.forEach(k => { const v = pickItem(B.get(k), L.get(k), R.get(k), locNewer); if (v !== undefined) out.push(v); });
+                if (key === 'dayIndex') out.sort((a, b) => a.dayIndex - b.dayIndex);
+                return out;
+            }
+            function mergeMap(base, loc, rem, locNewer) {
+                base = base || {}; loc = loc || {}; rem = rem || {};
+                const out = {};
+                Object.keys(Object.assign({}, rem, loc)).forEach(k => { const v = pickItem(base[k], loc[k], rem[k], locNewer); if (v !== undefined) out[k] = v; });
+                return out;
+            }
+            function mergeState(base, loc, rem, locNewer) {
+                const out = locNewer ? Object.assign({}, rem, loc) : Object.assign({}, loc, rem);
+                Object.keys(KEYED).forEach(k => { out[k] = mergeList(k, base && base[k], loc[k], rem[k], locNewer); });
+                ['profiles', 'schedule'].forEach(k => { out[k] = mergeMap(base && base[k], loc[k], rem[k], locNewer); });
+                out.updatedAt = Date.now();
+                return out;
+            }
+
             function schedulePush() {
-                if (!(syncCfg.auto && syncCfg.endpoint) || !sessionId) return;
+                if (!autoOn() || !sessionId) return;
                 clearTimeout(pushTimer);
-                pushTimer = setTimeout(() => pushSync(true), 1500);
+                pushTimer = setTimeout(() => syncNow(), 1500);
             }
-            async function pushSync(silent) {
-                if (!syncCfg.endpoint) { showToast('Chưa nhập địa chỉ Sync Endpoint.', 'warning'); return; }
+            function pushSync(silent) { return syncNow('push', !!silent); }
+            function pullSync(onlyNewer) { return syncNow(onlyNewer ? undefined : 'pull', !!onlyNewer); }
+            async function remoteVersion() {
+                const r = await fetch(syncUrl(false).replace(/\.json.*$/, '') + '/v.json', { headers: syncHeaders() });
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                const v = await r.json();
+                return typeof v === 'number' ? v : null;
+            }
+            async function pollSync() {
+                if (!sessionId || !autoOn() || document.hidden || syncBusy) return;
                 try {
-                    const r = await fetch(syncUrl(true), { method: 'PUT', headers: syncHeaders(), body: isFb() ? JSON.stringify(JSON.stringify(syncPayload())) : JSON.stringify(syncPayload()) });
-                    if (!r.ok) throw new Error('HTTP ' + r.status);
-                    syncCfg.last = nowFormatted(); saveSyncCfg();
-                    if (!silent) { showToast('Đã đẩy dữ liệu lên máy chủ đồng bộ.', 'success'); renderSettings(); }
-                } catch (err) { showToast('Đồng bộ lỗi: ' + err.message, 'error'); }
+                    if (isFb()) {
+                        const v = await remoteVersion(), base = readBase();
+                        if (v !== null && v === syncCfg.baseVer && base && contentOf(syncPayload()) === contentOf(base)) return;
+                    }
+                } catch (err) {}
+                syncNow();
             }
-            async function pullSync(onlyNewer) {
-                if (!syncCfg.endpoint) { showToast('Chưa nhập địa chỉ Sync Endpoint.', 'warning'); return; }
+            async function syncNow(mode, silent) {
+                silent = silent !== false;
+                if (!syncCfg.endpoint) { if (!silent) showToast('Chưa nhập địa chỉ Sync Endpoint.', 'warning'); return false; }
+                if (syncBusy) return false;
+                syncBusy = true;
                 try {
                     const r = await fetch(syncUrl(false), { headers: syncHeaders() });
                     if (!r.ok) throw new Error('HTTP ' + r.status);
-                    let remote = await r.json();
-                    if (typeof remote === 'string') { try { remote = JSON.parse(remote); } catch (err) {} }
-                    if (!remote || typeof remote !== 'object') throw new Error('Chưa có dữ liệu trên máy chủ');
-                    if (onlyNewer && (remote.updatedAt || 0) <= (state.updatedAt || 0)) return;
-                    if (applyRemote(remote)) { syncCfg.last = nowFormatted(); saveSyncCfg(); }
-                } catch (err) { showToast('Tải dữ liệu lỗi: ' + err.message, 'error'); }
+                    const raw = await r.json();
+                    const rem = parseRemote(raw);
+                    const hasRem = !!rem && typeof rem === 'object' && Array.isArray(rem.accounts);
+                    const fbOld = isFb() && hasRem && !(raw && typeof raw.v === 'number');
+                    const loc = syncPayload(), hasLocal = state.accounts.length > 0, base = readBase();
+                    let result = loc, push = false;
+                    if (!hasRem) { if (!hasLocal) throw new Error('Chưa có dữ liệu trên máy chủ'); push = true; }
+                    else if (mode === 'pull' || !hasLocal) { result = rem; }
+                    else if (mode === 'push') { push = true; }
+                    else {
+                        const sl = contentOf(loc), sr = contentOf(rem), sb = base ? contentOf(base) : null;
+                        if (sl === sr) { result = loc; }
+                        else if (sb !== null && sl === sb) { result = rem; }
+                        else if (sb !== null && sr === sb) { push = true; }
+                        else { result = mergeState(base, loc, rem, (loc.updatedAt || 0) >= (rem.updatedAt || 0)); push = true; }
+                    }
+                    if (fbOld) push = true;
+                    if (result !== loc && !applyRemote(result, true)) throw new Error('Dữ liệu không hợp lệ');
+                    const fin = syncPayload();
+                    fin.updatedAt = fin.updatedAt || Date.now();
+                    if (push) {
+                        const body = isFb() ? JSON.stringify({ v: fin.updatedAt, d: JSON.stringify(fin) }) : JSON.stringify(fin);
+                        const pr = await fetch(syncUrl(true), { method: 'PUT', headers: syncHeaders(), body });
+                        if (!pr.ok) throw new Error('HTTP ' + pr.status);
+                    }
+                    writeBase(fin);
+                    syncCfg.baseVer = fin.updatedAt; syncCfg.last = nowFormatted(); syncCfg.err = '';
+                    if (syncCfg.auto === undefined) syncCfg.auto = true;
+                    saveSyncCfg();
+                    lastHash = contentOf(fin);
+                    if (!silent) showToast('Đã đồng bộ.', 'success');
+                    updateSyncStatus();
+                    return true;
+                } catch (err) {
+                    syncCfg.err = err.message; saveSyncCfg(); updateSyncStatus();
+                    if (!silent) showToast('Đồng bộ lỗi: ' + err.message, 'error');
+                    return false;
+                } finally { syncBusy = false; }
             }
-            function applyRemote(o) {
+
+            // Mã đồng bộ: gói địa chỉ máy chủ + token + Client ID để thiết lập máy mới nhanh
+            function makeSyncCode() { return 'CORE1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ e: syncCfg.endpoint || '', t: syncCfg.token || '', c: gClientId() })))); }
+            function applySyncCode(code) {
+                try {
+                    const o = JSON.parse(decodeURIComponent(escape(atob(String(code).trim().replace(/^CORE1-/, '')))));
+                    if (!o.e) throw new Error('empty');
+                    syncCfg.endpoint = o.e; syncCfg.token = o.t || ''; syncCfg.auto = true; saveSyncCfg();
+                    if (o.c) { try { localStorage.setItem(CID_KEY, o.c); } catch (err) {} }
+                    return true;
+                } catch (err) { showToast('Mã đồng bộ không hợp lệ.', 'error'); return false; }
+            }
+            function copySyncCode() {
+                const code = makeSyncCode(), ok = () => showToast('Đã sao chép mã đồng bộ. Hãy giữ bí mật mã này.', 'success');
+                try { navigator.clipboard.writeText(code).then(ok, () => window.prompt('Sao chép mã đồng bộ:', code)); }
+                catch (err) { window.prompt('Sao chép mã đồng bộ:', code); }
+            }
+            function applyRemote(o, quiet) {
                 if (!o || !Array.isArray(o.staff) || !Array.isArray(o.accounts) || !Array.isArray(o.operatingHours)) {
                     showToast('Dữ liệu đồng bộ không hợp lệ.', 'error'); return false;
                 }
@@ -2856,6 +2985,8 @@
                 applyingRemote = true;
                 Object.assign(state, o, keep);
                 state.profiles = state.profiles || {};
+                state.accounts = (state.accounts || []).filter(a => a.email);
+                lastHash = contentOf(syncPayload());
                 saveState();
                 applyingRemote = false;
                 if (sessionId && !curAcc()) { doLogout(); }
@@ -2865,7 +2996,7 @@
                     renderAll();
                     if (!sessionId) renderGate();
                 }
-                showToast('Đã đồng bộ dữ liệu về máy này.', 'success');
+                if (!quiet) showToast('Đã đồng bộ dữ liệu về máy này.', 'success');
                 return true;
             }
 
@@ -2912,6 +3043,7 @@
                     if (syncCfg.endpoint) await pullSync(false); // lấy dữ liệu đã có trước khi lập chủ quán mới
                 }
                 let acc = state.accounts.find(a => a.email === email);
+                if (!acc && hasOwner() && syncCfg.endpoint) { await syncNow(); acc = state.accounts.find(a => a.email === email); }
                 if (!hasOwner()) {
                     acc = mkAccount({ email, displayName: c.name || email, role: 'owner', picture: c.picture });
                     state.accounts.push(acc);
@@ -2945,6 +3077,7 @@
                         <summary class="cursor-pointer text-core-goldLight font-semibold">Thiết lập Google & đồng bộ</summary>
                         <div class="space-y-2 mt-3">
                             <div class="flex gap-2"><input id="gCid" placeholder="Google OAuth Client ID (....apps.googleusercontent.com)" value="${esc(cid)}" class="${INP}"><button type="button" data-st="gate-cid" class="px-3 rounded-xl bg-core-card border border-core-gold/40 text-core-gold font-semibold">Lưu</button></div>
+                            <div class="flex gap-2"><input id="gCode" placeholder="Dán mã đồng bộ" class="${INP}"><button type="button" data-st="gate-code" class="px-3 rounded-xl bg-core-card border border-core-gold/40 text-core-gold font-semibold">Dùng mã</button></div>
                             <input id="gEndpoint" placeholder="Sync Endpoint (URL)" value="${esc(syncCfg.endpoint || '')}" class="${INP}">
                             <input id="gToken" type="password" placeholder="Token (nếu có)" value="${esc(syncCfg.token || '')}" class="${INP}">
                             <div class="flex gap-2">
@@ -2966,7 +3099,7 @@
                 saveState();
                 hideGate();
                 renderAll();
-                if (syncCfg.auto && syncCfg.endpoint) pullSync(true);
+                if (autoOn()) syncNow();
             }
             function doLogout() {
                 sessionId = null; setupUnlocked = false;
@@ -2977,6 +3110,8 @@
             }
             function initAuth() {
                 startClock(); startTranslator();
+                setInterval(pollSync, 30000);
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) pollSync(); });
                 const wrap = $('staffSelectBox').parentElement;
                 const vg0 = document.querySelector('.vinyl-wrap > div');
                 if (vg0) vg0.classList.add('vinyl-gesture');
@@ -2989,8 +3124,8 @@
                     sessionId = acc.id; state.currentRole = acc.role;
                     if (acc.staffId) state.activeStaffId = acc.staffId;
                     renderAll();
-                    if (syncCfg.auto && syncCfg.endpoint) pullSync(true);
-                } else { showGate(); }
+                    if (autoOn()) syncNow();
+                } else { showGate(); if (autoOn()) syncNow(); }
             }
             function applyAuthUI() {
                 const a = curAcc();
@@ -3030,14 +3165,16 @@
                     <div class="space-y-2 text-xs">
                         <input id="stEndpoint" placeholder="Sync Endpoint (https://...)" value="${esc(syncCfg.endpoint || '')}" class="${INP}">
                         <input id="stToken" type="password" placeholder="Token / API key (nếu có)" value="${esc(syncCfg.token || '')}" class="${INP}">
-                        <label class="flex items-center gap-2 text-core-cream"><input type="checkbox" id="stAuto" ${syncCfg.auto ? 'checked' : ''}> Tự động đẩy khi có thay đổi và tải khi mở máy</label>
+                        <label class="flex items-center gap-2 text-core-cream"><input type="checkbox" id="stAuto" ${syncCfg.auto !== false ? 'checked' : ''}> Tự động đẩy khi có thay đổi và tải khi mở máy</label>
                         <div class="flex flex-wrap gap-2">
-                            ${btn('sync-push', '', '<i class="fa-solid fa-cloud-arrow-up mr-1"></i>Đẩy lên')}
-                            ${btn('sync-pull', '', '<i class="fa-solid fa-cloud-arrow-down mr-1"></i>Tải về')}
+                            ${btn('sync-now', '', '<i class="fa-solid fa-arrows-rotate mr-1"></i>Đồng bộ ngay', 'bg-core-gold hover:bg-core-goldLight text-core-deep border-transparent')}
+                            ${btn('sync-code', '', '<i class="fa-solid fa-key mr-1"></i>Sao chép mã đồng bộ')}
+                            ${btn('sync-push', '', 'Ghi đè máy chủ', dangerCls)}
+                            ${btn('sync-pull', '', 'Ghi đè máy này', dangerCls)}
                             ${btn('sync-export', '', '<i class="fa-solid fa-file-export mr-1"></i>Xuất file')}
                             ${btn('sync-import', '', '<i class="fa-solid fa-file-import mr-1"></i>Nhập file')}
                         </div>
-                        <p class="text-core-creamDim">Lần đồng bộ gần nhất: ${esc(syncCfg.last || 'chưa có')}</p>
+                        <p id="syncStatus" class="text-core-creamDim">${syncStatusHtml()}</p>
                     </div>`);
                 const rows = state.accounts.map(a => {
                     const st = a.staffId ? state.staff.find(s => s.id === a.staffId) : null;
@@ -3151,7 +3288,7 @@
             function sendProfReq(type, title, summary, payload) {
                 const a = curAcc();
                 state.pendingRequests.unshift({
-                    id: 'REQ-' + Math.floor(100 + Math.random() * 900), createdAt: nowFormatted(),
+                    id: 'REQ-' + uidn(), createdAt: nowFormatted(),
                     requesterRole: a.role, requesterName: `${a.displayName} (${a.email})`,
                     actionType: type, title, summary: summary + ' • Chỉ cần Chủ quán duyệt.', payload,
                     managerApproved: true, ownerApproved: false, status: 'pending'
@@ -3174,6 +3311,7 @@
                 if (!b) return;
                 const act = b.dataset.st, id = b.dataset.id;
                 if (act === 'lang') { setLang(lang === 'vi' ? 'en' : 'vi'); return; }
+                if (act === 'gate-code' && gateSetupOpen()) { if (applySyncCode($('gCode').value)) syncNow('pull', false).then(() => renderGate()); return; }
                 if (act === 'gate-pull' && gateSetupOpen()) {
                     syncCfg.endpoint = $('gEndpoint').value.trim(); syncCfg.token = $('gToken').value; saveSyncCfg();
                     pullSync(false); return;
@@ -3187,7 +3325,9 @@
                 const p = prof(a.id);
                 switch (act) {
                     case 'logout': doLogout(); break;
-                    case 'sync-push': if (owner) pushSync(false); break;
+                    case 'sync-now': if (owner) syncNow(undefined, false); break;
+                    case 'sync-code': if (owner) copySyncCode(); break;
+                    case 'sync-push': if (owner && cf('Ghi đè dữ liệu trên máy chủ bằng dữ liệu máy này?')) syncNow('push', false); break;
                     case 'sync-pull': if (owner && cf('Ghi đè dữ liệu máy này bằng dữ liệu từ máy chủ?')) pullSync(false); break;
                     case 'sync-export': {
                         if (!owner) break;
