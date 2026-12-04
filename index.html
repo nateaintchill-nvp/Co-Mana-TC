@@ -77,7 +77,7 @@
             border: 1px solid rgba(212, 175, 55, 0.5);
             box-shadow: 0 0 0 3px #111C16, 0 0 0 4px rgba(212, 175, 55, 0.22), 0 20px 45px rgba(0, 0, 0, 0.85);
         }
-    #rolePills, #staffSelectBox, .role-pill { display: none !important; }
+        #rolePills, #staffSelectBox, .role-pill { display: none !important; }
         body { font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
         h1, h2, h3, .font-display, .font-serif { font-weight: 700; }
         .font-mono, .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -109,7 +109,7 @@
             #appHeader { position: static; -webkit-backdrop-filter: none; backdrop-filter: none; }
             body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
             #toastContainer { bottom: calc(5.25rem + env(safe-area-inset-bottom)); right: 0; }
-            input:not([type=checkbox]), select, textarea { font-size: 16px !important; } /* tránh iPhone tự phóng to */
+            input:not([type=checkbox]), select, textarea { font-size: 16px !important; }
         }
 
         #roleBanner { display: flex; flex-direction: column; gap: .5rem; }
@@ -124,29 +124,9 @@
         .cta-bar button, .cta-bar input { min-height: 2.75rem; }
         .cta-bar button { width: 100%; justify-content: center; }
 
-        .staff-card { container-type: inline-size; }
-        .pay-box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .pay-box .pay-total { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #2D4637; padding-top: .6rem; }
-        .pay-box .pay-total > span:first-child { margin: 0; }
+        .staff-card { container-type: inline-size; cursor: pointer; transition: border-color .2s, transform .15s; }
+        .staff-card:hover { border-color: rgba(212, 175, 55, 0.7); transform: translateY(-2px); }
         .step-btn { min-width: 2rem; min-height: 2rem; font-size: 1.1rem; }
-        .pay-box button[data-action="edit-bonus"] { min-height: 2.5rem; }
-
-        .staff-actions { display: grid; gap: .5rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-        .staff-actions .staff-action-btn { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; gap: .35rem; text-align: center; line-height: 1.15rem; }
-        .staff-actions .staff-action-btn i { margin: 0; }
-        .staff-actions .a-pay { grid-column: 1 / -1; order: 1; }
-        .staff-actions .a-edit { grid-column: span 3; order: 2; }
-        .staff-actions .a-del { grid-column: span 3; order: 3; }
-        .staff-actions .a-his { grid-column: 1 / -1; order: 4; }
-        @container (min-width: 30rem) {
-            .pay-box { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .pay-box .pay-total { grid-column: auto; display: block; border: 0; padding: 0; text-align: right; }
-            .pay-box .pay-total > span:first-child { margin-bottom: .25rem; }
-            .staff-actions { display: flex; align-items: center; }
-            .staff-actions .a-his { order: 0; margin-right: auto; }
-            .staff-actions .a-pay { order: 1; }
-            .staff-actions .staff-action-btn { min-height: 2.5rem; white-space: nowrap; }
-        }
 
         .row-actions { display: flex; gap: .5rem; align-items: center; }
         .row-actions:empty { display: none; }
@@ -210,7 +190,6 @@
             .cta-search { flex: none; width: 15rem; min-width: 0; }
         }
 
-        /* Điện thoại xoay ngang: không ghim header để khỏi che nội dung */
         @media (max-height: 500px) { #appHeader { position: static; } }
     </style>
 </head>
@@ -246,30 +225,29 @@
 
                 <!-- Đồng hồ -->
                 <div id="liveClock" data-notr class="px-3 py-1.5 rounded-xl bg-core-card border border-core-gold/35 text-right leading-tight">
-                            <div id="clockTime" class="text-sm font-bold text-core-gold tabular-nums"></div>
-                            <div id="clockDate" class="text-[11px] text-core-creamDim"></div>
-                        </div>
+                    <div id="clockTime" class="text-sm font-bold text-core-gold tabular-nums"></div>
+                    <div id="clockDate" class="text-[11px] text-core-creamDim"></div>
+                </div>
 
                 <!-- Tài khoản đang đăng nhập -->
                 <div id="hdrUser" class="flex items-center gap-1.5 bg-core-card p-1.5 rounded-xl border border-core-gold/30">
-                        <span class="text-xs text-core-creamDim pl-1.5 hidden"><i class="fa-solid fa-key text-core-gold mr-1"></i>Chế độ:</span>
-                        <div class="flex rounded-lg bg-core-deep p-1 gap-1" id="rolePills">
-                            <button type="button" data-role="owner" class="role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-crown"></i> Chủ Quán
-                            </button>
-                            <button type="button" data-role="manager" class="role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-user-tie"></i> Manager
-                            </button>
-                            <button type="button" data-role="staff" class="role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-id-badge"></i> Nhân Viên
-                            </button>
-                        </div>
-
-                        <!-- Staff identity selector when in Staff mode -->
-                        <div id="staffSelectBox" class="hidden items-center pl-1.5 border-l border-core-border">
-                            <select id="selectActiveStaff" class="bg-core-deep text-xs text-core-goldLight border border-core-gold/40 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-core-gold"></select>
-                        </div>
+                    <span class="text-xs text-core-creamDim pl-1.5 hidden"><i class="fa-solid fa-key text-core-gold mr-1"></i>Chế độ:</span>
+                    <div class="flex rounded-lg bg-core-deep p-1 gap-1" id="rolePills">
+                        <button type="button" data-role="owner" class="role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-crown"></i> Chủ Quán
+                        </button>
+                        <button type="button" data-role="manager" class="role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-tie"></i> Manager
+                        </button>
+                        <button type="button" data-role="staff" class="role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-id-badge"></i> Nhân Viên
+                        </button>
                     </div>
+
+                    <div id="staffSelectBox" class="hidden items-center pl-1.5 border-l border-core-border">
+                        <select id="selectActiveStaff" class="bg-core-deep text-xs text-core-goldLight border border-core-gold/40 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-core-gold"></select>
+                    </div>
+                </div>
 
                 <!-- Ngôn ngữ + Thông báo -->
                 <div id="hdrTools">
@@ -286,7 +264,7 @@
                 </div>
             </div>
 
-            <!-- 5 Main Navigation Tabs -->
+            <!-- 6 Main Navigation Tabs -->
             <nav id="mainNavTabs">
                 <button type="button" data-tab="staff" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-id-card-clip"></i> Nhân viên
@@ -304,7 +282,7 @@
                 <button type="button" data-tab="history" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-clock-rotate-left"></i> Lịch sử
                 </button>
-            <button type="button" data-tab="settings" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
+                <button type="button" data-tab="settings" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-gear"></i> Cài đặt
                 </button>
             </nav>
@@ -331,13 +309,13 @@
         <section id="panel-staff" class="tab-panel space-y-5">
             <div class="speakeasy-card rounded-2xl p-4 sm:p-5 sec-head">
                 <div>
-                    <h2 class="font-display text-lg sm:text-xl font-bold text-core-gold tracking-wide">Thẻ Định Danh Nhân Viên, Chấm Buổi & Trả Lương</h2>
-                    <p class="text-xs text-core-creamDim mt-1">Quản lý thẻ VIP Pass nhân sự, điều chỉnh số buổi làm, thưởng/phạt và chốt biên lai trả lương vào kho lưu trữ riêng từng người.</p>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-core-gold tracking-wide">Danh Sách Thẻ Định Danh Nhân Sự</h2>
+                    <p class="text-xs text-core-creamDim mt-1">Bấm vào từng thẻ để xem thông tin hồ sơ. Mục tiền lương được bảo mật riêng theo từng tài khoản (chỉ chính chủ, Manager và Chủ quán được xem).</p>
                 </div>
                 <div class="cta-bar">
                     <div class="relative cta-search">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-core-gold/70 text-xs"></i>
-                        <input type="text" id="inputSearchStaff" placeholder="Tìm tên, mã TC-xx..." class="bg-core-deep border border-core-gold/35 rounded-xl pl-8 pr-3 py-2 text-xs text-core-cream placeholder-core-creamDim/50 focus:outline-none focus:border-core-gold w-full">
+                        <input type="text" id="inputSearchStaff" placeholder="Tìm tên, chức danh..." class="bg-core-deep border border-core-gold/35 rounded-xl pl-8 pr-3 py-2 text-xs text-core-cream placeholder-core-creamDim/50 focus:outline-none focus:border-core-gold w-full">
                     </div>
                     <div id="staffHeaderActions" class="cta-slot"></div>
                 </div>
@@ -346,8 +324,8 @@
             <!-- Payroll Summary Bar -->
             <div id="payrollSummaryBar" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
-            <!-- Staff Cards Grid -->
-            <div id="staffCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            <!-- Staff Cards Grid (Compact) -->
+            <div id="staffCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- ==================== TAB 2: LỊCH TUẦN & GIỜ MỞ QUÁN ==================== -->
@@ -399,7 +377,7 @@
                         <i class="fa-solid fa-record-vinyl"></i> SPECIAL NIGHTS & VINYL SESSIONS
                     </span>
                     <h2 class="font-display text-xl font-bold text-core-gold tracking-wide">Chương Trình & Sự Kiện Tại THE CORE</h2>
-                    <p class="text-xs text-core-creamDim mt-1">Lên kế hoạch các đêm nhạc đĩa than, Guest Bartender Takeover và sự kiện đặc biệt mở rộng giờ phục vụ.</p>
+                    <p class="text-xs text-core-creamDim mt-1">Lên kế hoạch các đêm nhạc đĩa than, đêm bartender khách mời và sự kiện đặc biệt mở rộng giờ phục vụ.</p>
                 </div>
                 <div id="eventHeaderActions" class="cta-bar"></div>
             </div>
@@ -442,7 +420,7 @@
             <div id="historyListContainer" class="space-y-3.5"></div>
         </section>
 
-    <section id="panel-settings" class="tab-panel hidden space-y-5"><div id="settingsRoot" class="space-y-5"></div></section>
+        <section id="panel-settings" class="tab-panel hidden space-y-5"><div id="settingsRoot" class="space-y-5"></div></section>
     </main>
 
     <!-- ==================== FOOTER ==================== -->
@@ -499,194 +477,35 @@
         (function () {
             'use strict';
 
-            const STORAGE_KEY = 'the_core_speakeasy_v4';
+            const STORAGE_KEY = 'the_core_speakeasy_v5';
             const DAYS_VN = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'];
 
-            // ==================== DEFAULT DATA SCHEMA ====================
+            // ==================== DEFAULT DATA SCHEMA (CLEAN — NO EXAMPLES) ====================
             function createDefaultData() {
-                const base = {
-                    version: 4,
+                return {
+                    version: 5,
                     currentRole: 'owner', // 'owner' | 'manager' | 'staff'
-                    activeStaffId: 'TC-01',
+                    activeStaffId: '',
                     operatingHours: [
-                        { dayIndex: 0, dayName: 'Thứ 2', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: 'Standard Lounge' },
-                        { dayIndex: 1, dayName: 'Thứ 3', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: 'Standard Lounge' },
-                        { dayIndex: 2, dayName: 'Thứ 4', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: 'Acoustic & Vinyl' },
-                        { dayIndex: 3, dayName: 'Thứ 5', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: 'Classic Cocktails' },
-                        { dayIndex: 4, dayName: 'Thứ 6', openTime: '20:00', closeTime: '02:00', label: '8PM - 2AM', note: 'Peak / Vinyl Night' },
-                        { dayIndex: 5, dayName: 'Thứ 7', openTime: '20:00', closeTime: '02:00', label: '8PM - 2AM', note: 'Peak / Vinyl Night' },
-                        { dayIndex: 6, dayName: 'Chủ Nhật', openTime: '20:00', closeTime: '02:00', label: '8PM - 2AM', note: 'Late Night Chill' }
+                        { dayIndex: 0, dayName: 'Thứ 2', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: '' },
+                        { dayIndex: 1, dayName: 'Thứ 3', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: '' },
+                        { dayIndex: 2, dayName: 'Thứ 4', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: '' },
+                        { dayIndex: 3, dayName: 'Thứ 5', openTime: '20:00', closeTime: '00:00', label: '8PM - 0AM', note: '' },
+                        { dayIndex: 4, dayName: 'Thứ 6', openTime: '20:00', closeTime: '02:00', label: '8PM - 2AM', note: '' },
+                        { dayIndex: 5, dayName: 'Thứ 7', openTime: '20:00', closeTime: '02:00', label: '8PM - 2AM', note: '' },
+                        { dayIndex: 6, dayName: 'Chủ Nhật', openTime: '20:00', closeTime: '02:00', label: '8PM - 2AM', note: '' }
                     ],
                     shifts: [
                         { id: 'ca_mo', name: 'Ca Mở Quán', timeRange: '20:00 - 00:00', isExtra: false },
                         { id: 'ca_dem', name: 'Ca Đêm (Cuối tuần / Event)', timeRange: '00:00 - 02:00', isExtra: true }
                     ],
-                    staff: [
-                        {
-                            id: 'TC-01',
-                            name: 'Minh Vũ',
-                            role: 'Head Bartender',
-                            phone: '0901 234 567',
-                            wage: 380000,
-                            sessions: 5,
-                            bonus: 200000,
-                            payrollHistory: [
-                                { id: 'PAY-01', date: '24/11/2026', sessions: 6, wage: 380000, bonus: 150000, total: 2430000 }
-                            ],
-                            shiftHistory: [
-                                { period: 'Tuần 48 (18/11 - 24/11)', detail: 'Thứ 2, Thứ 4, Thứ 6, Thứ 7, Chủ Nhật (6 ca)' }
-                            ]
-                        },
-                        {
-                            id: 'TC-02',
-                            name: 'Lan Anh',
-                            role: 'Floor Host',
-                            phone: '0902 345 678',
-                            wage: 300000,
-                            sessions: 4,
-                            bonus: 100000,
-                            payrollHistory: [
-                                { id: 'PAY-02', date: '24/11/2026', sessions: 5, wage: 300000, bonus: 100000, total: 1600000 }
-                            ],
-                            shiftHistory: [
-                                { period: 'Tuần 48 (18/11 - 24/11)', detail: 'Thứ 2, Thứ 3, Thứ 5, Thứ 6, Thứ 7 (5 ca)' }
-                            ]
-                        },
-                        {
-                            id: 'TC-03',
-                            name: 'Hoàng Nam',
-                            role: 'Vinyl Selector & Barback',
-                            phone: '0903 456 789',
-                            wage: 320000,
-                            sessions: 5,
-                            bonus: 150000,
-                            payrollHistory: [
-                                { id: 'PAY-03', date: '24/11/2026', sessions: 5, wage: 320000, bonus: 200000, total: 1800000 }
-                            ],
-                            shiftHistory: [
-                                { period: 'Tuần 48 (18/11 - 24/11)', detail: 'Thứ 3, Thứ 5, Thứ 6, Thứ 7, Chủ Nhật (5 ca)' }
-                            ]
-                        },
-                        {
-                            id: 'TC-04',
-                            name: 'Thảo Vy',
-                            role: 'Bartender',
-                            phone: '0904 567 890',
-                            wage: 330000,
-                            sessions: 3,
-                            bonus: 50000,
-                            payrollHistory: [],
-                            shiftHistory: [
-                                { period: 'Tuần 48 (18/11 - 24/11)', detail: 'Thứ 4, Thứ 7, Chủ Nhật (3 ca)' }
-                            ]
-                        }
-                    ],
-                    schedule: {
-                        'ca_mo_0': ['TC-01', 'TC-02'],
-                        'ca_mo_1': ['TC-02', 'TC-03'],
-                        'ca_mo_2': ['TC-01', 'TC-04'],
-                        'ca_mo_3': ['TC-02', 'TC-03'],
-                        'ca_mo_4': ['TC-01', 'TC-02', 'TC-03'],
-                        'ca_mo_5': ['TC-01', 'TC-02', 'TC-03', 'TC-04'],
-                        'ca_mo_6': ['TC-01', 'TC-04'],
-                        'ca_dem_4': ['TC-01', 'TC-03'],
-                        'ca_dem_5': ['TC-01', 'TC-02', 'TC-03'],
-                        'ca_dem_6': ['TC-01', 'TC-04']
-                    },
-                    events: [
-                        {
-                            id: 'EVT-01',
-                            name: 'Vinyl Jazz & Negroni Night',
-                            date: '2026-12-05',
-                            timeSlot: '21:00 - 02:00',
-                            vibe: 'Classic Jazz & Analog Vinyl',
-                            assignedStaff: 'Minh Vũ, Hoàng Nam',
-                            notes: 'Chơi trọn bộ đĩa than Frankie Carle & Chet Baker. Phục vụ thực đơn Negroni ủ gỗ sồi.',
-                            status: 'Sắp diễn ra'
-                        },
-                        {
-                            id: 'EVT-02',
-                            name: 'Guest Bartender: Saigon Speakeasy',
-                            date: '2026-12-12',
-                            timeSlot: '20:30 - 02:00',
-                            vibe: 'Soul, Funk & Signature Mixology',
-                            assignedStaff: 'Minh Vũ, Lan Anh, Thảo Vy',
-                            notes: 'Giao lưu pha chế 4 món cocktail độc quyền. Giới hạn 30 khách đặt bàn trước.',
-                            status: 'Đang lên kế hoạch'
-                        },
-                        {
-                            id: 'EVT-03',
-                            name: 'Acoustic Midnight Session',
-                            date: '2026-11-28',
-                            timeSlot: '21:30 - 01:30',
-                            vibe: 'Unplugged Guitar & Warm Whisky',
-                            assignedStaff: 'Lan Anh, Hoàng Nam',
-                            notes: 'Đêm nhạc mộc dưới ánh đèn vàng tungsten.',
-                            status: 'Hoàn thành'
-                        }
-                    ],
-                    notifications: [
-                        {
-                            id: 'NOTIF-01',
-                            time: '02/12/2026 01:15',
-                            title: 'Manager đã cập nhật lịch phân ca tuần',
-                            detail: 'Phân bổ đủ nhân sự cho khung giờ 8PM - 0AM (T2-T5) và tăng cường Ca Đêm 8PM - 2AM (T6-CN).',
-                            read: false
-                        }
-                    ],
-                    pendingRequests: [
-                        {
-                            id: 'REQ-101',
-                            createdAt: '02/12/2026 01:30',
-                            requesterRole: 'manager',
-                            requesterName: 'Manager THE CORE',
-                            actionType: 'HOURS_EDIT',
-                            title: 'Đề xuất mở rộng giờ Thứ 5: 8PM - 2AM (Vinyl Night)',
-                            summary: 'Thay đổi khung giờ Thứ 5 từ 8PM - 0AM sang 8PM - 2AM để tổ chức đêm nhạc đĩa than.',
-                            payload: {
-                                dayIndex: 3,
-                                openTime: '20:00',
-                                closeTime: '02:00',
-                                label: '8PM - 2AM',
-                                note: 'Vinyl Night Mở Rộng'
-                            },
-                            managerApproved: true,
-                            ownerApproved: false,
-                            status: 'pending'
-                        }
-                    ],
+                    staff: [],
+                    schedule: {},
+                    events: [],
+                    notifications: [],
+                    pendingRequests: [],
                     history: []
                 };
-
-                // Seed initial snapshots
-                const snap1 = cloneSnapshot(base);
-                const snap0 = cloneSnapshot(base);
-                snap0.operatingHours.forEach(d => {
-                    d.closeTime = '00:00';
-                    d.label = '8PM - 0AM';
-                    d.note = 'Standard Lounge';
-                });
-
-                base.history = [
-                    {
-                        id: 'HIS-02',
-                        time: '02/12/2026 01:00',
-                        actor: 'Chủ Quán',
-                        title: 'Áp dụng khung giờ chuẩn (T2-T5: 8PM-0AM | T6-CN: 8PM-2AM)',
-                        detail: 'Thiết lập lịch phân ca cho 4 nhân viên chính thức của THE CORE.',
-                        snapshot: snap1
-                    },
-                    {
-                        id: 'HIS-01',
-                        time: '01/12/2026 19:30',
-                        actor: 'Chủ Quán',
-                        title: 'Mốc khởi tạo vận hành đầu tháng 12/2026',
-                        detail: 'Khung giờ đồng nhất 8PM - 0AM tất cả các ngày trong tuần.',
-                        snapshot: snap0
-                    }
-                ];
-
-                return base;
             }
 
             function cloneSnapshot(src) {
@@ -709,7 +528,7 @@
                         return fresh;
                     }
                     const parsed = JSON.parse(raw);
-                    if (!parsed || parsed.version !== 4 || !Array.isArray(parsed.staff) || !Array.isArray(parsed.operatingHours)) {
+                    if (!parsed || parsed.version !== 5 || !Array.isArray(parsed.staff) || !Array.isArray(parsed.operatingHours)) {
                         const fresh = createDefaultData();
                         saveState(fresh);
                         return fresh;
@@ -732,6 +551,7 @@
 
             let state = loadState();
             let activeMainTab = 'staff';
+            let openStaffDetailId = null; // Theo dõi thẻ nhân viên đang mở trong modal để cập nhật trực tiếp
 
             // ==================== UTILITY HELPERS ====================
             function escapeHTML(str) {
@@ -766,6 +586,44 @@
 
             function findStaff(id) {
                 return state.staff.find(s => s.id === id);
+            }
+
+            // Tìm tài khoản đã liên kết với thẻ nhân viên để lấy ảnh profile
+            function findLinkedAccount(staffId) {
+                if (!staffId || !Array.isArray(state.accounts)) return null;
+                return state.accounts.find(a => a.staffId === staffId) || null;
+            }
+
+            // Hiển thị avatar của thẻ nhân viên (lấy từ tài khoản liên kết nếu có)
+            function staffAvatarHtml(st, px) {
+                const acc = findLinkedAccount(st.id);
+                const profObj = acc && state.profiles && state.profiles[acc.id] ? state.profiles[acc.id] : null;
+                const imgUrl = (profObj && profObj.avatar) || (acc && acc.picture) || '';
+                const style = `width:${px}px;height:${px}px;`;
+                if (imgUrl) {
+                    return `<img src="${escapeHTML(imgUrl)}" referrerpolicy="no-referrer" alt="" style="${style}" class="rounded-full object-cover border-2 border-core-gold/60 shrink-0">`;
+                }
+                const initial = (st.name || '?').trim().charAt(0).toUpperCase();
+                return `<div style="${style}" class="rounded-full bg-core-deep border-2 border-core-gold/55 flex items-center justify-center font-display font-bold text-core-gold shrink-0 text-base">${escapeHTML(initial)}</div>`;
+            }
+
+            // Đếm số ca được phân công trong lịch tuần hiện tại của nhân viên
+            function countWeeklyAssignedShifts(staffId) {
+                let count = 0;
+                for (let d = 0; d < 7; d++) {
+                    state.shifts.forEach(sh => {
+                        if ((state.schedule[`${sh.id}_${d}`] || []).includes(staffId)) {
+                            count++;
+                        }
+                    });
+                }
+                return count;
+            }
+
+            // Kiểm tra quyền xem thông tin tiền bạc của một thẻ nhân viên
+            function canSeeFinancialsOf(staffId) {
+                if (state.currentRole === 'owner' || state.currentRole === 'manager') return true;
+                return Boolean(state.activeStaffId && state.activeStaffId === staffId);
             }
 
             function recordHistory(title, detail, actorOverride) {
@@ -829,6 +687,7 @@
             }
 
             function closeModal() {
+                openStaffDetailId = null;
                 const modal = document.getElementById('appModal');
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
@@ -852,31 +711,6 @@
             function renderHeaderAndRole() {
                 const role = state.currentRole;
 
-                // Role pills
-                document.querySelectorAll('.role-pill').forEach(btn => {
-                    const isSelected = btn.getAttribute('data-role') === role;
-                    btn.className = isSelected
-                        ? 'role-pill px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-core-gold text-core-deep shadow'
-                        : 'role-pill px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-core-creamDim hover:text-core-cream';
-                });
-
-                // Staff selector dropdown
-                const staffSelectBox = document.getElementById('staffSelectBox');
-                const selectActiveStaff = document.getElementById('selectActiveStaff');
-                if (role === 'staff') {
-                    staffSelectBox.classList.remove('hidden');
-                    staffSelectBox.classList.add('flex');
-                    if (!findStaff(state.activeStaffId) && state.staff.length > 0) {
-                        state.activeStaffId = state.staff[0].id;
-                    }
-                    selectActiveStaff.innerHTML = state.staff.map(s =>
-                        `<option value="${escapeHTML(s.id)}" ${s.id === state.activeStaffId ? 'selected' : ''}>${escapeHTML(s.name)} (${escapeHTML(s.id)})</option>`
-                    ).join('');
-                } else {
-                    staffSelectBox.classList.add('hidden');
-                    staffSelectBox.classList.remove('flex');
-                }
-
                 // Main Tabs styling
                 document.querySelectorAll('.nav-tab-btn').forEach(btn => {
                     const isTab = btn.getAttribute('data-tab') === activeMainTab;
@@ -892,12 +726,23 @@
                 // Role banner text
                 const bannerEl = document.getElementById('roleBannerText');
                 if (role === 'owner') {
-                    bannerEl.innerHTML = `<i class="fa-solid fa-crown text-core-goldLight"></i> <span>Chế độ <strong>CHỦ QUÁN</strong>: Toàn quyền chỉnh sửa trực tiếp thẻ nhân viên, chốt lương, sắp lịch tuần, đổi giờ mở quán (8PM-0AM / 8PM-2AM), tạo Event & Restore ngay lập tức.</span>`;
+                    bannerEl.innerHTML = `<i class="fa-solid fa-crown text-core-goldLight"></i> <span>Chế độ <strong>CHỦ QUÁN</strong>: Toàn quyền xem lương toàn đội, chỉnh sửa thẻ nhân sự, chốt lương, sắp lịch tuần, đổi giờ mở quán, tạo Event & Restore ngay lập tức.</span>`;
                 } else if (role === 'manager') {
-                    bannerEl.innerHTML = `<i class="fa-solid fa-user-tie text-core-gold"></i> <span>Chế độ <strong>MANAGER</strong>: Sắp lịch tuần áp dụng ngay & <strong>tự động gửi thông báo về Chủ quán</strong>. Các thay đổi về <em>thẻ nhân viên, giờ mở quán, sự kiện, restore</em> sẽ gửi lệnh <strong>Pending chờ Chủ quán duyệt</strong>.</span>`;
+                    bannerEl.innerHTML = `<i class="fa-solid fa-user-tie text-core-gold"></i> <span>Chế độ <strong>MANAGER</strong>: Xem đầy đủ thông tin & lương nhân sự. Sắp lịch tuần áp dụng ngay & <strong>tự động gửi thông báo về Chủ quán</strong>. Các thay đổi về <em>thẻ nhân viên, giờ mở quán, sự kiện, restore</em> chờ Chủ quán duyệt.</span>`;
                 } else {
                     const st = findStaff(state.activeStaffId);
-                    bannerEl.innerHTML = `<i class="fa-solid fa-id-badge text-sky-300"></i> <span>Chế độ <strong>NHÂN VIÊN (${escapeHTML(st ? st.name : '')})</strong>: Xem thẻ định danh, lịch tuần, giờ mở quán & bảng lương. Yêu cầu đổi/xin ca cần <strong>cả Manager & Chủ quán duyệt</strong>.</span>`;
+                    bannerEl.innerHTML = `<i class="fa-solid fa-id-badge text-sky-300"></i> <span>Chế độ <strong>NHÂN VIÊN${st ? ' (' + escapeHTML(st.name) + ')' : ''}</strong>: Chỉ xem lương của chính mình. Khi bấm vào thẻ đồng nghiệp hoặc quản lý, chỉ hiển thị ảnh đại diện, chức danh, SĐT & số buổi làm trong tuần.</span>`;
+                }
+
+                // Ẩn nút thông báo Chủ quán đối với nhân viên thường
+                const notifDesk = document.getElementById('btnNotifDesktop');
+                const notifMob = document.getElementById('btnNotifMobile');
+                if (role === 'staff') {
+                    notifDesk.classList.add('!hidden');
+                    notifMob.classList.add('!hidden');
+                } else {
+                    notifDesk.classList.remove('!hidden');
+                    notifMob.classList.remove('!hidden');
                 }
 
                 // Pending counters
@@ -925,7 +770,7 @@
                         <div class="flex items-center justify-between text-[11px] mb-1">
                             <span class="font-bold text-core-gold flex items-center gap-1.5">
                                 ${!n.read ? '<span class="w-2 h-2 rounded-full bg-core-amber"></span>' : ''}
-                                Manager THE CORE
+                                Hệ thống THE CORE
                             </span>
                             <span class="text-core-creamDim">${escapeHTML(n.time)}</span>
                         </div>
@@ -935,7 +780,7 @@
                 `).join('');
             }
 
-            // ==================== TAB 1 RENDER: STAFF & PAYROLL ====================
+            // ==================== TAB 1 RENDER: COMPACT STAFF CARDS & PRIVACY PAYROLL ====================
             function renderStaffAndPayroll() {
                 const role = state.currentRole;
                 const canManage = role === 'owner' || role === 'manager';
@@ -943,40 +788,71 @@
                 // Header action button
                 const actionBox = document.getElementById('staffHeaderActions');
                 if (role === 'owner') {
-                    actionBox.innerHTML = `<button type="button" id="btnOpenAddStaff" class="px-4 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-user-plus"></i> Thêm Nhân Viên Mới</button>`;
+                    actionBox.innerHTML = `<button type="button" id="btnOpenAddStaff" class="px-4 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-user-plus"></i> Thêm Thẻ Nhân Sự</button>`;
                 } else if (role === 'manager') {
-                    actionBox.innerHTML = `<button type="button" id="btnOpenAddStaff" class="px-4 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/45 font-semibold text-xs transition flex items-center gap-1.5"><i class="fa-solid fa-user-plus"></i> Đề Xuất Thêm NV (Pending)</button>`;
+                    actionBox.innerHTML = `<button type="button" id="btnOpenAddStaff" class="px-4 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/45 font-semibold text-xs transition flex items-center gap-1.5"><i class="fa-solid fa-user-plus"></i> Đề Xuất Thêm NV</button>`;
                 } else {
                     actionBox.innerHTML = '';
                 }
 
-                // Payroll summary stats
-                let totalFund = 0;
-                let totalSessions = 0;
-                state.staff.forEach(s => {
-                    totalSessions += (Number(s.sessions) || 0);
-                    totalFund += ((Number(s.sessions) || 0) * (Number(s.wage) || 0)) + (Number(s.bonus) || 0);
-                });
+                // Payroll summary bar: Chủ quán & Manager xem toàn quán; Nhân viên chỉ xem phần lương cá nhân mình
+                const summaryBar = document.getElementById('payrollSummaryBar');
+                if (canManage) {
+                    let totalFund = 0;
+                    let totalSessions = 0;
+                    state.staff.forEach(s => {
+                        totalSessions += (Number(s.sessions) || 0);
+                        totalFund += ((Number(s.sessions) || 0) * (Number(s.wage) || 0)) + (Number(s.bonus) || 0);
+                    });
 
-                document.getElementById('payrollSummaryBar').innerHTML = `
-                    <div class="speakeasy-card p-4 rounded-2xl">
-                        <span class="text-xs text-core-creamDim">Tổng Nhân Sự Đang Hoạt Động</span>
-                        <div class="font-display text-xl font-bold text-core-gold mt-1">${state.staff.length} Nhân Viên</div>
-                        <span class="text-[11px] text-core-creamDim">Đội ngũ quầy bar & dịch vụ</span>
-                    </div>
-                    <div class="speakeasy-card p-4 rounded-2xl">
-                        <span class="text-xs text-core-creamDim">Tổng Số Buổi Làm Kỳ Này</span>
-                        <div class="font-display text-xl font-bold text-core-cream mt-1">${totalSessions} Buổi</div>
-                        <span class="text-[11px] text-core-creamDim">Tính theo ca vận hành thực tế</span>
-                    </div>
-                    <div class="speakeasy-card p-4 rounded-2xl">
-                        <span class="text-xs text-core-creamDim">Dự Chi Quỹ Lương Kỳ Này</span>
-                        <div class="font-display text-xl font-bold text-emerald-400 mt-1">${formatVND(totalFund)}</div>
-                        <span class="text-[11px] text-emerald-400/80">Bao gồm lương buổi + thưởng/phạt</span>
-                    </div>
-                `;
+                    summaryBar.innerHTML = `
+                        <div class="speakeasy-card p-4 rounded-2xl">
+                            <span class="text-xs text-core-creamDim">Tổng Nhân Sự Đang Hoạt Động</span>
+                            <div class="font-display text-xl font-bold text-core-gold mt-1">${state.staff.length} Nhân Sự</div>
+                            <span class="text-[11px] text-core-creamDim">Đội ngũ quầy bar & quản lý</span>
+                        </div>
+                        <div class="speakeasy-card p-4 rounded-2xl">
+                            <span class="text-xs text-core-creamDim">Tổng Số Buổi Làm Kỳ Này</span>
+                            <div class="font-display text-xl font-bold text-core-cream mt-1">${totalSessions} Buổi</div>
+                            <span class="text-[11px] text-core-creamDim">Tính theo ca vận hành thực tế</span>
+                        </div>
+                        <div class="speakeasy-card p-4 rounded-2xl">
+                            <span class="text-xs text-core-creamDim">Dự Chi Quỹ Lương Kỳ Này</span>
+                            <div class="font-display text-xl font-bold text-emerald-400 mt-1">${formatVND(totalFund)}</div>
+                            <span class="text-[11px] text-emerald-400/80">Chỉ hiển thị với Chủ quán & Manager</span>
+                        </div>
+                    `;
+                } else {
+                    const myCard = findStaff(state.activeStaffId);
+                    if (myCard) {
+                        const myTotal = ((Number(myCard.sessions) || 0) * (Number(myCard.wage) || 0)) + (Number(myCard.bonus) || 0);
+                        summaryBar.innerHTML = `
+                            <div class="speakeasy-card p-4 rounded-2xl">
+                                <span class="text-xs text-core-creamDim">Thẻ Của Bạn</span>
+                                <div class="font-display text-xl font-bold text-core-gold mt-1">${escapeHTML(myCard.name)}</div>
+                                <span class="text-[11px] text-core-creamDim">${escapeHTML(myCard.role)}</span>
+                            </div>
+                            <div class="speakeasy-card p-4 rounded-2xl">
+                                <span class="text-xs text-core-creamDim">Số Buổi Làm Của Bạn</span>
+                                <div class="font-display text-xl font-bold text-core-cream mt-1">${Number(myCard.sessions) || 0} Buổi</div>
+                                <span class="text-[11px] text-core-creamDim">Đơn giá: ${formatVND(myCard.wage)} / buổi</span>
+                            </div>
+                            <div class="speakeasy-card p-4 rounded-2xl">
+                                <span class="text-xs text-core-creamDim">Lương Tạm Tính Của Bạn</span>
+                                <div class="font-display text-xl font-bold text-emerald-400 mt-1">${formatVND(myTotal)}</div>
+                                <span class="text-[11px] text-emerald-400/80">Bảo mật riêng tài khoản của bạn</span>
+                            </div>
+                        `;
+                    } else {
+                        summaryBar.innerHTML = `
+                            <div class="col-span-full speakeasy-card p-4 rounded-2xl text-xs text-core-creamDim">
+                                Tài khoản của bạn chưa được liên kết với thẻ nhân sự nào. Vui lòng nhờ Chủ quán liên kết trong mục Cài đặt.
+                            </div>
+                        `;
+                    }
+                }
 
-                // Filter staff cards
+                // Filter compact staff cards
                 const keyword = (document.getElementById('inputSearchStaff').value || '').toLowerCase().trim();
                 const list = state.staff.filter(s =>
                     s.name.toLowerCase().includes(keyword) ||
@@ -986,83 +862,27 @@
 
                 const grid = document.getElementById('staffCardsContainer');
                 if (list.length === 0) {
-                    grid.innerHTML = `<div class="col-span-full speakeasy-card rounded-2xl p-10 text-center text-xs text-core-creamDim">Không tìm thấy thẻ nhân viên phù hợp.</div>`;
+                    grid.innerHTML = `<div class="col-span-full speakeasy-card rounded-2xl p-10 text-center text-xs text-core-creamDim">Chưa có thẻ nhân sự nào. Hãy bấm <strong>Thêm Thẻ Nhân Sự</strong> để bắt đầu.</div>`;
                     return;
                 }
 
+                // Thẻ rút gọn: chỉ hiển thị Ảnh đại diện, Tên, Chức danh (bấm vào mở chi tiết phân quyền)
                 grid.innerHTML = list.map(s => {
-                    const totalPay = ((Number(s.sessions) || 0) * (Number(s.wage) || 0)) + (Number(s.bonus) || 0);
-                    const isSelf = role === 'staff' && state.activeStaffId === s.id;
-
+                    const isSelf = state.activeStaffId && state.activeStaffId === s.id;
                     return `
-                    <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 relative overflow-hidden staff-card ${isSelf ? 'ring-2 ring-core-amber' : ''}">
-                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-core-gold to-transparent"></div>
-                        
-                        <!-- Card Header -->
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-14 h-14 rounded-xl bg-core-deep border border-core-gold/50 flex flex-col items-center justify-center shrink-0">
-                                    <span class="font-display text-xs font-bold text-core-gold">${escapeHTML(s.id)}</span>
-                                    <i class="fa-solid fa-martini-glass text-core-amber text-xs mt-1"></i>
+                    <div data-open-staff="${escapeHTML(s.id)}" class="speakeasy-card rounded-2xl p-4 flex items-center justify-between gap-3.5 relative overflow-hidden staff-card ${isSelf ? 'ring-2 ring-core-amber' : ''}">
+                        <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-core-gold/70 to-transparent"></div>
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            ${staffAvatarHtml(s, 48)}
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-serif text-base font-bold text-core-cream truncate">${escapeHTML(s.name)}</h3>
+                                    ${isSelf ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-core-amber/25 text-core-cream border border-core-amber font-semibold">Bạn</span>' : ''}
                                 </div>
-                                <div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <h3 class="font-serif text-lg font-bold text-core-cream">${escapeHTML(s.name)}</h3>
-                                        ${isSelf ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-core-amber/25 text-core-cream border border-core-amber font-semibold">Thẻ của bạn</span>' : ''}
-                                    </div>
-                                    <p class="text-xs text-core-goldLight font-medium">${escapeHTML(s.role)}</p>
-                                    <p class="text-[11px] text-core-creamDim mt-0.5"><i class="fa-solid fa-phone text-core-gold/70 mr-1"></i>${escapeHTML(s.phone)}</p>
-                                </div>
-                            </div>
-                            <div class="text-right shrink-0">
-                                <span class="text-[11px] text-core-creamDim block">Đơn giá / buổi</span>
-                                <span class="text-xs font-bold text-core-cream font-mono">${formatVND(s.wage)}</span>
+                                <p class="text-xs text-core-goldLight font-medium truncate mt-0.5">${escapeHTML(s.role)}</p>
                             </div>
                         </div>
-
-                        <!-- Session & Bonus Counter Box -->
-                        <div class="bg-core-deep/85 rounded-xl p-3.5 border border-core-border grid gap-3 items-center text-xs pay-box">
-                            <div>
-                                <span class="text-[11px] text-core-creamDim block mb-1">Số buổi làm</span>
-                                <div class="inline-flex items-center gap-2 bg-core-card px-2 py-1 rounded-lg border border-core-gold/30">
-                                    ${canManage ? `<button type="button" data-action="dec-session" data-id="${escapeHTML(s.id)}" class="staff-action-btn step-btn text-core-creamDim hover:text-rose-400 font-bold px-1" aria-label="Bớt 1 buổi">-</button>` : ''}
-                                    <span class="font-bold text-core-cream">${s.sessions}</span>
-                                    ${canManage ? `<button type="button" data-action="inc-session" data-id="${escapeHTML(s.id)}" class="staff-action-btn step-btn text-core-creamDim hover:text-emerald-400 font-bold px-1" aria-label="Thêm 1 buổi">+</button>` : ''}
-                                </div>
-                            </div>
-                            <div>
-                                <span class="text-[11px] text-core-creamDim block mb-1">Thưởng / Phạt</span>
-                                ${canManage
-                                    ? `<button type="button" data-action="edit-bonus" data-id="${escapeHTML(s.id)}" class="staff-action-btn px-2.5 py-1 rounded-lg bg-core-card hover:border-core-gold border border-core-border text-core-goldLight font-mono text-xs">${formatVND(s.bonus)} <i class="fa-solid fa-pen text-[9px] ml-1"></i></button>`
-                                    : `<span class="font-mono text-core-goldLight font-semibold">${formatVND(s.bonus)}</span>`
-                                }
-                            </div>
-                            <div class="text-right pay-total">
-                                <span class="text-[11px] text-core-creamDim block mb-1">Tạm tính nhận</span>
-                                <span class="font-bold text-emerald-400 font-mono text-sm">${formatVND(totalPay)}</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Footer Actions -->
-                        <div class="staff-actions pt-3 border-t border-core-border/60">
-                            <button type="button" data-action="view-history" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-his px-3 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-gold border border-core-gold/35 text-xs font-semibold transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-box-archive"></i> Hồ Sơ & Lịch Sử Riêng
-                            </button>
-
-                            <div class="contents">
-                                ${canManage ? `
-                                    <button type="button" data-action="settle-pay" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-pay px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition">
-                                        <i class="fa-solid fa-money-check-dollar mr-1"></i>Chốt & Trả Lương
-                                    </button>
-                                    <button type="button" data-action="edit-staff" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-edit px-2.5 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-cream border border-core-border text-xs font-medium transition" title="${role === 'owner' ? 'Sửa thẻ trực tiếp' : 'Đề xuất sửa thẻ (Pending)'}">
-                                        <i class="fa-solid fa-pen"></i> Sửa Thẻ
-                                    </button>
-                                    <button type="button" data-action="delete-staff" data-id="${escapeHTML(s.id)}" class="staff-action-btn a-del px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-xs font-medium transition" title="${role === 'owner' ? 'Xóa trực tiếp' : 'Đề xuất xóa (Pending)'}">
-                                        <i class="fa-solid fa-trash"></i> Xóa
-                                    </button>
-                                ` : ''}
-                            </div>
-                        </div>
+                        <i class="fa-solid fa-chevron-right text-core-gold/60 text-xs shrink-0"></i>
                     </div>
                     `;
                 }).join('');
@@ -1075,11 +895,11 @@
                 const hoursActions = document.getElementById('hoursHeaderActions');
 
                 if (role === 'owner') {
-                    hoursSub.innerHTML = 'Chế độ <strong>Chủ Quán</strong>: Nhấn vào từng ngày để chỉnh giờ mở/đóng cửa trực tiếp (VD: T2-T5: 8PM-0AM | T6-CN: 8PM-2AM), hoặc thêm/bớt khung ca.';
+                    hoursSub.innerHTML = 'Chế độ <strong>Chủ Quán</strong>: Nhấn vào từng ngày để chỉnh giờ mở/đóng cửa trực tiếp, hoặc thêm/bớt khung ca.';
                     hoursActions.innerHTML = `<button type="button" id="btnAddShiftSlot" class="px-3.5 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition flex items-center gap-1.5 shadow"><i class="fa-solid fa-plus"></i> Thêm Khung Giờ / Ca</button>`;
                 } else if (role === 'manager') {
-                    hoursSub.innerHTML = 'Chế độ <strong>Manager</strong>: Mọi chỉnh sửa giờ mở quán hoặc thêm/bớt khung ca sẽ gửi lệnh <strong>Pending chờ Chủ quán duyệt</strong>.';
-                    hoursActions.innerHTML = `<button type="button" id="btnAddShiftSlot" class="px-3.5 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/40 font-semibold text-xs transition flex items-center gap-1.5"><i class="fa-solid fa-clock"></i> Đề Xuất Thêm Khung Giờ (Pending)</button>`;
+                    hoursSub.innerHTML = 'Chế độ <strong>Manager</strong>: Mọi chỉnh sửa giờ mở quán hoặc thêm/bớt khung ca sẽ gửi yêu cầu chờ Chủ quán duyệt.';
+                    hoursActions.innerHTML = `<button type="button" id="btnAddShiftSlot" class="px-3.5 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/40 font-semibold text-xs transition flex items-center gap-1.5"><i class="fa-solid fa-clock"></i> Đề Xuất Thêm Khung Giờ</button>`;
                 } else {
                     hoursSub.innerHTML = 'Chế độ <strong>Nhân Viên</strong>: Theo dõi khung giờ hoạt động tiêu chuẩn của THE CORE — SPEAKEASY BAR.';
                     hoursActions.innerHTML = '';
@@ -1096,7 +916,7 @@
                                 ${canClick ? '<i class="fa-solid fa-pen text-[10px] text-core-gold/70"></i>' : ''}
                             </div>
                             <div class="font-display text-sm font-bold ${isWeekend ? 'text-core-amber' : 'text-core-gold'} mt-1">${escapeHTML(h.label)}</div>
-                            <div class="text-[10px] text-core-creamDim truncate mt-0.5">${escapeHTML(h.note)}</div>
+                            ${h.note ? `<div class="text-[10px] text-core-creamDim truncate mt-0.5">${escapeHTML(h.note)}</div>` : ''}
                         </div>
                     `;
                 }).join('');
@@ -1105,14 +925,16 @@
                 const schSub = document.getElementById('scheduleSubText');
                 const schActions = document.getElementById('scheduleHeaderActions');
                 if (role === 'owner') {
-                    schSub.innerHTML = 'Chế độ <strong>Chủ Quán</strong>: Bấm <strong>+ Xếp Ca</strong> hoặc nhấn vào tên nhân viên để thêm/gỡ trực tiếp.';
+                    schSub.innerHTML = 'Chế độ <strong>Chủ Quán</strong>: Bấm <strong>+ Xếp Ca</strong> hoặc nhấn vào nút gỡ bên cạnh tên nhân viên.';
                     schActions.innerHTML = `<button type="button" id="btnArchiveSchedule" class="px-3.5 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/40 text-xs font-semibold transition"><i class="fa-solid fa-box-archive mr-1"></i>Lưu Lịch Tuần Vào Hồ Sơ NV</button>`;
                 } else if (role === 'manager') {
                     schSub.innerHTML = 'Chế độ <strong>Manager</strong>: Sắp lịch nhân viên áp dụng ngay & <strong>tự động báo thông tin về Hộp thư Chủ quán</strong>.';
                     schActions.innerHTML = `<button type="button" id="btnArchiveSchedule" class="px-3.5 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/40 text-xs font-semibold transition"><i class="fa-solid fa-box-archive mr-1"></i>Lưu Lịch Tuần Vào Hồ Sơ NV</button>`;
                 } else {
-                    schSub.innerHTML = 'Chế độ <strong>Nhân Viên</strong>: Nhấn nút bên phải để gửi yêu cầu đổi/xin ca (Pending qua Manager & Chủ quán).';
-                    schActions.innerHTML = `<button type="button" id="btnStaffShiftRequest" class="px-3.5 py-2 rounded-xl bg-core-amber/20 hover:bg-core-amber/30 text-core-cream border border-core-amber/50 text-xs font-semibold transition"><i class="fa-solid fa-paper-plane text-core-amber mr-1"></i>Gửi Yêu Cầu Đổi / Xin Ca</button>`;
+                    schSub.innerHTML = 'Chế độ <strong>Nhân Viên</strong>: Nhấn nút bên phải để gửi yêu cầu đổi/xin ca (cần Manager & Chủ quán duyệt).';
+                    schActions.innerHTML = state.activeStaffId
+                        ? `<button type="button" id="btnStaffShiftRequest" class="px-3.5 py-2 rounded-xl bg-core-amber/20 hover:bg-core-amber/30 text-core-cream border border-core-amber/50 text-xs font-semibold transition"><i class="fa-solid fa-paper-plane text-core-amber mr-1"></i>Gửi Yêu Cầu Đổi / Xin Ca</button>`
+                        : '';
                 }
 
                 // Table Head
@@ -1137,7 +959,7 @@
                         const tagsHtml = assigned.map(stId => {
                             const st = findStaff(stId);
                             if (!st) return '';
-                            const isSelf = role === 'staff' && state.activeStaffId === stId;
+                            const isSelf = state.activeStaffId && state.activeStaffId === stId;
                             const canRemove = role === 'owner' || role === 'manager';
                             return `
                                 <div class="flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-lg border ${isSelf ? 'bg-core-amber/25 border-core-amber text-core-cream font-bold' : 'bg-core-deep border-core-border text-core-cream'}">
@@ -1189,7 +1011,7 @@
                 if (role === 'owner') {
                     actionsEl.innerHTML = `<button type="button" id="btnOpenAddEvent" class="px-4 py-2.5 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition flex items-center gap-2 shadow"><i class="fa-solid fa-plus"></i> Tạo Chương Trình / Event</button>`;
                 } else if (role === 'manager') {
-                    actionsEl.innerHTML = `<button type="button" id="btnOpenAddEvent" class="px-4 py-2.5 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/45 font-semibold text-xs transition flex items-center gap-2"><i class="fa-solid fa-plus"></i> Đề Xuất Event Mới (Pending)</button>`;
+                    actionsEl.innerHTML = `<button type="button" id="btnOpenAddEvent" class="px-4 py-2.5 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/45 font-semibold text-xs transition flex items-center gap-2"><i class="fa-solid fa-plus"></i> Đề Xuất Event Mới</button>`;
                 } else {
                     actionsEl.innerHTML = '';
                 }
@@ -1222,7 +1044,7 @@
                                     <div><i class="fa-solid fa-headphones text-core-amber mr-1.5"></i>Vibe / Nhạc: <span class="text-core-goldLight">${escapeHTML(ev.vibe)}</span></div>
                                     <div><i class="fa-solid fa-users text-core-gold mr-1.5"></i>Nhân sự: <span class="text-core-cream">${escapeHTML(ev.assignedStaff)}</span></div>
                                 </div>
-                                <p class="text-xs text-core-creamDim/90 bg-core-deep/75 p-3 rounded-xl border border-core-border/70 leading-relaxed">${escapeHTML(ev.notes)}</p>
+                                ${ev.notes ? `<p class="text-xs text-core-creamDim/90 bg-core-deep/75 p-3 rounded-xl border border-core-border/70 leading-relaxed">${escapeHTML(ev.notes)}</p>` : ''}
                             </div>
                             ${canEdit ? `
                                 <div class="row-actions pt-3 border-t border-core-border/60">
@@ -1244,14 +1066,19 @@
                 const container = document.getElementById('pendingQueueContainer');
                 const role = state.currentRole;
 
-                if (state.pendingRequests.length === 0) {
-                    container.innerHTML = `<div class="speakeasy-card rounded-2xl p-10 text-center text-xs text-core-creamDim">Không có yêu cầu nào trong hàng đợi Pending.</div>`;
+                // Bảo mật: Nhân viên không được nhìn thấy thông tin lương trong yêu cầu thêm/sửa thẻ nhân sự của Manager
+                const visibleList = role === 'staff'
+                    ? state.pendingRequests.filter(r => r.actionType !== 'STAFF_ADD' && r.actionType !== 'STAFF_EDIT')
+                    : state.pendingRequests;
+
+                if (visibleList.length === 0) {
+                    container.innerHTML = `<div class="speakeasy-card rounded-2xl p-10 text-center text-xs text-core-creamDim">Không có yêu cầu nào trong hàng đợi chờ duyệt.</div>`;
                     return;
                 }
 
-                const sorted = [...state.pendingRequests].sort((a, b) => (a.status === 'pending' ? -1 : 1));
+                const sorted = [...visibleList].sort((a, b) => (a.status === 'pending' ? -1 : 1));
                 container.innerHTML = sorted.map(req => {
-                    const isStaffReq = req.requesterRole === 'staff';
+                    const isStaffReq = req.requesterRole === 'staff' && String(req.actionType).indexOf('PROF_') !== 0;
                     const isPending = req.status === 'pending';
 
                     let canApprove = false;
@@ -1271,8 +1098,8 @@
                             <div class="space-y-1.5">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="text-xs font-mono px-2 py-0.5 rounded bg-core-deep text-core-gold border border-core-gold/35">${escapeHTML(req.id)}</span>
-                                    <span class="text-xs px-2.5 py-0.5 rounded font-semibold ${isStaffReq ? 'bg-sky-500/15 text-sky-300 border border-sky-500/35' : 'bg-core-gold/15 text-core-goldLight border border-core-gold/35'}">
-                                        Nguồn: ${isStaffReq ? 'Nhân Viên' : 'Manager'}
+                                    <span class="text-xs px-2.5 py-0.5 rounded font-semibold ${req.requesterRole === 'staff' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/35' : 'bg-core-gold/15 text-core-goldLight border border-core-gold/35'}">
+                                        Nguồn: ${req.requesterRole === 'staff' ? 'Nhân Viên' : 'Manager'}
                                     </span>
                                     <span class="text-xs text-core-creamDim">${escapeHTML(req.createdAt)}</span>
                                     ${statusBadge}
@@ -1300,7 +1127,7 @@
                                     <button type="button" data-req-id="${escapeHTML(req.id)}" data-decision="reject" class="btn-process-req px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 font-semibold text-xs transition">
                                         Từ chối
                                     </button>
-                                ` : (isPending ? `<span class="text-xs text-core-creamDim italic">Đang chờ Chủ quán duyệt</span>` : '')}
+                                ` : (isPending ? `<span class="text-xs text-core-creamDim italic">Đang chờ phê duyệt</span>` : '')}
                             </div>
                         </div>
                     `;
@@ -1317,23 +1144,28 @@
                     descEl.innerHTML = 'Chế độ <strong>Chủ Quán</strong>: Toàn quyền bấm <strong>Restore Ngay</strong> để khôi phục toàn bộ trạng thái hệ thống về bất kỳ mốc lịch sử nào.';
                     actionsEl.innerHTML = `<button type="button" id="btnManualSnapshot" class="px-3.5 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition shadow"><i class="fa-solid fa-camera mr-1"></i>+ Tạo Mốc Lưu Thủ Công</button>`;
                 } else if (role === 'manager') {
-                    descEl.innerHTML = 'Chế độ <strong>Manager</strong>: Khi bấm <strong>Restore (Gửi duyệt)</strong>, lệnh sẽ tạo yêu cầu Pending gửi lên Chủ quán phê duyệt.';
+                    descEl.innerHTML = 'Chế độ <strong>Manager</strong>: Khi bấm <strong>Restore (Gửi duyệt)</strong>, lệnh sẽ tạo yêu cầu gửi lên Chủ quán phê duyệt.';
                     actionsEl.innerHTML = `<button type="button" id="btnManualSnapshot" class="px-3.5 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/40 font-semibold text-xs transition"><i class="fa-solid fa-camera mr-1"></i>+ Tạo Mốc Lưu Thủ Công</button>`;
                 } else {
-                    descEl.innerHTML = 'Chế độ <strong>Nhân Viên</strong>: Chỉ xem nhật ký lịch sử vận hành của quán.';
+                    descEl.innerHTML = 'Chế độ <strong>Nhân Viên</strong>: Xem nhật ký vận hành chung của quán (các thông tin lương được tự động ẩn).';
                     actionsEl.innerHTML = '';
                 }
 
                 const listEl = document.getElementById('historyListContainer');
-                if (state.history.length === 0) {
+                // Ẩn các dòng lịch sử chứa số tiền lương đối với nhân viên thường
+                const visibleHistory = role === 'staff'
+                    ? state.history.filter(h => !/lương|Lương|₫|VND/i.test((h.title || '') + ' ' + (h.detail || '')))
+                    : state.history;
+
+                if (visibleHistory.length === 0) {
                     listEl.innerHTML = `<div class="speakeasy-card rounded-2xl p-10 text-center text-xs text-core-creamDim">Chưa có mốc lịch sử nào được ghi nhận.</div>`;
                     return;
                 }
 
-                listEl.innerHTML = state.history.map(h => {
+                listEl.innerHTML = visibleHistory.map(h => {
                     const snap = h.snapshot;
                     const snapInfo = snap
-                        ? `${snap.staff.length} nhân viên • ${snap.shifts.length} khung ca • ${snap.events.length} sự kiện`
+                        ? `${snap.staff.length} nhân sự • ${snap.shifts.length} khung ca • ${snap.events.length} sự kiện`
                         : 'Không có bản chụp';
 
                     const isPendingRestore = state.pendingRequests.some(
@@ -1346,7 +1178,7 @@
                             btnHtml = `<button type="button" data-his-id="${escapeHTML(h.id)}" class="btn-restore-his px-4 py-2 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-xs transition shadow"><i class="fa-solid fa-rotate-left mr-1"></i>Restore Ngay</button>`;
                         } else if (role === 'manager') {
                             btnHtml = isPendingRestore
-                                ? `<span class="px-3 py-1.5 rounded-xl bg-core-amber/20 text-core-cream border border-core-amber/50 text-xs font-semibold">Đang Pending Chủ Quán</span>`
+                                ? `<span class="px-3 py-1.5 rounded-xl bg-core-amber/20 text-core-cream border border-core-amber/50 text-xs font-semibold">Đang chờ Chủ Quán</span>`
                                 : `<button type="button" data-his-id="${escapeHTML(h.id)}" class="btn-restore-his px-3.5 py-2 rounded-xl bg-core-card hover:bg-core-cardHover text-core-goldLight border border-core-gold/45 font-semibold text-xs transition"><i class="fa-solid fa-clock-rotate-left text-core-amber mr-1"></i>Restore (Gửi duyệt)</button>`;
                         }
                     }
@@ -1382,10 +1214,47 @@
 
             // ==================== WORKFLOW ACTIONS & MODALS ====================
 
-            // 1. Staff Personal History & Payroll Receipt Modal
-            function showStaffPersonalModal(staffId) {
+            // 1. CHI TIẾT THẺ NHÂN SỰ (Phân quyền chặt chẽ khi bấm vào thẻ)
+            function showStaffDetailModal(staffId) {
                 const st = findStaff(staffId);
                 if (!st) return;
+                openStaffDetailId = staffId;
+
+                const role = state.currentRole;
+                const canManage = role === 'owner' || role === 'manager';
+                const canViewMoney = canSeeFinancialsOf(st.id);
+                const weeklyScheduled = countWeeklyAssignedShifts(st.id);
+                const displaySessions = (Number(st.sessions) || 0) > 0 ? Number(st.sessions) : weeklyScheduled;
+
+                // NẾU NHÂN VIÊN XEM THẺ NGƯỜI KHÁC HOẶC QUẢN LÝ -> CHỈ HIỆN: Ảnh profile, Chức danh, SĐT, Số buổi làm trong tuần
+                if (!canViewMoney) {
+                    openModal(`Thông Tin Nhân Sự: ${st.name}`, `
+                        <div class="space-y-4 text-xs">
+                            <div class="flex flex-col items-center text-center p-5 rounded-2xl bg-core-deep border border-core-gold/30 space-y-2.5">
+                                ${staffAvatarHtml(st, 84)}
+                                <div>
+                                    <h4 class="font-serif text-lg font-bold text-core-cream">${escapeHTML(st.name)}</h4>
+                                    <p class="text-sm text-core-goldLight font-semibold mt-0.5">${escapeHTML(st.role)}</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-core-card border border-core-border">
+                                    <span class="text-core-creamDim block mb-1"><i class="fa-solid fa-phone text-core-gold mr-1.5"></i>Số điện thoại</span>
+                                    <strong class="text-core-cream text-sm">${escapeHTML(st.phone || 'Chưa cập nhật')}</strong>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-core-card border border-core-border">
+                                    <span class="text-core-creamDim block mb-1"><i class="fa-solid fa-calendar-check text-core-gold mr-1.5"></i>Số buổi làm trong tuần</span>
+                                    <strong class="text-core-cream text-sm">${displaySessions} buổi</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                    return;
+                }
+
+                // NẾU LÀ CHÍNH CHỦ, MANAGER HOẶC CHỦ QUÁN -> HIỂN THỊ ĐẦY ĐỦ THÔNG TIN & LƯƠNG
+                const totalPay = ((Number(st.sessions) || 0) * (Number(st.wage) || 0)) + (Number(st.bonus) || 0);
 
                 const payHtml = st.payrollHistory.length === 0
                     ? `<p class="text-xs text-core-creamDim italic">Chưa có biên lai trả lương nào được lưu trữ.</p>`
@@ -1408,28 +1277,72 @@
                         </div>
                     `).join('');
 
-                openModal(`Hồ Sơ & Kho Lịch Sử Riêng: ${st.name} (${st.id})`, `
+                openModal(`Hồ Sơ & Bảng Lương: ${st.name} (${st.id})`, `
                     <div class="space-y-4 text-xs">
+                        <!-- Thông tin cá nhân -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-core-deep border border-core-gold/30">
+                            <div class="flex items-center gap-3.5">
+                                ${staffAvatarHtml(st, 64)}
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h4 class="font-serif text-lg font-bold text-core-cream">${escapeHTML(st.name)}</h4>
+                                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-core-card text-core-gold border border-core-gold/40">${escapeHTML(st.id)}</span>
+                                    </div>
+                                    <p class="text-xs text-core-goldLight font-semibold mt-0.5">${escapeHTML(st.role)}</p>
+                                    <p class="text-xs text-core-creamDim mt-0.5"><i class="fa-solid fa-phone text-core-gold/75 mr-1"></i>${escapeHTML(st.phone || 'Chưa cập nhật')} • Ca xếp trong tuần: <strong class="text-core-cream">${weeklyScheduled}</strong></p>
+                                </div>
+                            </div>
+                            ${canManage ? `
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" data-action="edit-staff" data-id="${escapeHTML(st.id)}" class="staff-action-btn px-3 py-1.5 rounded-lg bg-core-card hover:bg-core-cardHover text-core-cream border border-core-border font-semibold transition">
+                                        <i class="fa-solid fa-pen mr-1"></i>${role === 'owner' ? 'Sửa Thẻ' : 'Đề xuất sửa'}
+                                    </button>
+                                    <button type="button" data-action="delete-staff" data-id="${escapeHTML(st.id)}" class="staff-action-btn px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 font-semibold transition">
+                                        <i class="fa-solid fa-trash mr-1"></i>${role === 'owner' ? 'Xóa' : 'Đề xuất xóa'}
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Bảng chấm buổi & tính lương -->
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                             <div class="p-3 rounded-xl bg-core-card border border-core-border">
-                                <span class="text-core-creamDim block">Mã Thẻ</span>
-                                <strong class="text-core-gold text-sm">${escapeHTML(st.id)}</strong>
+                                <span class="text-core-creamDim block mb-1">Đơn giá / buổi</span>
+                                <strong class="text-core-cream font-mono text-sm">${formatVND(st.wage)}</strong>
                             </div>
                             <div class="p-3 rounded-xl bg-core-card border border-core-border">
-                                <span class="text-core-creamDim block">Vị Trí</span>
-                                <strong class="text-core-cream">${escapeHTML(st.role)}</strong>
+                                <span class="text-core-creamDim block mb-1">Số buổi làm</span>
+                                ${canManage ? `
+                                    <div class="inline-flex items-center gap-2 bg-core-deep px-2 py-0.5 rounded-lg border border-core-gold/30">
+                                        <button type="button" data-action="dec-session" data-id="${escapeHTML(st.id)}" class="staff-action-btn step-btn text-core-creamDim hover:text-rose-400 font-bold px-1">-</button>
+                                        <span class="font-bold text-core-cream text-sm">${st.sessions}</span>
+                                        <button type="button" data-action="inc-session" data-id="${escapeHTML(st.id)}" class="staff-action-btn step-btn text-core-creamDim hover:text-emerald-400 font-bold px-1">+</button>
+                                    </div>
+                                ` : `<strong class="text-core-cream text-sm">${st.sessions} buổi</strong>`}
                             </div>
                             <div class="p-3 rounded-xl bg-core-card border border-core-border">
-                                <span class="text-core-creamDim block">Điện Thoại</span>
-                                <strong class="text-core-cream">${escapeHTML(st.phone)}</strong>
+                                <span class="text-core-creamDim block mb-1">Thưởng / Phạt</span>
+                                ${canManage
+                                    ? `<button type="button" data-action="edit-bonus" data-id="${escapeHTML(st.id)}" class="staff-action-btn px-2.5 py-1 rounded-lg bg-core-deep hover:border-core-gold border border-core-border text-core-goldLight font-mono text-xs">${formatVND(st.bonus)} <i class="fa-solid fa-pen text-[9px] ml-1"></i></button>`
+                                    : `<strong class="text-core-goldLight font-mono text-sm">${formatVND(st.bonus)}</strong>`
+                                }
                             </div>
-                            <div class="p-3 rounded-xl bg-core-card border border-core-border">
-                                <span class="text-core-creamDim block">Lương / Buổi</span>
-                                <strong class="text-emerald-400">${formatVND(st.wage)}</strong>
+                            <div class="p-3 rounded-xl bg-core-card border border-emerald-500/35">
+                                <span class="text-core-creamDim block mb-1">Tạm tính nhận</span>
+                                <strong class="text-emerald-400 font-mono text-sm">${formatVND(totalPay)}</strong>
                             </div>
                         </div>
 
-                        <div class="flex gap-2 border-b border-core-border pb-2">
+                        ${canManage ? `
+                            <div class="flex justify-end">
+                                <button type="button" data-action="settle-pay" data-id="${escapeHTML(st.id)}" class="staff-action-btn px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/45 font-bold transition">
+                                    <i class="fa-solid fa-money-check-dollar mr-1.5"></i>Chốt & Trả Lương Kỳ Này
+                                </button>
+                            </div>
+                        ` : ''}
+
+                        <!-- Lịch sử lương & lịch sử ca -->
+                        <div class="flex gap-2 border-b border-core-border pb-2 pt-1">
                             <button type="button" data-sub="pay" class="modal-sub-btn px-3 py-1.5 rounded-lg bg-core-gold text-core-deep font-bold">Lịch Sử Trả Lương (${st.payrollHistory.length})</button>
                             <button type="button" data-sub="shift" class="modal-sub-btn px-3 py-1.5 rounded-lg bg-core-card text-core-creamDim font-semibold">Lịch Sử Ca Làm (${st.shiftHistory.length})</button>
                         </div>
@@ -1440,7 +1353,6 @@
                 `);
             }
 
-            // Mã trống kế tiếp: tính cả thẻ đang chờ duyệt, không dùng lại mã đã xóa nằm giữa danh sách
             function pendingStaffIds() {
                 return state.pendingRequests
                     .filter(r => r.status === 'pending' && r.actionType === 'STAFF_ADD')
@@ -1461,8 +1373,8 @@
                 const st = isEdit ? findStaff(staffId) : null;
                 const suggestedId = isEdit ? st.id : nextStaffId();
                 const title = isEdit
-                    ? (role === 'owner' ? `Chỉnh Sửa Thẻ: ${st.name}` : `Đề Xuất Sửa Thẻ: ${st.name} (Pending)`)
-                    : (role === 'owner' ? 'Thêm Thẻ Nhân Viên Mới' : 'Đề Xuất Thêm Nhân Viên (Pending)');
+                    ? (role === 'owner' ? `Chỉnh Sửa Thẻ: ${st.name}` : `Đề Xuất Sửa Thẻ: ${st.name}`)
+                    : (role === 'owner' ? 'Thêm Thẻ Nhân Sự Mới' : 'Đề Xuất Thêm Nhân Sự');
 
                 openModal(title, `
                     <form id="formStaffSubmit" data-edit-id="${isEdit ? escapeHTML(st.id) : ''}" class="space-y-3 text-xs">
@@ -1473,25 +1385,25 @@
                             </div>
                             <div>
                                 <label class="text-core-creamDim block mb-1">Họ và tên *</label>
-                                <input type="text" name="name" value="${isEdit ? escapeHTML(st.name) : ''}" placeholder="VD: Đặng Quốc Bảo" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="text" name="name" value="${isEdit ? escapeHTML(st.name) : ''}" placeholder="Nhập họ và tên" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                             <div>
                                 <label class="text-core-creamDim block mb-1">Vị trí / Chức danh *</label>
-                                <input type="text" name="role" value="${isEdit ? escapeHTML(st.role) : ''}" placeholder="VD: Classic Bartender" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="text" name="role" value="${isEdit ? escapeHTML(st.role) : ''}" placeholder="Nhập chức danh (Bartender, Quản lý...)" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                             <div>
                                 <label class="text-core-creamDim block mb-1">Số điện thoại</label>
-                                <input type="tel" name="phone" value="${isEdit ? escapeHTML(st.phone) : ''}" placeholder="0909 xxx xxx" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="tel" name="phone" value="${isEdit ? escapeHTML(st.phone) : ''}" placeholder="Nhập số điện thoại" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="text-core-creamDim block mb-1">Đơn giá lương / buổi (VNĐ) *</label>
-                                <input type="number" name="wage" value="${isEdit ? st.wage : 300000}" step="1000" min="0" inputmode="numeric" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="number" name="wage" value="${isEdit ? st.wage : 0}" step="1000" min="0" inputmode="numeric" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                         </div>
                         <div class="form-actions pt-3">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
                             <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">
-                                ${role === 'owner' ? 'Lưu Thay Đổi' : 'Gửi Pending Chủ Quán'}
+                                ${role === 'owner' ? 'Lưu Thay Đổi' : 'Gửi Chủ Quán Duyệt'}
                             </button>
                         </div>
                     </form>
@@ -1527,21 +1439,21 @@
                     <form id="formHourDaySubmit" data-day-idx="${dayIndex}" class="space-y-3 text-xs">
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="text-core-creamDim block mb-1">Giờ mở cửa (VD: 20:00)</label>
+                                <label class="text-core-creamDim block mb-1">Giờ mở cửa</label>
                                 <input type="time" name="openTime" value="${escapeHTML(h.openTime)}" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                             <div>
-                                <label class="text-core-creamDim block mb-1">Giờ đóng cửa (VD: 00:00 hoặc 02:00)</label>
+                                <label class="text-core-creamDim block mb-1">Giờ đóng cửa</label>
                                 <input type="time" name="closeTime" value="${escapeHTML(h.closeTime)}" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                         </div>
                         <div>
                             <label class="text-core-creamDim block mb-1">Ghi chú chương trình ngày</label>
-                            <input type="text" name="note" value="${escapeHTML(h.note)}" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                            <input type="text" name="note" value="${escapeHTML(h.note)}" placeholder="Tùy chọn" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
                         <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Áp Dụng Ngay' : 'Gửi Pending Chủ Quán'}</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Áp Dụng Ngay' : 'Gửi Chủ Quán Duyệt'}</button>
                         </div>
                     </form>
                 `);
@@ -1558,15 +1470,15 @@
                     <form id="formShiftSlotSubmit" data-shift-id="${isEdit ? escapeHTML(sh.id) : ''}" class="space-y-3 text-xs">
                         <div>
                             <label class="text-core-creamDim block mb-1">Tên khung ca *</label>
-                            <input type="text" name="name" value="${isEdit ? escapeHTML(sh.name) : ''}" placeholder="VD: Ca Event Đặc Biệt" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                            <input type="text" name="name" value="${isEdit ? escapeHTML(sh.name) : ''}" placeholder="Nhập tên khung ca" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
                         <div>
                             <label class="text-core-creamDim block mb-1">Khung thời gian *</label>
-                            <input type="text" name="timeRange" value="${isEdit ? escapeHTML(sh.timeRange) : ''}" placeholder="VD: 18:00 - 20:00 hoặc 00:00 - 03:00" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                            <input type="text" name="timeRange" value="${isEdit ? escapeHTML(sh.timeRange) : ''}" placeholder="20:00 - 00:00" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
                         <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Lưu Khung Ca' : 'Gửi Pending Chủ Quán'}</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Lưu Khung Ca' : 'Gửi Chủ Quán Duyệt'}</button>
                         </div>
                     </form>
                 `);
@@ -1576,6 +1488,10 @@
             function showAssignSlotModal(slotKey) {
                 const role = state.currentRole;
                 if (role !== 'owner' && role !== 'manager') return;
+                if (state.staff.length === 0) {
+                    showToast('Chưa có thẻ nhân sự nào để xếp ca. Hãy thêm thẻ nhân sự trước!', 'warning');
+                    return;
+                }
                 const parts = slotKey.split('_');
                 const dayIdx = parseInt(parts[parts.length - 1], 10);
                 const shiftId = parts.slice(0, -1).join('_');
@@ -1584,7 +1500,7 @@
                 const available = state.staff.filter(s => !currentIds.includes(s.id));
 
                 if (available.length === 0) {
-                    showToast('Tất cả nhân viên đều đã được xếp vào ca này.', 'info');
+                    showToast('Tất cả nhân sự đều đã được xếp vào ca này.', 'info');
                     return;
                 }
 
@@ -1592,7 +1508,7 @@
                     <form id="formAssignSlotSubmit" data-slot="${escapeHTML(slotKey)}" class="space-y-3 text-xs">
                         ${role === 'manager' ? `<div class="p-2.5 rounded-xl bg-core-card border border-core-gold/35 text-core-goldLight"><i class="fa-solid fa-bell mr-1"></i>Lịch phân ca sẽ áp dụng ngay & <strong>tự động gửi thông báo về Chủ quán</strong>.</div>` : ''}
                         <div>
-                            <label class="text-core-creamDim block mb-1">Chọn nhân viên phân công:</label>
+                            <label class="text-core-creamDim block mb-1">Chọn nhân sự phân công:</label>
                             <select name="staffId" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2.5 text-core-cream">
                                 ${available.map(s => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)} (${escapeHTML(s.role)})</option>`).join('')}
                             </select>
@@ -1608,7 +1524,10 @@
             // 7. Staff Request Shift Change Modal (Staff Mode)
             function showStaffRequestShiftModal() {
                 const st = findStaff(state.activeStaffId);
-                if (!st) return;
+                if (!st) {
+                    showToast('Tài khoản của bạn chưa được liên kết với thẻ nhân sự.', 'warning');
+                    return;
+                }
 
                 openModal(`Gửi Yêu Cầu Đổi / Xin Ca (${st.name})`, `
                     <form id="formStaffReqSubmit" class="space-y-3 text-xs">
@@ -1638,11 +1557,11 @@
                         </div>
                         <div>
                             <label class="text-core-creamDim block mb-1">Lý do gửi yêu cầu *</label>
-                            <input type="text" name="reason" placeholder="VD: Xin tăng ca đêm Vinyl Night / Bận việc gia đình" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                            <input type="text" name="reason" placeholder="Nhập lý do" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
                         <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Gửi Yêu Cầu Pending</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Gửi Yêu Cầu</button>
                         </div>
                     </form>
                 `);
@@ -1654,27 +1573,28 @@
                 if (role !== 'owner' && role !== 'manager') return;
                 const isEdit = Boolean(eventId);
                 const ev = isEdit ? state.events.find(e => e.id === eventId) : null;
+                const todayIso = new Date().toISOString().slice(0, 10);
 
                 openModal(isEdit ? `Chỉnh Sửa Sự Kiện: ${ev.name}` : 'Tạo Chương Trình / Sự Kiện Mới', `
                     <form id="formEventSubmit" data-event-id="${isEdit ? escapeHTML(ev.id) : ''}" class="space-y-3 text-xs">
                         <div>
                             <label class="text-core-creamDim block mb-1">Tên chương trình / Event *</label>
-                            <input type="text" name="name" value="${isEdit ? escapeHTML(ev.name) : ''}" placeholder="VD: Midnight City Pop & Old Fashioned" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                            <input type="text" name="name" value="${isEdit ? escapeHTML(ev.name) : ''}" placeholder="Nhập tên sự kiện" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
                                 <label class="text-core-creamDim block mb-1">Ngày tổ chức *</label>
-                                <input type="date" name="date" value="${isEdit ? escapeHTML(ev.date) : '2026-12-19'}" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="date" name="date" value="${isEdit ? escapeHTML(ev.date) : todayIso}" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                             <div>
                                 <label class="text-core-creamDim block mb-1">Khung giờ *</label>
-                                <input type="text" name="timeSlot" value="${isEdit ? escapeHTML(ev.timeSlot) : '21:00 - 02:00'}" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="text" name="timeSlot" value="${isEdit ? escapeHTML(ev.timeSlot) : '20:00 - 02:00'}" required class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
                                 <label class="text-core-creamDim block mb-1">Chủ đề / Music Vibe</label>
-                                <input type="text" name="vibe" value="${isEdit ? escapeHTML(ev.vibe) : ''}" placeholder="VD: Soul, Jazz & Vinyl" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                                <input type="text" name="vibe" value="${isEdit ? escapeHTML(ev.vibe) : ''}" placeholder="Nhập phong cách nhạc" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                             </div>
                             <div>
                                 <label class="text-core-creamDim block mb-1">Trạng thái</label>
@@ -1687,7 +1607,7 @@
                         </div>
                         <div>
                             <label class="text-core-creamDim block mb-1">Nhân sự phụ trách</label>
-                            <input type="text" name="assignedStaff" value="${isEdit ? escapeHTML(ev.assignedStaff) : ''}" placeholder="VD: Minh Vũ, Hoàng Nam" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
+                            <input type="text" name="assignedStaff" value="${isEdit ? escapeHTML(ev.assignedStaff) : ''}" placeholder="Nhập nhân sự phụ trách" class="w-full bg-core-deep border border-core-gold/40 rounded-xl px-3 py-2 text-core-cream">
                         </div>
                         <div>
                             <label class="text-core-creamDim block mb-1">Ghi chú chương trình & Checklist</label>
@@ -1695,7 +1615,7 @@
                         </div>
                         <div class="form-actions pt-2">
                             <button type="button" class="btn-cancel-modal px-4 py-2 rounded-xl bg-core-card text-core-creamDim">Hủy</button>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Lưu Sự Kiện' : 'Gửi Pending Chủ Quán'}</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">${role === 'owner' ? 'Lưu Sự Kiện' : 'Gửi Chủ Quán Duyệt'}</button>
                         </div>
                     </form>
                 `);
@@ -1706,7 +1626,7 @@
                 const p = req.payload;
                 if (req.actionType === 'STAFF_ADD') {
                     if (!findStaff(p.staffObj.id)) state.staff.push(p.staffObj);
-                    recordHistory(`Duyệt thêm nhân viên: ${p.staffObj.name} (${p.staffObj.id})`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt thêm nhân sự: ${p.staffObj.name} (${p.staffObj.id})`, `Vị trí: ${p.staffObj.role}`, 'Chủ Quán');
                 } else if (req.actionType === 'STAFF_EDIT') {
                     const st = findStaff(p.staffId);
                     if (st) {
@@ -1715,12 +1635,15 @@
                         st.phone = p.phone;
                         st.wage = p.wage;
                     }
-                    recordHistory(`Duyệt sửa thẻ NV: ${p.name} (${p.staffId})`, req.summary, 'Chủ Quán');
+                    recordHistory(`Duyệt sửa thẻ NV: ${p.name} (${p.staffId})`, `Vị trí: ${p.role}`, 'Chủ Quán');
                 } else if (req.actionType === 'STAFF_DELETE') {
                     state.staff = state.staff.filter(s => s.id !== p.staffId);
                     Object.keys(state.schedule).forEach(k => {
                         state.schedule[k] = state.schedule[k].filter(id => id !== p.staffId);
                     });
+                    if (Array.isArray(state.accounts)) {
+                        state.accounts.forEach(ac => { if (ac.staffId === p.staffId) ac.staffId = ''; });
+                    }
                     recordHistory(`Duyệt xóa thẻ NV: ${p.staffId}`, req.summary, 'Chủ Quán');
                 } else if (req.actionType === 'HOURS_EDIT') {
                     state.operatingHours[p.dayIndex] = {
@@ -1781,18 +1704,8 @@
             document.addEventListener('click', function (e) {
                 const target = e.target;
 
-                // Mở rộng / thu gọn mô tả quyền trên điện thoại
                 const bannerText = target.closest('#roleBannerText');
                 if (bannerText) { bannerText.classList.toggle('is-open'); return; }
-
-                // Role switchers
-                const rolePill = target.closest('.role-pill');
-                if (rolePill) {
-                    state.currentRole = rolePill.getAttribute('data-role');
-                    saveState();
-                    renderAll();
-                    return;
-                }
 
                 // Main navigation tabs
                 const navTab = target.closest('.nav-tab-btn');
@@ -1812,6 +1725,7 @@
 
                 // Notifications Drawer
                 if (target.closest('#btnNotifDesktop') || target.closest('#btnNotifMobile')) {
+                    if (state.currentRole === 'staff') return;
                     openNotifDrawer();
                     return;
                 }
@@ -1860,10 +1774,11 @@
 
                 // Factory Reset
                 if (target.closest('#btnFactoryReset')) {
+                    if (!window.confirm('Khôi phục toàn bộ dữ liệu vận hành về trạng thái trống ban đầu?')) return;
                     state = createDefaultData();
                     saveState();
                     renderAll();
-                    showToast('Đã khôi phục toàn bộ dữ liệu gốc của THE CORE — SPEAKEASY BAR!', 'success');
+                    showToast('Đã làm sạch dữ liệu vận hành về mặc định!', 'success');
                     return;
                 }
 
@@ -1873,9 +1788,17 @@
                     return;
                 }
 
-                // Staff Card action buttons
+                // Mở chi tiết khi bấm vào thẻ nhân sự rút gọn
+                const openStaffCard = target.closest('[data-open-staff]');
+                if (openStaffCard) {
+                    showStaffDetailModal(openStaffCard.getAttribute('data-open-staff'));
+                    return;
+                }
+
+                // Staff Detail Modal action buttons (chỉ Chủ quán & Manager)
                 const staffActBtn = target.closest('.staff-action-btn');
                 if (staffActBtn) {
+                    if (state.currentRole !== 'owner' && state.currentRole !== 'manager') return;
                     const action = staffActBtn.getAttribute('data-action');
                     const id = staffActBtn.getAttribute('data-id');
                     const st = findStaff(id);
@@ -1885,18 +1808,18 @@
                         st.sessions = Math.max(0, (Number(st.sessions) || 0) - 1);
                         saveState();
                         renderStaffAndPayroll();
+                        showStaffDetailModal(id);
                     } else if (action === 'inc-session') {
                         st.sessions = (Number(st.sessions) || 0) + 1;
                         saveState();
                         renderStaffAndPayroll();
+                        showStaffDetailModal(id);
                     } else if (action === 'edit-bonus') {
                         showBonusFormModal(id);
-                    } else if (action === 'view-history') {
-                        showStaffPersonalModal(id);
                     } else if (action === 'settle-pay') {
                         const total = ((Number(st.sessions) || 0) * (Number(st.wage) || 0)) + (Number(st.bonus) || 0);
                         if (total <= 0) {
-                            showToast('Nhân viên chưa có buổi làm hoặc khoản thưởng để chốt lương!', 'warning');
+                            showToast('Nhân sự chưa có buổi làm hoặc khoản thưởng để chốt lương!', 'warning');
                             return;
                         }
                         st.payrollHistory.unshift({
@@ -1913,19 +1836,25 @@
                         recordHistory(`Chốt & trả lương cho ${st.name} (${st.id})`, `Thanh toán ${formatVND(total)} (${paidSessions} buổi) và lưu vào hồ sơ riêng.`);
                         saveState();
                         renderAll();
+                        showStaffDetailModal(id);
                         showToast(`Đã chốt lương ${formatVND(total)} và lưu biên lai vào hồ sơ của ${st.name}!`, 'success');
                     } else if (action === 'edit-staff') {
                         showStaffFormModal(id);
                     } else if (action === 'delete-staff') {
+                        if (!window.confirm(`Xác nhận xóa thẻ nhân sự ${st.name} (${id})?`)) return;
                         if (state.currentRole === 'owner') {
                             state.staff = state.staff.filter(s => s.id !== id);
                             Object.keys(state.schedule).forEach(k => {
                                 state.schedule[k] = state.schedule[k].filter(sid => sid !== id);
                             });
-                            recordHistory(`Chủ quán xóa thẻ nhân viên: ${st.name} (${id})`, `Gỡ hồ sơ ${st.name} khỏi danh sách.`);
+                            if (Array.isArray(state.accounts)) {
+                                state.accounts.forEach(ac => { if (ac.staffId === id) ac.staffId = ''; });
+                            }
+                            recordHistory(`Chủ quán xóa thẻ nhân sự: ${st.name} (${id})`, `Gỡ hồ sơ ${st.name} khỏi danh sách.`);
                             saveState();
+                            closeModal();
                             renderAll();
-                            showToast(`Đã xóa thẻ nhân viên ${st.name} (${id}).`, 'info');
+                            showToast(`Đã xóa thẻ nhân sự ${st.name} (${id}).`, 'info');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
                                 id: 'REQ-' + uidn(),
@@ -1933,7 +1862,7 @@
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
                                 actionType: 'STAFF_DELETE',
-                                title: `Đề xuất xóa thẻ nhân viên: ${st.name} (${id})`,
+                                title: `Đề xuất xóa thẻ nhân sự: ${st.name} (${id})`,
                                 summary: `Xóa hồ sơ và gỡ toàn bộ lịch phân ca của ${st.name}.`,
                                 payload: { staffId: id },
                                 managerApproved: true,
@@ -1941,8 +1870,9 @@
                                 status: 'pending'
                             });
                             saveState();
+                            closeModal();
                             renderAll();
-                            showToast(`Đã gửi yêu cầu xóa ${st.name} — Chờ Chủ quán duyệt Pending!`, 'warning');
+                            showToast(`Đã gửi yêu cầu xóa ${st.name} — Chờ Chủ quán duyệt!`, 'warning');
                         }
                     }
                     return;
@@ -1994,7 +1924,7 @@
                         });
                         saveState();
                         renderAll();
-                        showToast(`Đã gửi đề xuất bớt ca "${sh.name}" — Chờ Chủ quán duyệt Pending!`, 'warning');
+                        showToast(`Đã gửi đề xuất bớt ca "${sh.name}" — Chờ Chủ quán duyệt!`, 'warning');
                     }
                     return;
                 }
@@ -2024,13 +1954,17 @@
                         );
                         showToast('Đã gỡ ca & tự động gửi thông báo về Chủ quán!', 'info');
                     } else {
-                        showToast('Đã gỡ nhân viên khỏi ca làm.', 'info');
+                        showToast('Đã gỡ nhân sự khỏi ca làm.', 'info');
                     }
                     saveState();
                     renderAll();
                     return;
                 }
                 if (target.closest('#btnArchiveSchedule')) {
+                    if (state.staff.length === 0) {
+                        showToast('Chưa có nhân sự nào để lưu lịch tuần.', 'warning');
+                        return;
+                    }
                     state.staff.forEach(s => {
                         const list = [];
                         for (let d = 0; d < 7; d++) {
@@ -2046,7 +1980,7 @@
                         });
                     });
                     saveState();
-                    showToast('Đã lưu lịch phân ca tuần vào kho lịch sử riêng của từng nhân viên!', 'success');
+                    showToast('Đã lưu lịch phân ca tuần vào kho lịch sử riêng của từng nhân sự!', 'success');
                     return;
                 }
                 if (target.closest('#btnStaffShiftRequest')) {
@@ -2091,7 +2025,7 @@
                         });
                         saveState();
                         renderAll();
-                        showToast(`Đã gửi đề xuất xóa sự kiện — Chờ Chủ quán duyệt Pending!`, 'warning');
+                        showToast(`Đã gửi đề xuất xóa sự kiện — Chờ Chủ quán duyệt!`, 'warning');
                     }
                     return;
                 }
@@ -2112,13 +2046,14 @@
                         return;
                     }
 
-                    if (state.currentRole === 'manager' && req.requesterRole === 'staff') {
+                    const isStaffShiftReq = req.requesterRole === 'staff' && String(req.actionType).indexOf('PROF_') !== 0;
+                    if (state.currentRole === 'manager' && isStaffShiftReq) {
                         req.managerApproved = true;
                     } else if (state.currentRole === 'owner') {
                         req.ownerApproved = true;
                     }
 
-                    const done = req.requesterRole === 'staff'
+                    const done = isStaffShiftReq
                         ? (req.managerApproved && req.ownerApproved)
                         : req.ownerApproved;
 
@@ -2136,7 +2071,7 @@
 
                 // History & Restore
                 if (target.closest('#btnManualSnapshot')) {
-                    recordHistory('Tạo mốc sao lưu trạng thái thủ công', `Lưu toàn bộ ${state.staff.length} nhân viên, lịch tuần & giờ mở quán.`);
+                    recordHistory('Tạo mốc sao lưu trạng thái thủ công', `Lưu toàn bộ ${state.staff.length} nhân sự, lịch tuần & giờ mở quán.`);
                     saveState();
                     renderHistoryAndRestore();
                     showToast('Đã tạo mốc sao lưu trạng thái mới!', 'success');
@@ -2175,18 +2110,9 @@
                         });
                         saveState();
                         renderAll();
-                        showToast(`Đã gửi yêu cầu Restore mốc ${hisObj.id} — Chờ Chủ quán duyệt Pending!`, 'warning');
+                        showToast(`Đã gửi yêu cầu Restore mốc ${hisObj.id} — Chờ Chủ quán duyệt!`, 'warning');
                     }
                     return;
-                }
-            });
-
-            // Change events (Active staff selector & Search input)
-            document.addEventListener('change', function (e) {
-                if (e.target.id === 'selectActiveStaff') {
-                    state.activeStaffId = e.target.value;
-                    saveState();
-                    renderAll();
                 }
             });
 
@@ -2198,21 +2124,20 @@
 
             // Form Submit Delegation
             document.addEventListener('submit', function (e) {
-                e.preventDefault();
                 const form = e.target;
-                // Dùng getAttribute: form thẻ NV có ô name="id" nên form.id trả về ô input chứ không phải id của form
                 const formId = form.getAttribute('id');
 
                 // 1. Add / Edit Staff Form
                 if (formId === 'formStaffSubmit') {
+                    e.preventDefault();
                     const editId = form.getAttribute('data-edit-id');
                     const fd = new FormData(form);
                     const id = String(fd.get('id') || '').trim().toUpperCase();
                     const name = String(fd.get('name') || '').trim();
                     const roleStr = String(fd.get('role') || '').trim();
-                    const phone = String(fd.get('phone') || '').trim() || 'Chưa cập nhật';
+                    const phone = String(fd.get('phone') || '').trim();
                     const wageRaw = parseInt(fd.get('wage'), 10);
-                    const wage = Number.isNaN(wageRaw) ? 300000 : wageRaw;
+                    const wage = Number.isNaN(wageRaw) ? 0 : wageRaw;
 
                     if (!id || !name || !roleStr) return;
 
@@ -2225,11 +2150,11 @@
                                 st.phone = phone;
                                 st.wage = wage;
                             }
-                            recordHistory(`Chủ quán cập nhật thẻ NV: ${name} (${editId})`, `Vị trí: ${roleStr} • Lương: ${formatVND(wage)}/buổi.`);
+                            recordHistory(`Chủ quán cập nhật thẻ nhân sự: ${name} (${editId})`, `Vị trí: ${roleStr} • Lương: ${formatVND(wage)}/buổi.`);
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast(`Đã cập nhật thẻ nhân viên ${name}.`, 'success');
+                            showToast(`Đã cập nhật thẻ nhân sự ${name}.`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
                                 id: 'REQ-' + uidn(),
@@ -2237,8 +2162,8 @@
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
                                 actionType: 'STAFF_EDIT',
-                                title: `Đề xuất sửa thẻ nhân viên: ${name} (${editId})`,
-                                summary: `Cập nhật: ${name} • ${roleStr} • SĐT: ${phone} • Lương: ${formatVND(wage)}/buổi.`,
+                                title: `Đề xuất sửa thẻ nhân sự: ${name} (${editId})`,
+                                summary: `Cập nhật: ${name} • ${roleStr} • SĐT: ${phone || 'Chưa cập nhật'} • Lương: ${formatVND(wage)}/buổi.`,
                                 payload: { staffId: editId, name, role: roleStr, phone, wage },
                                 managerApproved: true,
                                 ownerApproved: false,
@@ -2247,11 +2172,11 @@
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast(`Đã gửi yêu cầu sửa thẻ ${name} — Chờ Chủ quán duyệt Pending!`, 'warning');
+                            showToast(`Đã gửi yêu cầu sửa thẻ ${name} — Chờ Chủ quán duyệt!`, 'warning');
                         }
                     } else {
                         if (findStaff(id) || pendingStaffIds().includes(id)) {
-                            showToast(`Mã nhân viên ${id} đã tồn tại!`, 'error');
+                            showToast(`Mã nhân sự ${id} đã tồn tại!`, 'error');
                             return;
                         }
                         const newStaff = {
@@ -2260,11 +2185,11 @@
                         };
                         if (state.currentRole === 'owner') {
                             state.staff.push(newStaff);
-                            recordHistory(`Chủ quán thêm thẻ nhân viên: ${name} (${id})`, `Vị trí: ${roleStr} • Lương: ${formatVND(wage)}/buổi.`);
+                            recordHistory(`Chủ quán thêm thẻ nhân sự: ${name} (${id})`, `Vị trí: ${roleStr} • Lương: ${formatVND(wage)}/buổi.`);
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast(`Đã cấp thẻ nhân viên mới cho ${name} (${id})!`, 'success');
+                            showToast(`Đã cấp thẻ nhân sự mới cho ${name} (${id})!`, 'success');
                         } else if (state.currentRole === 'manager') {
                             state.pendingRequests.unshift({
                                 id: 'REQ-' + uidn(),
@@ -2272,7 +2197,7 @@
                                 requesterRole: 'manager',
                                 requesterName: 'Manager THE CORE',
                                 actionType: 'STAFF_ADD',
-                                title: `Đề xuất cấp thẻ nhân viên mới: ${name} (${id})`,
+                                title: `Đề xuất cấp thẻ nhân sự mới: ${name} (${id})`,
                                 summary: `Thêm nhân sự ${name} — Vị trí: ${roleStr} — Lương: ${formatVND(wage)}/buổi.`,
                                 payload: { staffObj: newStaff },
                                 managerApproved: true,
@@ -2282,7 +2207,7 @@
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast(`Đã gửi đề xuất thêm ${name} — Chờ Chủ quán duyệt Pending!`, 'warning');
+                            showToast(`Đã gửi đề xuất thêm ${name} — Chờ Chủ quán duyệt!`, 'warning');
                         }
                     }
                     return;
@@ -2290,14 +2215,15 @@
 
                 // 2. Bonus Form
                 if (formId === 'formBonusSubmit') {
+                    e.preventDefault();
                     const stId = form.getAttribute('data-staff-id');
                     const st = findStaff(stId);
                     if (st) {
                         const fd = new FormData(form);
                         st.bonus = parseInt(fd.get('bonus'), 10) || 0;
                         saveState();
-                        closeModal();
                         renderStaffAndPayroll();
+                        showStaffDetailModal(stId);
                         showToast(`Đã cập nhật thưởng/phạt cho ${st.name}.`, 'success');
                     }
                     return;
@@ -2305,17 +2231,18 @@
 
                 // 3. Operating Hour Day Form
                 if (formId === 'formHourDaySubmit') {
+                    e.preventDefault();
                     const dayIdx = parseInt(form.getAttribute('data-day-idx'), 10);
                     const fd = new FormData(form);
                     const openTime = String(fd.get('openTime') || '20:00');
                     const closeTime = String(fd.get('closeTime') || '00:00');
-                    const note = String(fd.get('note') || '').trim() || 'Speakeasy Night';
+                    const note = String(fd.get('note') || '').trim();
                     const label = `${formatTime12h(openTime)} - ${formatTime12h(closeTime)}`;
                     const dayName = state.operatingHours[dayIdx].dayName;
 
                     if (state.currentRole === 'owner') {
                         state.operatingHours[dayIdx] = { ...state.operatingHours[dayIdx], openTime, closeTime, label, note };
-                        recordHistory(`Chủ quán chỉnh giờ mở quán ${dayName}: ${label}`, `Khung giờ ${openTime} - ${closeTime} (${note}).`);
+                        recordHistory(`Chủ quán chỉnh giờ mở quán ${dayName}: ${label}`, `Khung giờ ${openTime} - ${closeTime}.`);
                         saveState();
                         closeModal();
                         renderAll();
@@ -2328,7 +2255,7 @@
                             requesterName: 'Manager THE CORE',
                             actionType: 'HOURS_EDIT',
                             title: `Đề xuất đổi giờ mở quán ${dayName} thành ${label}`,
-                            summary: `Đổi khung giờ ${dayName} sang ${label} (${note}).`,
+                            summary: `Đổi khung giờ ${dayName} sang ${label}${note ? ' (' + note + ')' : ''}.`,
                             payload: { dayIndex: dayIdx, openTime, closeTime, label, note },
                             managerApproved: true,
                             ownerApproved: false,
@@ -2337,13 +2264,14 @@
                         saveState();
                         closeModal();
                         renderAll();
-                        showToast(`Đã gửi đề xuất đổi giờ ${dayName} — Chờ Chủ quán duyệt Pending!`, 'warning');
+                        showToast(`Đã gửi đề xuất đổi giờ ${dayName} — Chờ Chủ quán duyệt!`, 'warning');
                     }
                     return;
                 }
 
                 // 4. Add / Edit Shift Slot Form
                 if (formId === 'formShiftSlotSubmit') {
+                    e.preventDefault();
                     const shiftId = form.getAttribute('data-shift-id');
                     const fd = new FormData(form);
                     const name = String(fd.get('name') || '').trim();
@@ -2376,7 +2304,7 @@
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast('Đã gửi đề xuất sửa khung ca — Chờ Chủ quán duyệt Pending!', 'warning');
+                            showToast('Đã gửi đề xuất sửa khung ca — Chờ Chủ quán duyệt!', 'warning');
                         }
                     } else {
                         const newShift = { id: 'ca_' + Date.now(), name, timeRange, isExtra: true };
@@ -2404,7 +2332,7 @@
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast('Đã gửi đề xuất thêm khung ca — Chờ Chủ quán duyệt Pending!', 'warning');
+                            showToast('Đã gửi đề xuất thêm khung ca — Chờ Chủ quán duyệt!', 'warning');
                         }
                     }
                     return;
@@ -2412,6 +2340,7 @@
 
                 // 5. Assign Slot Form
                 if (formId === 'formAssignSlotSubmit') {
+                    e.preventDefault();
                     const slotKey = form.getAttribute('data-slot');
                     const fd = new FormData(form);
                     const staffId = String(fd.get('staffId') || '');
@@ -2445,6 +2374,7 @@
 
                 // 6. Staff Shift Request Form
                 if (formId === 'formStaffReqSubmit') {
+                    e.preventDefault();
                     const st = findStaff(state.activeStaffId);
                     if (!st) return;
                     const fd = new FormData(form);
@@ -2471,12 +2401,13 @@
                     saveState();
                     closeModal();
                     renderAll();
-                    showToast('Đã gửi yêu cầu! Trạng thái: Pending cần cả Manager và Chủ quán duyệt.', 'warning');
+                    showToast('Đã gửi yêu cầu! Cần cả Manager và Chủ quán duyệt.', 'warning');
                     return;
                 }
 
                 // 7. Event Form
                 if (formId === 'formEventSubmit') {
+                    e.preventDefault();
                     const editId = form.getAttribute('data-event-id');
                     const fd = new FormData(form);
                     const evtObj = {
@@ -2484,7 +2415,7 @@
                         name: String(fd.get('name') || '').trim(),
                         date: String(fd.get('date') || ''),
                         timeSlot: String(fd.get('timeSlot') || '').trim(),
-                        vibe: String(fd.get('vibe') || '').trim() || 'Vinyl & Speakeasy',
+                        vibe: String(fd.get('vibe') || '').trim() || 'Speakeasy Night',
                         status: String(fd.get('status') || 'Sắp diễn ra'),
                         assignedStaff: String(fd.get('assignedStaff') || '').trim() || 'Đội ngũ THE CORE',
                         notes: String(fd.get('notes') || '').trim()
@@ -2516,7 +2447,7 @@
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast('Đã gửi đề xuất sửa sự kiện — Chờ Chủ quán duyệt Pending!', 'warning');
+                            showToast('Đã gửi đề xuất sửa sự kiện — Chờ Chủ quán duyệt!', 'warning');
                         }
                     } else {
                         if (state.currentRole === 'owner') {
@@ -2543,18 +2474,17 @@
                             saveState();
                             closeModal();
                             renderAll();
-                            showToast('Đã gửi đề xuất sự kiện mới — Chờ Chủ quán duyệt Pending!', 'warning');
+                            showToast('Đã gửi đề xuất sự kiện mới — Chờ Chủ quán duyệt!', 'warning');
                         }
                     }
                     return;
                 }
             });
 
-            
             // ==================== CÀI ĐẶT / ĐĂNG NHẬP / ĐỒNG BỘ ====================
-            const SESSION_KEY = 'the_core_session';
+            const SESSION_KEY = 'the_core_session_v5';
             const SYNC_KEY = 'the_core_sync_cfg';
-            const GOOGLE_CLIENT_ID = ''; // Dán Google OAuth Client ID vào đây (hoặc nhập ở màn hình đăng nhập)
+            const GOOGLE_CLIENT_ID = '';
             const CID_KEY = 'the_core_gcid';
             const ROLE_LABEL = { owner: 'Chủ Quán', manager: 'Manager', staff: 'Nhân Viên' };
             const CONTACT_TYPES = {
@@ -2616,7 +2546,7 @@
                 if (d > Math.PI) d -= 2 * Math.PI;
                 if (d < -Math.PI) d += 2 * Math.PI;
                 vg.last = ang;
-                vg.acc = Math.min(0, vg.acc + d * 180 / Math.PI); // chỉ tính chiều ngược kim đồng hồ; xoay xuôi sẽ lùi tiến độ
+                vg.acc = Math.min(0, vg.acc + d * 180 / Math.PI);
                 if (vg.g) vg.g.style.transform = `rotate(${vg.acc}deg)`;
                 clearTimeout(vgTimer);
                 vgTimer = setTimeout(() => { if (vg) vg.acc = 0; }, 8000);
@@ -2624,21 +2554,18 @@
             });
             ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, endVg));
 
-
             function saveSyncCfg() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch (err) {} }
             function rnd() { return Math.random().toString(36).slice(2, 10); }
-            async function sha(str) {
-                try {
-                    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-                    return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');
-                } catch (err) {
-                    let h = 5381;
-                    for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
-                    return 'f' + h;
-                }
-            }
             function mkAccount(o) {
-                return { id: 'ACC-' + rnd(), email: o.email.toLowerCase(), displayName: o.displayName, role: o.role, staffId: o.staffId || '', title: o.title || '', picture: o.picture || '' };
+                return {
+                    id: 'ACC-' + rnd(),
+                    email: o.email.toLowerCase(),
+                    displayName: o.displayName,
+                    role: o.role,
+                    staffId: o.role === 'owner' ? '' : (o.staffId || ''),
+                    title: o.title || '',
+                    picture: o.picture || ''
+                };
             }
             function curAcc() { return state.accounts.find(a => a.id === sessionId) || null; }
             function prof(accId) {
@@ -2681,179 +2608,49 @@
             try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'vi'; } catch (err) {}
             const DAYS_EN = { 'Thứ 2': 'Mon', 'Thứ 3': 'Tue', 'Thứ 4': 'Wed', 'Thứ 5': 'Thu', 'Thứ 6': 'Fri', 'Thứ 7': 'Sat', 'Chủ Nhật': 'Sun' };
             const EN = {
-                '1. Nhân Viên & Lương': '1. Staff & Payroll', '2. Lịch Tuần & Giờ Mở Quán': '2. Weekly Schedule & Opening Hours',
-                '3. Sự Kiện / Event': '3. Events', '4. Duyệt Yêu Cầu / Pending': '4. Approvals / Pending', '5. Lịch Sử & Restore': '5. History & Restore', '6. Cài Đặt': '6. Settings',
-                'Thông Báo Chủ Quán': 'Owner Notifications',
-                'Chế độ': 'Mode', 'CHỦ QUÁN': 'OWNER', 'MANAGER': 'MANAGER', 'Chủ Quán': 'Owner', 'Nhân Viên': 'Staff', 'Manager': 'Manager', 'Chủ quán': 'Owner',
-                ': Toàn quyền chỉnh sửa trực tiếp thẻ nhân viên, chốt lương, sắp lịch tuần, đổi giờ mở quán (8PM-0AM / 8PM-2AM), tạo Event & Restore ngay lập tức.': ': Full direct control over staff cards, payroll, weekly roster, opening hours (8PM-0AM / 8PM-2AM), events and restore.',
-                ': Sắp lịch tuần áp dụng ngay &': ': Weekly roster changes apply immediately &', 'tự động gửi thông báo về Chủ quán': 'automatically notify the Owner',
-                '. Các thay đổi về': '. Changes to', 'thẻ nhân viên, giờ mở quán, sự kiện, restore': 'staff cards, opening hours, events, restore', 'sẽ gửi lệnh': 'will be sent as', 'Pending chờ Chủ quán duyệt': 'Pending requests awaiting Owner approval',
-                ': Xem thẻ định danh, lịch tuần, giờ mở quán & bảng lương. Yêu cầu đổi/xin ca cần': ': View ID card, weekly roster, opening hours & payroll. Shift change requests need', 'cả Manager & Chủ quán duyệt': 'both Manager & Owner approval',
-                'Thẻ Định Danh Nhân Viên, Chấm Buổi & Trả Lương': 'Staff ID Cards, Sessions & Payroll',
-                'Quản lý thẻ VIP Pass nhân sự, điều chỉnh số buổi làm, thưởng/phạt và chốt biên lai trả lương vào kho lưu trữ riêng từng người.': 'Manage staff VIP pass cards, adjust sessions worked, bonuses/penalties, and file payroll receipts in each person’s own archive.',
-                'Tìm tên, mã TC-xx...': 'Search name, ID TC-xx...', 'Thêm Nhân Viên Mới': 'Add New Staff', 'Đề Xuất Thêm NV (Pending)': 'Propose New Staff (Pending)',
-                'Tổng Nhân Sự Đang Hoạt Động': 'Active Staff', 'Đội ngũ quầy bar & dịch vụ': 'Bar & service team', 'Tổng Số Buổi Làm Kỳ Này': 'Total Sessions This Period', 'Tính theo ca vận hành thực tế': 'Based on actual shifts worked',
-                'Dự Chi Quỹ Lương Kỳ Này': 'Estimated Payroll This Period', 'Bao gồm lương buổi + thưởng/phạt': 'Includes session pay + bonuses/penalties',
-                'Thẻ của bạn': 'Your card', 'Đơn giá / buổi': 'Rate / session', 'Số buổi làm': 'Sessions', 'Thưởng / Phạt': 'Bonus / Penalty', 'Tạm tính nhận': 'Estimated pay',
-                'Hồ Sơ & Lịch Sử Riêng': 'Profile & Personal History', 'Chốt & Trả Lương': 'Settle & Pay', 'Sửa Thẻ': 'Edit Card', 'Xóa': 'Delete', 'Sửa': 'Edit', 'Hủy': 'Cancel',
-                'Sửa thẻ trực tiếp': 'Edit card directly', 'Đề xuất sửa thẻ (Pending)': 'Propose card edit (Pending)', 'Xóa trực tiếp': 'Delete directly', 'Đề xuất xóa (Pending)': 'Propose deletion (Pending)',
-                'Không tìm thấy thẻ nhân viên phù hợp.': 'No matching staff cards found.',
-                'THỜI GIAN HOẠT ĐỘNG QUÁN': 'BAR OPERATING HOURS', 'Khung Giờ Mở Cửa & Các Ca Vận Hành': 'Opening Hours & Operating Shifts',
-                ': Nhấn vào từng ngày để chỉnh giờ mở/đóng cửa trực tiếp (VD: T2-T5: 8PM-0AM | T6-CN: 8PM-2AM), hoặc thêm/bớt khung ca.': ': Tap a day to edit opening/closing hours directly (e.g. Mon-Thu: 8PM-0AM | Fri-Sun: 8PM-2AM), or add/remove shifts.',
-                ': Mọi chỉnh sửa giờ mở quán hoặc thêm/bớt khung ca sẽ gửi lệnh': ': Any change to opening hours or shifts will be sent as', ': Theo dõi khung giờ hoạt động tiêu chuẩn của THE CORE — SPEAKEASY BAR.': ': View the standard operating hours of THE CORE — SPEAKEASY BAR.',
-                'Thêm Khung Giờ / Ca': 'Add Time Slot / Shift', 'Đề Xuất Thêm Khung Giờ (Pending)': 'Propose Time Slot (Pending)', 'Bảng Phân Ca Nhân Viên Trong Tuần': 'Weekly Staff Shift Roster',
-                ': Bấm': ': Tap', '+ Xếp Ca': '+ Assign', 'hoặc nhấn vào tên nhân viên để thêm/gỡ trực tiếp.': 'or a staff name to add/remove directly.',
-                ': Sắp lịch nhân viên áp dụng ngay &': ': Roster changes apply immediately &', 'tự động báo thông tin về Hộp thư Chủ quán': 'automatically notify the Owner’s inbox',
-                ': Nhấn nút bên phải để gửi yêu cầu đổi/xin ca (Pending qua Manager & Chủ quán).': ': Use the button on the right to request a shift change (Pending via Manager & Owner).',
-                'Lưu Lịch Tuần Vào Hồ Sơ NV': 'Archive Weekly Roster to Staff Files', 'Gửi Yêu Cầu Đổi / Xin Ca': 'Request Shift Change', 'Khung Giờ / Ca': 'Time Slot / Shift',
-                'Ca Mở Quán': 'Opening Shift', 'Ca Đêm (Cuối tuần / Event)': 'Late Shift (Weekend / Event)', 'Sửa giờ': 'Edit time', 'Bớt ca': 'Remove shift', 'Gỡ khỏi ca': 'Remove from shift',
-                'Chương Trình & Sự Kiện Tại THE CORE': 'Programs & Events at THE CORE', 'Lên kế hoạch các đêm nhạc đĩa than, Guest Bartender Takeover và sự kiện đặc biệt mở rộng giờ phục vụ.': 'Plan vinyl nights, Guest Bartender takeovers and special events with extended hours.',
-                'Tạo Chương Trình / Event': 'Create Program / Event', 'Đề Xuất Event Mới (Pending)': 'Propose New Event (Pending)', 'Sắp diễn ra': 'Upcoming', 'Đang lên kế hoạch': 'Planning', 'Hoàn thành': 'Completed',
-                'Khung giờ:': 'Time slot:', 'Vibe / Nhạc:': 'Vibe / Music:', 'Nhân sự:': 'Staff:', 'Đề xuất sửa': 'Propose edit', 'Đề xuất xóa': 'Propose delete', 'Chưa có sự kiện nào được lên lịch.': 'No events scheduled yet.',
-                'Hàng Đợi Phê Duyệt (Pending Approval Queue)': 'Pending Approval Queue', 'Yêu cầu từ Nhân viên': 'Staff requests', '(xin đổi/hủy/thêm ca): Bắt buộc qua': '(change/cancel/add shift): must be approved by', 'cả Manager và Chủ quán duyệt': 'both Manager and Owner', 'mới tự động áp dụng.': 'before they apply automatically.',
-                'Yêu cầu từ Manager': 'Manager requests', '(sửa/xóa thẻ NV, đổi giờ mở quán, sự kiện, restore lịch sử): Chỉ cần': '(edit/delete staff cards, opening hours, events, history restore): only need', 'Chủ quán duyệt': 'Owner approval',
-                'Đang thao tác:': 'Acting as:', 'Từ chối': 'Reject', 'Đang chờ Chủ quán duyệt': 'Awaiting Owner approval', 'Đã duyệt & Áp dụng': 'Approved & Applied', 'Đã từ chối': 'Rejected', 'Chờ phê duyệt': 'Awaiting approval',
-                'Manager: Đã duyệt': 'Manager: Approved', 'Manager: Chờ duyệt': 'Manager: Pending', 'Chủ Quán: Đã duyệt': 'Owner: Approved', 'Chủ Quán: Chờ duyệt': 'Owner: Pending', 'Không có yêu cầu nào trong hàng đợi Pending.': 'No requests in the Pending queue.', 'Người gửi:': 'Sent by:',
-                'Lịch Sử Quản Lý & Khôi Phục Trạng Thái (Restore)': 'Management History & State Restore', ': Toàn quyền bấm': ': Full access to press', 'Restore Ngay': 'Restore Now', 'để khôi phục toàn bộ trạng thái hệ thống về bất kỳ mốc lịch sử nào.': 'to restore the whole system to any history checkpoint.',
-                ': Khi bấm': ': When you press', 'Restore (Gửi duyệt)': 'Restore (Send for approval)', ', lệnh sẽ tạo yêu cầu Pending gửi lên Chủ quán phê duyệt.': ', a Pending request is sent to the Owner for approval.', ': Chỉ xem nhật ký lịch sử vận hành của quán.': ': View-only access to the operations history log.',
-                '+ Tạo Mốc Lưu Thủ Công': '+ Create Manual Checkpoint', 'Đang Pending Chủ Quán': 'Pending Owner', 'Bởi:': 'By:', 'Bản chụp dữ liệu:': 'Data snapshot:', 'Chưa có mốc lịch sử nào được ghi nhận.': 'No history checkpoints recorded yet.',
-                '• Hệ Thống Quản Lý Nội Bộ': '• Internal Management System', 'Khôi phục dữ liệu gốc': 'Reset to default data',
-                'Thông Báo Gửi Chủ Quán': 'Notifications to Owner', 'Tự động cập nhật khi Manager sắp xếp lịch nhân viên': 'Updated automatically when the Manager arranges staff schedules', 'Đánh dấu đã đọc tất cả': 'Mark all as read', 'Chưa có thông báo nào gửi về Chủ quán.': 'No notifications for the Owner yet.',
-                'Mã Thẻ': 'Card ID', 'Vị Trí': 'Position', 'Điện Thoại': 'Phone', 'Lương / Buổi': 'Pay / Session', 'Chưa có biên lai trả lương nào được lưu trữ.': 'No payroll receipts archived yet.', 'Chưa có lịch sử ca làm việc nào được lưu trữ.': 'No shift history archived yet.',
-                'Thêm Thẻ Nhân Viên Mới': 'Add New Staff Card', 'Đề Xuất Thêm Nhân Viên (Pending)': 'Propose New Staff (Pending)', 'Mã định danh *': 'ID code *', 'Họ và tên *': 'Full name *', 'Vị trí / Chức danh *': 'Position / Title *', 'Số điện thoại': 'Phone number', 'Đơn giá lương / buổi (VNĐ) *': 'Pay rate / session (VND) *',
-                'VD: Đặng Quốc Bảo': 'e.g. John Smith', 'VD: Classic Bartender': 'e.g. Classic Bartender', 'Lưu Thay Đổi': 'Save Changes', 'Gửi Pending Chủ Quán': 'Send to Owner (Pending)',
-                'Số tiền thưởng/tips (số dương) hoặc khấu trừ (số âm) VNĐ:': 'Bonus/tips (positive) or deduction (negative) in VND:', 'Lưu Điều Chỉnh': 'Save Adjustment',
-                'Giờ mở cửa (VD: 20:00)': 'Opening time (e.g. 20:00)', 'Giờ đóng cửa (VD: 00:00 hoặc 02:00)': 'Closing time (e.g. 00:00 or 02:00)', 'Ghi chú chương trình ngày': 'Daily program note', 'Áp Dụng Ngay': 'Apply Now',
-                'Thêm Khung Giờ / Ca Mới': 'Add New Time Slot / Shift', 'Tên khung ca *': 'Shift name *', 'Khung thời gian *': 'Time range *', 'VD: Ca Event Đặc Biệt': 'e.g. Special Event Shift', 'VD: 18:00 - 20:00 hoặc 00:00 - 03:00': 'e.g. 18:00 - 20:00 or 00:00 - 03:00', 'Lưu Khung Ca': 'Save Shift',
-                'Lịch phân ca sẽ áp dụng ngay &': 'The roster applies immediately &', 'Chọn nhân viên phân công:': 'Select staff to assign:', 'Xác Nhận Xếp Ca': 'Confirm Assignment',
-                'Yêu cầu của nhân viên cần': 'Staff requests need', 'trước khi tự động cập nhật vào lịch tuần.': 'before they are applied to the weekly roster.', 'Loại yêu cầu': 'Request type', 'Xin đăng ký thêm ca': 'Request an extra shift', 'Xin hủy / nghỉ ca đã xếp': 'Request to cancel / skip an assigned shift',
-                'Ngày trong tuần': 'Day of week', 'Khung ca làm việc': 'Work shift', 'Lý do gửi yêu cầu *': 'Reason for request *', 'VD: Xin tăng ca đêm Vinyl Night / Bận việc gia đình': 'e.g. Extra late shift for Vinyl Night / Family matter', 'Gửi Yêu Cầu Pending': 'Submit Pending Request',
-                'Tạo Chương Trình / Sự Kiện Mới': 'Create New Program / Event', 'Tên chương trình / Event *': 'Program / Event name *', 'Ngày tổ chức *': 'Event date *', 'Khung giờ *': 'Time slot *', 'Chủ đề / Music Vibe': 'Theme / Music vibe', 'Trạng thái': 'Status', 'Nhân sự phụ trách': 'Staff in charge', 'Ghi chú chương trình & Checklist': 'Program notes & checklist', 'Lưu Sự Kiện': 'Save Event',
-                'Đồng bộ nhiều máy': 'Multi-device Sync', 'Chỉ Chủ quán thấy mục này. Dữ liệu được đẩy/tải qua một máy chủ JSON do bạn cung cấp (HTTP PUT để lưu, GET để lấy). Có thể sao lưu thủ công bằng file.': 'Only the Owner sees this. Data is pushed/pulled via a JSON server you provide (HTTP PUT to save, GET to fetch). You can also back up manually with a file.',
-                'Token / API key (nếu có)': 'Token / API key (optional)', 'Tự động đẩy khi có thay đổi và tải khi mở máy': 'Auto-push on changes and auto-pull when opening the app', 'Đẩy lên': 'Push', 'Tải về': 'Pull', 'Xuất file': 'Export file', 'Nhập file': 'Import file',
-                'Tài khoản & phân quyền': 'Accounts & Permissions', 'Chỉ Chủ quán mới tạo được Chủ quán khác, định danh Manager và tài khoản Nhân viên.': 'Only an Owner can create another Owner, assign Managers and create Staff accounts.', 'Hồ sơ': 'Profile', 'Tạo tài khoản mới': 'Create new account',
-                'Thông tin Chủ Quán': 'Owner Information', 'Tên hiển thị, chức danh và cấu hình đăng nhập Google.': 'Display name, title and Google sign-in configuration.', 'Tên hiển thị': 'Display name', 'Chức danh': 'Title', 'Lưu thông tin': 'Save info', 'Khóa lại khu vực thiết lập': 'Lock setup area',
-                'Khu vực thiết lập Chủ Quán': 'Owner Setup Area', 'Đang khóa.': 'Locked.', 'Mục này chỉ mở được khi được cấp quyền thiết lập.': 'This section can only be opened with setup permission.', 'Bảo mật tài khoản': 'Account Security', 'Đăng nhập Google:': 'Google sign-in:', 'Đăng xuất': 'Sign out',
-                'Hồ sơ cá nhân': 'Personal Profile', 'Đổi nickname và ảnh đại diện áp dụng ngay.': 'Nickname and profile photo changes apply immediately.', 'Lưu': 'Save', 'Đổi ảnh': 'Change photo', 'Gỡ ảnh': 'Remove photo', 'Liên hệ & tài khoản cá nhân': 'Contacts & Personal Accounts',
-                'Thêm mới áp dụng ngay. Sửa hoặc xóa phải chờ Chủ quán duyệt.': 'New entries apply immediately. Edits and deletions need Owner approval.', 'Thêm số điện thoại / mạng xã hội': 'Add phone / social account', 'Chưa có thông tin liên hệ nào.': 'No contact info yet.', 'Chờ Chủ quán duyệt': 'Awaiting Owner approval',
-                'QR thanh toán cá nhân': 'Personal Payment QR', 'Dùng để Chủ quán chuyển lương. Thêm mới áp dụng ngay. Sửa hoặc xóa phải chờ Chủ quán duyệt.': 'Used by the Owner to pay salary. New entries apply immediately. Edits and deletions need Owner approval.', 'Thêm mã QR': 'Add QR code', 'Chưa có mã QR nào.': 'No QR codes yet.',
-                'Khác': 'Other', 'Thêm thông tin liên hệ': 'Add contact info', 'Đề xuất sửa thông tin liên hệ': 'Propose contact info edit', 'Thay đổi sẽ gửi Chủ quán duyệt trước khi áp dụng.': 'The change will be sent to the Owner for approval before it applies.', 'Loại': 'Type', 'Số điện thoại / link / tên tài khoản': 'Phone / link / account name',
-                'Gửi duyệt': 'Submit for approval', 'Thêm': 'Add', 'Thêm mã QR thanh toán': 'Add payment QR code', 'Đề xuất sửa mã QR': 'Propose QR code edit', 'Tên gợi nhớ (VD: Vietcombank - Minh Vũ)': 'Label (e.g. Vietcombank - John Smith)', 'Ảnh QR': 'QR image', 'Ảnh QR mới (bỏ trống nếu giữ ảnh cũ)': 'New QR image (leave empty to keep the old one)', 'Thêm QR': 'Add QR',
-                'Tạo tài khoản': 'Create account', 'Vai trò': 'Role', 'Chủ Quán (đồng sở hữu)': 'Owner (co-owner)', 'Gmail của người được cấp quyền': 'Gmail of the authorized person', 'Liên kết thẻ nhân viên (bắt buộc với vai trò Nhân Viên)': 'Linked staff card (required for the Staff role)', 'Không liên kết': 'No link', 'VD: Quản lý ca tối': 'e.g. Evening shift lead',
-                'Chưa có liên hệ.': 'No contacts.', 'Chưa có QR.': 'No QR.', 'Đăng nhập bằng tài khoản Google đã được cấp quyền': 'Sign in with an authorized Google account', 'Khu vực thiết lập đang mở': 'Setup area is open', 'Chế độ thiết lập: Gmail đăng nhập tiếp theo sẽ trở thành Chủ Quán đầu tiên': 'Setup mode: the next Gmail to sign in becomes the first Owner',
-                'Hệ thống chưa sẵn sàng trên máy này.': 'The system is not ready on this device.', 'Thiết lập Google & đồng bộ': 'Google & sync setup', 'Token (nếu có)': 'Token (optional)', 'Tải từ máy chủ': 'Load from server', 'Nhập từ file': 'Import from file', 'Khóa lại': 'Lock again',
-                'Google Sign-In không chạy khi mở file trực tiếp (file://). Hãy mở qua http://localhost hoặc đưa file lên hosting HTTPS.': 'Google Sign-In does not work when opening the file directly (file://). Open it via http://localhost or upload it to HTTPS hosting.',
-                'Không tải được Google Sign-In. Kiểm tra mạng và địa chỉ truy cập.': 'Could not load Google Sign-In. Check your network and the site address.',
-                'Không đọc được ảnh.': 'Could not read the image.', 'Không đọc được ảnh QR.': 'Could not read the QR image.', 'File không đọc được.': 'Could not read the file.', 'Dữ liệu đồng bộ không hợp lệ.': 'Invalid sync data.', 'Email không hợp lệ.': 'Invalid email.', 'Email này đã được cấp quyền.': 'This email already has access.',
-                'Hệ thống chưa được thiết lập trên máy này.': 'The system has not been set up on this device.', 'Đã mở khu vực thiết lập Chủ Quán.': 'Owner setup area unlocked.', 'Chưa nhập địa chỉ Sync Endpoint.': 'Sync Endpoint address not entered.', 'Bạn là Chủ Quán đầu tiên của hệ thống.': 'You are the first Owner of the system.',
-                'Đã đẩy dữ liệu lên máy chủ đồng bộ.': 'Data pushed to the sync server.', 'Đã đồng bộ dữ liệu về máy này.': 'Data synced to this device.', 'Đã lưu thông tin Chủ Quán.': 'Owner information saved.', 'Phiên đăng nhập Google không hợp lệ.': 'Invalid Google sign-in session.', 'Không đọc được phản hồi từ Google.': 'Could not read the response from Google.',
-                'Đã thêm thông tin liên hệ.': 'Contact info added.', 'Đã thêm mã QR.': 'QR code added.', 'Đã cập nhật nickname.': 'Nickname updated.', 'Đã đổi ảnh đại diện.': 'Profile photo changed.', 'Đã xóa tài khoản.': 'Account deleted.', 'Đã gửi yêu cầu, chờ Chủ quán duyệt!': 'Request sent, awaiting Owner approval!',
-                'Đã tạo mốc sao lưu trạng thái mới!': 'New backup checkpoint created!', 'Đã lưu lịch phân ca tuần vào kho lịch sử riêng của từng nhân viên!': 'Weekly roster saved to each staff member’s personal history!', 'Tất cả nhân viên đều đã được xếp vào ca này.': 'All staff are already assigned to this shift.',
-                'Nhân viên chưa có buổi làm hoặc khoản thưởng để chốt lương!': 'This staff member has no sessions or bonus to settle!', 'Lỗi bộ nhớ trình duyệt khi lưu dữ liệu.': 'Browser storage error while saving data.', 'Đã gỡ nhân viên khỏi ca làm.': 'Staff removed from the shift.',
-                'Ghi đè dữ liệu máy này bằng dữ liệu từ máy chủ?': 'Overwrite this device’s data with data from the server?', 'Gửi yêu cầu xóa liên hệ này cho Chủ quán duyệt?': 'Send a request to delete this contact for Owner approval?', 'Gửi yêu cầu xóa mã QR này cho Chủ quán duyệt?': 'Send a request to delete this QR code for Owner approval?',
-                'Manager đã duyệt': 'Manager approved', 'chưa có': 'none'
-            };
-            Object.assign(EN, {
-                'Đồng bộ ngay': 'Sync now', 'Ghi đè máy chủ': 'Overwrite server', 'Ghi đè máy này': 'Overwrite this device', 'Sao chép mã đồng bộ': 'Copy sync code', 'Dán mã đồng bộ': 'Paste sync code', 'Dùng mã': 'Use code',
-                'Mã đồng bộ không hợp lệ.': 'Invalid sync code.', 'Đã sao chép mã đồng bộ. Hãy giữ bí mật mã này.': 'Sync code copied. Keep it secret.', 'Đã đồng bộ.': 'Synced.',
-                'Ghi đè dữ liệu trên máy chủ bằng dữ liệu máy này?': 'Overwrite the server data with this device’s data?', 'Chưa có dữ liệu trên máy chủ': 'No data on the server yet', 'Dữ liệu không hợp lệ': 'Invalid data',
                 'Nhân viên': 'Staff', 'Lịch & ca làm': 'Schedule & Shifts', 'Sự kiện': 'Events', 'Chờ duyệt': 'Pending', 'Lịch sử': 'History', 'Cài đặt': 'Settings',
-                'Biệt danh': 'Nickname', 'Gmail đăng nhập': 'Sign-in Gmail', 'Liên kết thẻ nhân viên': 'Linked staff card', 'Lưu hồ sơ': 'Save profile', 'Đã lưu hồ sơ.': 'Profile saved.',
-                'Đã lưu thông tin liên hệ.': 'Contact info saved.', 'Đã lưu mã QR.': 'QR code saved.', 'Phải còn ít nhất một Chủ Quán.': 'At least one Owner must remain.',
-                'Sửa thông tin liên hệ': 'Edit contact info', 'Sửa mã QR': 'Edit QR code', 'Liên hệ': 'Contacts', 'Mã QR thanh toán': 'Payment QR codes', 'Thêm liên hệ': 'Add contact',
-                'Xóa liên hệ này?': 'Delete this contact?', 'Xóa mã QR này?': 'Delete this QR code?',
-                'Vinyl Night Mở Rộng': 'Extended Vinyl Night',
-                'Đề xuất mở rộng giờ Thứ 5: 8PM - 2AM (Vinyl Night)': 'Propose extending Thursday hours: 8PM - 2AM (Vinyl Night)',
-                'Thay đổi khung giờ Thứ 5 từ 8PM - 0AM sang 8PM - 2AM để tổ chức đêm nhạc đĩa than.': 'Change Thursday hours from 8PM - 12AM to 8PM - 2AM to host a vinyl night.',
-                'Manager đã cập nhật lịch phân ca tuần': 'Manager updated the weekly roster',
-                'Phân bổ đủ nhân sự cho khung giờ 8PM - 0AM (T2-T5) và tăng cường Ca Đêm 8PM - 2AM (T6-CN).': 'Full staffing for the 8PM - 12AM slot (Mon-Thu) with extra staff for the 8PM - 2AM Late Shift (Fri-Sun).',
-                'Áp dụng khung giờ chuẩn (T2-T5: 8PM-0AM | T6-CN: 8PM-2AM)': 'Applied standard hours (Mon-Thu: 8PM-12AM | Fri-Sun: 8PM-2AM)',
-                'Thiết lập lịch phân ca cho 4 nhân viên chính thức của THE CORE.': 'Set up the shift roster for the 4 official THE CORE staff.',
-                'Mốc khởi tạo vận hành đầu tháng 12/2026': 'Operations baseline at the start of December 2026',
-                'Khung giờ đồng nhất 8PM - 0AM tất cả các ngày trong tuần.': 'Uniform 8PM - 12AM hours on every day of the week.',
-                'Chơi trọn bộ đĩa than Frankie Carle & Chet Baker. Phục vụ thực đơn Negroni ủ gỗ sồi.': 'Play full vinyl sets by Frankie Carle & Chet Baker. Serving an oak-aged Negroni menu.',
-                'Giao lưu pha chế 4 món cocktail độc quyền. Giới hạn 30 khách đặt bàn trước.': 'Meet-and-mix session with 4 exclusive cocktails. Limited to 30 guests with advance booking.',
-                'Đêm nhạc mộc dưới ánh đèn vàng tungsten.': 'An acoustic night under warm tungsten lighting.'
-            });
+                'Thông Báo Chủ Quán': 'Owner Notifications', 'Chủ Quán': 'Owner', 'Nhân Viên': 'Staff', 'Manager': 'Manager', 'Chủ quán': 'Owner',
+                'Danh Sách Thẻ Định Danh Nhân Sự': 'Staff ID Cards',
+                'Bấm vào từng thẻ để xem thông tin hồ sơ. Mục tiền lương được bảo mật riêng theo từng tài khoản (chỉ chính chủ, Manager và Chủ quán được xem).': 'Tap a card to view details. Salary figures are kept private per account (visible only to the cardholder, Manager and Owner).',
+                'Tìm tên, chức danh...': 'Search name, role...',
+                'Thêm Thẻ Nhân Sự': 'Add Staff Card', 'Đề Xuất Thêm NV': 'Propose New Staff',
+                'Tổng Nhân Sự Đang Hoạt Động': 'Active Personnel', 'Đội ngũ quầy bar & quản lý': 'Bar & management team',
+                'Tổng Số Buổi Làm Kỳ Này': 'Total Sessions This Period', 'Tính theo ca vận hành thực tế': 'Based on actual shifts worked',
+                'Dự Chi Quỹ Lương Kỳ Này': 'Estimated Payroll This Period', 'Chỉ hiển thị với Chủ quán & Manager': 'Visible only to Owner & Manager',
+                'Thẻ Của Bạn': 'Your Card', 'Số Buổi Làm Của Bạn': 'Your Sessions', 'Lương Tạm Tính Của Bạn': 'Your Estimated Pay', 'Bảo mật riêng tài khoản của bạn': 'Private to your account',
+                'Bạn': 'You', 'Số điện thoại': 'Phone number', 'Số buổi làm trong tuần': 'Sessions this week', 'Chưa cập nhật': 'Not updated',
+                'Đơn giá / buổi': 'Rate / session', 'Số buổi làm': 'Sessions', 'Thưởng / Phạt': 'Bonus / Penalty', 'Tạm tính nhận': 'Estimated pay',
+                'Chốt & Trả Lương Kỳ Này': 'Settle & Pay This Period', 'Sửa Thẻ': 'Edit Card', 'Xóa': 'Delete', 'Sửa': 'Edit', 'Hủy': 'Cancel',
+                'THỜI GIAN HOẠT ĐỘNG QUÁN': 'BAR OPERATING HOURS', 'Khung Giờ Mở Cửa & Các Ca Vận Hành': 'Opening Hours & Operating Shifts',
+                'Bảng Phân Ca Nhân Viên Trong Tuần': 'Weekly Staff Shift Roster', '+ Xếp Ca': '+ Assign',
+                'Lưu Lịch Tuần Vào Hồ Sơ NV': 'Archive Weekly Roster to Staff Files', 'Gửi Yêu Cầu Đổi / Xin Ca': 'Request Shift Change', 'Khung Giờ / Ca': 'Time Slot / Shift',
+                'Ca Mở Quán': 'Opening Shift', 'Ca Đêm (Cuối tuần / Event)': 'Late Shift (Weekend / Event)', 'Sửa giờ': 'Edit time', 'Bớt ca': 'Remove shift',
+                'Chương Trình & Sự Kiện Tại THE CORE': 'Programs & Events at THE CORE',
+                'Tạo Chương Trình / Event': 'Create Program / Event', 'Đề Xuất Event Mới': 'Propose New Event', 'Sắp diễn ra': 'Upcoming', 'Đang lên kế hoạch': 'Planning', 'Hoàn thành': 'Completed',
+                'Hàng Đợi Phê Duyệt (Pending Approval Queue)': 'Pending Approval Queue', 'Từ chối': 'Reject', 'Đã duyệt & Áp dụng': 'Approved & Applied', 'Đã từ chối': 'Rejected', 'Chờ phê duyệt': 'Awaiting approval',
+                'Lịch Sử Quản Lý & Khôi Phục Trạng Thái (Restore)': 'Management History & State Restore', 'Restore Ngay': 'Restore Now', 'Restore (Gửi duyệt)': 'Restore (Send for approval)', '+ Tạo Mốc Lưu Thủ Công': '+ Create Manual Checkpoint',
+                '• Hệ Thống Quản Lý Nội Bộ': '• Internal Management System', 'Khôi phục dữ liệu gốc': 'Reset to default data',
+                'Đồng bộ nhiều máy': 'Multi-device Sync', 'Tài khoản & phân quyền': 'Accounts & Permissions', 'Hồ sơ': 'Profile', 'Tạo tài khoản mới': 'Create new account',
+                'Thông tin Chủ Quán': 'Owner Information', 'Bảo mật tài khoản': 'Account Security', 'Đăng xuất': 'Sign out',
+                'Hồ sơ cá nhân': 'Personal Profile', 'Liên hệ & tài khoản cá nhân': 'Contacts & Personal Accounts', 'QR thanh toán cá nhân': 'Personal Payment QR'
+            };
             const VIX = {
-                'Hàng Đợi Phê Duyệt (Pending Approval Queue)': 'Hàng chờ phê duyệt', 'SPECIAL NIGHTS & VINYL SESSIONS': 'ĐÊM ĐẶC BIỆT & ĐÊM ĐĨA THAN',
-                'Standard Lounge': 'Lounge thường nhật', 'Acoustic & Vinyl': 'Acoustic & đĩa than', 'Classic Cocktails': 'Cocktail cổ điển', 'Peak / Vinyl Night': 'Cao điểm / Đêm đĩa than', 'Late Night Chill': 'Thư giãn đêm muộn', 'Vinyl Night Mở Rộng': 'Đêm đĩa than mở rộng',
-                'Vinyl Jazz & Negroni Night': 'Đêm Jazz đĩa than & Negroni', 'Guest Bartender: Saigon Speakeasy': 'Bartender khách mời: Saigon Speakeasy', 'Acoustic Midnight Session': 'Đêm Acoustic nửa đêm',
-                'Classic Jazz & Analog Vinyl': 'Jazz cổ điển & đĩa than analog', 'Soul, Funk & Signature Mixology': 'Soul, Funk & pha chế đặc trưng', 'Unplugged Guitar & Warm Whisky': 'Guitar mộc & whisky ấm',
-                'Head Bartender': 'Trưởng bartender', 'Floor Host': 'Tiếp đón sảnh', 'Vinyl Selector & Barback': 'Chọn đĩa & phụ bar'
+                'Hàng Đợi Phê Duyệt (Pending Approval Queue)': 'Hàng chờ phê duyệt',
+                'SPECIAL NIGHTS & VINYL SESSIONS': 'ĐÊM ĐẶC BIỆT & ĐÊM ĐĨA THAN'
             };
             const VIPH = [
-                ['Gửi Pending Chủ Quán', 'Gửi Chủ Quán duyệt'], ['Gửi Yêu Cầu Pending', 'Gửi yêu cầu chờ duyệt'], ['Đang Pending Chủ Quán', 'Đang chờ Chủ Quán duyệt'], ['Chờ Chủ quán duyệt Pending!', 'Chờ Chủ quán duyệt!'],
-                ['Pending chờ Chủ quán duyệt', 'chờ Chủ quán duyệt'], ['Pending qua Manager & Chủ quán', 'chờ Quản lý & Chủ quán duyệt'], ['Trạng thái: Pending cần cả', 'Trạng thái: cần cả'], ['lệnh Pending', 'yêu cầu chờ duyệt'],
-                ['Guest Bartender Takeover', 'đêm bartender khách mời'], ['Vibe / Nhạc', 'Phong cách / Nhạc'], ['Chủ đề / Music Vibe', 'Chủ đề / Phong cách nhạc'], ['Ghi chú chương trình & Checklist', 'Ghi chú chương trình & việc cần chuẩn bị'],
-                ['thẻ VIP Pass', 'thẻ VIP'], ['Token / API key (nếu có)', 'Mã truy cập / khóa API (nếu có)'], ['Token (nếu có)', 'Mã truy cập (nếu có)'], ['địa chỉ Sync Endpoint', 'địa chỉ đồng bộ'],
                 ['Sync Endpoint', 'Địa chỉ đồng bộ'], ['Google Sign-In', 'Đăng nhập Google'], ['thưởng/tips', 'thưởng/tiền boa'], ['Nickname', 'Biệt danh'], ['nickname', 'biệt danh'], ['Token', 'Mã truy cập']
             ].sort((a, b) => b[0].length - a[0].length);
-            const VIRX = [[/\bPending\b/g, 'chờ duyệt'], [/\bRestore\b/g, 'Khôi phục'], [/\brestore\b/g, 'khôi phục'], [/\bEvents?\b/g, 'sự kiện'], [/\bMANAGER\b/g, 'QUẢN LÝ'], [/\bManager\b/g, 'Quản lý'], [/\bNV\b/g, 'nhân viên'], [/\bVD:/g, 'Ví dụ:']];
+            const VIRX = [[/\bPending\b/g, 'chờ duyệt'], [/\bRestore\b/g, 'Khôi phục'], [/\brestore\b/g, 'khôi phục'], [/\bEvents?\b/g, 'sự kiện'], [/\bMANAGER\b/g, 'QUẢN LÝ'], [/\bManager\b/g, 'Quản lý'], [/\bNV\b/g, 'nhân sự']];
             const TIMERE = /\b(\d{1,2})(AM|PM)\b/g;
-            const MORE_PH = [
-                ['Đề xuất xóa thẻ nhân viên:', 'Propose deleting staff card:'], ['Xóa hồ sơ và gỡ toàn bộ lịch phân ca của', 'Delete the profile and remove all shift assignments of'], ['Đề xuất bớt khung ca:', 'Propose removing shift:'],
-                ['Gỡ bỏ khung ca', 'Remove shift'], ['khỏi lịch tuần.', 'from the weekly roster.'], ['Đề xuất xóa sự kiện:', 'Propose deleting event:'], ['Xóa chương trình', 'Delete program'],
-                ['Đề xuất Restore dữ liệu về mốc', 'Propose restoring data to checkpoint'], ['Khôi phục trạng thái hệ thống về mốc:', 'Restore the system to checkpoint:'], ['Đề xuất sửa thẻ nhân viên:', 'Propose editing staff card:'],
-                ['Cập nhật thông tin chương trình', 'Update program details'], ['Cập nhật khung ca thành', 'Update the shift to'], ['Cập nhật lịch phân ca tuần.', 'Updated the weekly roster.'], ['Cập nhật thời gian ca.', 'Updated shift times.'], ['Cập nhật:', 'Update:'],
-                ['Đề xuất cấp thẻ nhân viên mới:', 'Propose issuing a new staff card:'], ['Thêm nhân sự', 'Add staff member'], ['Đề xuất đổi giờ mở quán', 'Propose changing opening hours for'], ['Đổi khung giờ', 'Change hours for'],
-                ['Đề xuất sửa khung ca:', 'Propose editing shift:'], ['Đề xuất thêm khung ca mới:', 'Propose adding a new shift:'], ['Bổ sung khung ca', 'Add shift'], ['vào bảng phân ca tuần.', 'to the weekly roster.'], ['Bổ sung ca vào lịch tuần.', 'Added the shift to the weekly roster.'],
-                ['Đề xuất sự kiện mới:', 'Propose new event:'], ['Đề xuất sửa sự kiện:', 'Propose editing event:'], ['Tổ chức', 'Host'], ['Xin thêm', 'Request to add'], ['Xin hủy', 'Request to cancel'], ['ca của', 'shift of'], ['Lý do:', 'Reason:'],
-                ['Duyệt thêm nhân viên:', 'Approved adding staff:'], ['Duyệt sửa thẻ NV:', 'Approved editing staff card:'], ['Duyệt xóa thẻ NV:', 'Approved deleting staff card:'], ['Duyệt đổi giờ mở quán:', 'Approved opening hours change:'],
-                ['Duyệt thêm khung ca:', 'Approved adding shift:'], ['Duyệt sửa khung ca:', 'Approved editing shift:'], ['Duyệt bớt khung ca:', 'Approved removing shift:'], ['Duyệt yêu cầu ca của NV:', 'Approved staff shift request:'],
-                ['Duyệt tạo sự kiện:', 'Approved creating event:'], ['Duyệt sửa sự kiện:', 'Approved editing event:'], ['Duyệt xóa sự kiện:', 'Approved deleting event:'], ['Duyệt Restore dữ liệu về mốc', 'Approved restoring data to checkpoint'],
-                ['Khôi phục trạng thái:', 'Restored state:'], ['Khôi phục về:', 'Restored to:'], ['Chốt & trả lương cho', 'Settled & paid salary for'], ['Thanh toán', 'Paid'], ['và lưu vào hồ sơ riêng.', 'and saved to the personal file.'],
-                ['Chủ quán xóa thẻ nhân viên:', 'Owner deleted staff card:'], ['Gỡ hồ sơ', 'Removed profile'], ['khỏi danh sách.', 'from the list.'], ['Chủ quán bớt khung ca:', 'Owner removed shift:'], ['Xóa khung ca', 'Deleted shift'],
-                ['Chủ quán cập nhật thẻ NV:', 'Owner updated staff card:'], ['Chủ quán thêm thẻ nhân viên:', 'Owner added staff card:'], ['Chủ quán chỉnh giờ mở quán', 'Owner changed opening hours for'], ['Chủ quán sửa khung ca:', 'Owner edited shift:'],
-                ['Chủ quán thêm khung ca mới:', 'Owner added a new shift:'], ['Chủ quán cập nhật sự kiện:', 'Owner updated event:'], ['Chủ quán tạo sự kiện mới:', 'Owner created event:'], ['Chủ quán xóa sự kiện:', 'Owner deleted event:'],
-                ['Gỡ chương trình khỏi danh sách Event.', 'Removed the program from the event list.'], ['Chủ quán Restore trạng thái từ mốc', 'Owner restored the state from checkpoint'], ['Tạo mốc sao lưu trạng thái thủ công', 'Created a manual state checkpoint'],
-                ['Lưu toàn bộ', 'Saved all'], ['nhân viên, lịch tuần & giờ mở quán.', 'staff, weekly roster & opening hours.'], ['Điều chỉnh bảng phân ca tuần.', 'Adjusted the weekly shift roster.'], ['Manager gỡ ca của', 'Manager removed the shift of'],
-                ['Manager xếp ca cho', 'Manager assigned a shift to'], ['Đã phân công', 'Assigned'], ['Vị trí:', 'Position:'], ['SĐT:', 'Phone:'], ['Lương:', 'Pay:'], ['/buổi', '/session'], ['Khung giờ', 'Hours'],
-                ['xin sửa liên hệ', 'requests to edit contact'], ['xin xóa liên hệ', 'requests to delete contact'], ['xin sửa mã QR', 'requests to edit QR code'], ['xin xóa mã QR', 'requests to delete QR code'], ['Đổi thành:', 'Change to:'],
-                ['Xóa QR:', 'Delete QR:'], ['Xóa:', 'Delete:'], ['Đổi tên và ảnh QR.', 'Rename and replace the QR image.'], ['Đổi tên QR.', 'Rename the QR code.'], ['• Chỉ cần Chủ quán duyệt.', '• Needs Owner approval only.'], ['Chỉ cần Chủ quán duyệt.', 'Needs Owner approval only.'],
-                ['gửi yêu cầu thay đổi hồ sơ cá nhân, chờ bạn duyệt.', 'sent a request to change their personal profile, awaiting your approval.'], ['Hệ Thống', 'System'], ['Lưu ngày', 'Saved on'], ['Không có ca trong tuần', 'No shifts this week'],
-                ['Ca Đêm (Cuối tuần / Event)', 'Late Shift (Weekend / Event)'], ['Ca Mở Quán', 'Opening Shift'], ['khỏi', 'from'], [' vào ', ' on '], [' ngày ', ' on '], [' thành ', ' to '], [' sang ', ' to ']
-            ];
-            
-            const rr = (re, fn) => [re, fn];
-            const PAT = [
-                rr(/^(\d+) yêu cầu chờ duyệt$/, (m, n) => n + ' pending request(s)'), rr(/^(\d+) Nhân Viên$/, (m, n) => n + ' Staff'), rr(/^(\d+) Buổi$/, (m, n) => n + ' Sessions'),
-                rr(/^NHÂN VIÊN \((.*)\)$/, (m, n) => 'STAFF (' + n + ')'), rr(/^(\d+) chưa đọc \/ (\d+) thông báo$/, (m, a, b) => a + ' unread / ' + b + ' notifications'),
-                rr(/^Duyệt \((.+)\)$/, (m, r) => 'Approve (' + trCore(r) + ')'), rr(/^Nguồn: (.+)$/, (m, r) => 'Source: ' + trCore(r)), rr(/^• Vai trò: (.+)$/, (m, r) => '• Role: ' + trCore(r)),
-                rr(/^Lần đồng bộ gần nhất: (.+)$/, (m, r) => 'Last sync: ' + trCore(r)), rr(/^Hồ Sơ & Kho Lịch Sử Riêng: (.+)$/, (m, r) => 'Profile & Personal History: ' + r),
-                rr(/^Lịch Sử Trả Lương \((\d+)\)$/, (m, n) => 'Payroll History (' + n + ')'), rr(/^Lịch Sử Ca Làm \((\d+)\)$/, (m, n) => 'Shift History (' + n + ')'),
-                rr(/^Biên lai (.+) • Ngày trả: (.+)$/, (m, a, b) => 'Receipt ' + a + ' • Paid on: ' + b), rr(/^Số buổi: (.+) \| Thưởng\/Phạt: (.+)$/, (m, a, b) => 'Sessions: ' + a + ' | Bonus/Penalty: ' + b),
-                rr(/^Chỉnh Sửa Thẻ: (.+)$/, (m, r) => 'Edit Card: ' + r), rr(/^Đề Xuất Sửa Thẻ: (.+) \(Pending\)$/, (m, r) => 'Propose Card Edit: ' + r + ' (Pending)'),
-                rr(/^Điều Chỉnh Thưởng \/ Phạt: (.+)$/, (m, r) => 'Adjust Bonus / Penalty: ' + r), rr(/^Chỉnh Giờ Mở Quán: (.+)$/, (m, r) => 'Edit Opening Hours: ' + trCore(r)),
-                rr(/^Đề Xuất Đổi Giờ Mở Quán: (.+)$/, (m, r) => 'Propose Opening Hours Change: ' + trCore(r)), rr(/^Sửa Khung Giờ: (.+)$/, (m, r) => 'Edit Time Slot: ' + trCore(r)),
-                rr(/^Xếp Nhân Viên: (.+) — (.+)$/, (m, a, b) => 'Assign Staff: ' + trCore(a) + ' — ' + trCore(b)), rr(/^Gửi Yêu Cầu Đổi \/ Xin Ca \((.+)\)$/, (m, r) => 'Request Shift Change (' + r + ')'),
-                rr(/^Chỉnh Sửa Sự Kiện: (.+)$/, (m, r) => 'Edit Event: ' + r), rr(/^Hồ sơ: (.+)$/, (m, r) => 'Profile: ' + r), rr(/^(\d+) nhân viên • (\d+) khung ca • (\d+) sự kiện$/, (m, a, b, c) => a + ' staff • ' + b + ' shifts • ' + c + ' events'),
-                rr(/^Xóa tài khoản (.+)\?$/, (m, r) => 'Delete account ' + r + '?')
-            ];
-            PAT.push(rr(/^Nickname \(để trống = (.*)\)$/, (m, n) => 'Nickname (leave empty = ' + n + ')'), rr(/^Tuần (\d+) \((.+)\)$/, (m, n, d) => 'Week ' + n + ' (' + d + ')'));
-            const PH = [
-                ['— Chờ Chủ quán duyệt Pending!', '— awaiting Owner approval (Pending)!'], ['Chờ Chủ quán duyệt', 'awaiting Owner approval'], ['Đã gửi yêu cầu', 'Request sent:'], ['Đã gửi đề xuất', 'Proposal sent:'], ['Đã gửi', 'Sent'], ['Đã cập nhật', 'Updated'], ['Đã xóa', 'Deleted'],
-                ['Đã thêm', 'Added'], ['Đã tạo', 'Created'], ['Đã khôi phục toàn bộ hệ thống về mốc', 'System restored to checkpoint'], ['Đã khôi phục', 'Restored'], ['Đã từ chối yêu cầu', 'Rejected request'], ['Đã chốt lương', 'Payroll settled:'], ['và lưu biên lai vào hồ sơ của', 'and saved the receipt to the file of'],
-                ['Đã xếp ca cho', 'Assigned shift to'], ['Đã gỡ', 'Removed'], ['Đã lưu', 'Saved'], ['Đã cấp quyền', 'Granted'], ['tự động báo thông tin về Chủ quán', 'Owner notified automatically'], ['thành công', 'successfully'], ['chưa được Chủ quán cấp quyền', 'has not been granted access by the Owner'],
-                ['yêu cầu', 'request'], ['phê duyệt hoàn tất & cập nhật', 'fully approved & applied'], ['đã được', 'was'], ['Đang chờ Chủ quán duyệt bước cuối', 'Awaiting final Owner approval'], ['Manager đã duyệt', 'Manager approved']
-            ].sort((a, b) => b[0].length - a[0].length);
-            PH.push(...MORE_PH, ...[
-                ['Đã gửi yêu cầu xóa', 'Delete request sent:'], ['Đã gửi yêu cầu sửa thẻ', 'Edit request sent for card'], ['Đã gửi yêu cầu Restore mốc', 'Restore request sent for checkpoint'], ['Đã gửi đề xuất bớt ca', 'Proposal sent to remove shift'],
-                ['Đã gửi đề xuất xóa sự kiện', 'Proposal sent to delete the event'], ['Đã gửi đề xuất thêm khung ca', 'Proposal sent to add a shift'], ['Đã gửi đề xuất sửa khung ca', 'Proposal sent to edit a shift'], ['Đã gửi đề xuất sửa sự kiện', 'Proposal sent to edit the event'],
-                ['Đã gửi đề xuất sự kiện mới', 'Proposal sent for a new event'], ['Đã gửi đề xuất đổi giờ', 'Proposal sent to change hours:'], ['Đã gửi đề xuất thêm', 'Proposal sent to add'], ['Đã cấp thẻ nhân viên mới cho', 'Issued a new staff card to'],
-                ['tự động gửi thông báo về Chủ quán', 'Owner notified automatically'], ['Mã nhân viên', 'Staff ID'], ['đã tồn tại', 'already exists'], ['Yêu cầu', 'Request'], ['thẻ nhân viên', 'staff card'], ['khung ca', 'shift'], ['khung giờ', 'hours'], ['sự kiện', 'event'],
-                ['thưởng/phạt', 'bonus/penalty'], ['lịch tuần', 'weekly roster'], ['hồ sơ', 'profile'], ['Chủ quán', 'Owner'], ['Chủ Quán', 'Owner'], ['nhân viên', 'staff'], ['từ chối', 'rejected']
-            ]); PH.push(['Lỗi gần nhất:', 'Last error:'], ['Đồng bộ lỗi:', 'Sync error:'], ['chưa có', 'none']); PH.sort((a, b) => b[0].length - a[0].length);
             const DAYRE = /Thứ [2-7]|Chủ Nhật/g;
+
             function enFix(o) {
                 return o.replace(DAYRE, d => DAYS_EN[d]).replace(/\((\d+) ca\)/g, '($1 shifts)').replace(/Tổng (\d+) ca/g, 'Total $1 shifts').replace(TIMERE, (m, h, ap) => (h === '0' ? '12' : h) + ap);
             }
             function trCore(c) {
                 if (EN[c] !== undefined) return enFix(EN[c]);
-                for (const [re, fn] of PAT) { if (re.test(c)) return enFix(c.replace(re, fn)); }
-                let o = c;
-                for (const [vi, en] of PH) { if (o.indexOf(vi) !== -1) o = o.split(vi).join(en); }
-                return enFix(o);
+                return enFix(c);
             }
             function viCore(c) {
                 if (VIX[c] !== undefined) return VIX[c];
@@ -2928,7 +2725,7 @@
             }
             function startClock() { tickClock(); setInterval(tickClock, 1000); }
 
-            // ---- Ghi đè các hàm lõi để gắn thêm tính năng mới ----
+            // ---- Ghi đè các hàm lõi để gắn thêm tính năng tài khoản & đồng bộ ----
             let lastHash = '';
             const _ss = saveState;
             saveState = function (d) {
@@ -2947,7 +2744,16 @@
                 return d;
             };
             const _ra = renderAll;
-            renderAll = function () { _ra(); renderSettings(); applyAuthUI(); };
+            renderAll = function () {
+                const a = curAcc();
+                if (a) {
+                    state.currentRole = a.role;
+                    state.activeStaffId = a.role === 'owner' ? '' : (a.staffId || '');
+                }
+                _ra();
+                renderSettings();
+                applyAuthUI();
+            };
             const _epa = executePendingApproval;
             executePendingApproval = function (req) {
                 if (String(req.actionType).indexOf('PROF_') === 0) { applyProfileReq(req); return; }
@@ -2955,7 +2761,6 @@
             };
 
             // ---- Đồng bộ nhiều máy ----
-            // Firebase Realtime Database: URL kết thúc .json, dữ liệu bọc thành chuỗi (Firebase xóa mảng rỗng nên không lưu thẳng object)
             const isFb = () => /firebaseio\.com|firebasedatabase\.app/.test(syncCfg.endpoint || '');
             function syncUrl(put) {
                 let u = (syncCfg.endpoint || '').trim();
@@ -2975,7 +2780,7 @@
                 delete o.currentRole; delete o.activeStaffId;
                 return o;
             }
-            const BASE_KEY = 'the_core_sync_base';
+            const BASE_KEY = 'the_core_sync_base_v5';
             const autoOn = () => !!syncCfg.endpoint && syncCfg.auto !== false;
             let syncBusy = false, baseCache;
             function uidn() { return Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6); }
@@ -2999,7 +2804,6 @@
             function syncStatusHtml() { return 'Lần đồng bộ gần nhất: ' + esc(syncCfg.last || 'chưa có') + (syncCfg.err ? ' • Lỗi gần nhất: ' + esc(syncCfg.err) : ''); }
             function updateSyncStatus() { const el = $('syncStatus'); if (el) el.innerHTML = syncStatusHtml(); }
 
-            // Gộp 3 chiều: bản gốc (lần đồng bộ trước) + bản máy này + bản máy chủ, theo từng mục (id)
             const KEYED = { accounts: 'id', staff: 'id', events: 'id', notifications: 'id', pendingRequests: 'id', history: 'id', shifts: 'id', operatingHours: 'dayIndex' };
             const FRONT = ['events', 'notifications', 'pendingRequests', 'history'];
             function pickItem(b, l, r, locNewer) {
@@ -3038,7 +2842,6 @@
                 clearTimeout(pushTimer);
                 pushTimer = setTimeout(() => syncNow(), 1500);
             }
-            function pushSync(silent) { return syncNow('push', !!silent); }
             function pullSync(onlyNewer) { return syncNow(onlyNewer ? undefined : 'pull', !!onlyNewer); }
             async function remoteVersion() {
                 const r = await fetch(syncUrl(false).replace(/\.json.*$/, '') + '/v.json', { headers: syncHeaders() });
@@ -3083,6 +2886,7 @@
                     if (fbOld) push = true;
                     if (result !== loc && !applyRemote(result, true)) throw new Error('Dữ liệu không hợp lệ');
                     const fin = syncPayload();
+                    fin.version = 5;
                     fin.updatedAt = fin.updatedAt || Date.now();
                     if (push) {
                         const body = isFb() ? JSON.stringify({ v: fin.updatedAt, d: JSON.stringify(fin) }) : JSON.stringify(fin);
@@ -3104,7 +2908,6 @@
                 } finally { syncBusy = false; }
             }
 
-            // Mã đồng bộ: gói địa chỉ máy chủ + token + Client ID để thiết lập máy mới nhanh
             function makeSyncCode() { return 'CORE1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ e: syncCfg.endpoint || '', t: syncCfg.token || '', c: gClientId() })))); }
             function applySyncCode(code) {
                 try {
@@ -3126,7 +2929,7 @@
                 }
                 const keep = { currentRole: state.currentRole, activeStaffId: state.activeStaffId };
                 applyingRemote = true;
-                Object.assign(state, o, keep);
+                Object.assign(state, o, keep, { version: 5 });
                 state.profiles = state.profiles || {};
                 state.accounts = (state.accounts || []).filter(a => a.email);
                 lastHash = contentOf(syncPayload());
@@ -3135,7 +2938,10 @@
                 if (sessionId && !curAcc()) { doLogout(); }
                 else {
                     const a = curAcc();
-                    if (a) { state.currentRole = a.role; if (a.staffId) state.activeStaffId = a.staffId; }
+                    if (a) {
+                        state.currentRole = a.role;
+                        state.activeStaffId = a.role === 'owner' ? '' : (a.staffId || '');
+                    }
                     renderAll();
                     if (!sessionId) renderGate();
                 }
@@ -3183,7 +2989,7 @@
                 const hasOwner = () => state.accounts.some(a => a.role === 'owner');
                 if (!hasOwner()) {
                     if (!setupUnlocked) { showToast('Hệ thống chưa được thiết lập trên máy này.', 'error'); return; }
-                    if (syncCfg.endpoint) await pullSync(false); // lấy dữ liệu đã có trước khi lập chủ quán mới
+                    if (syncCfg.endpoint) await pullSync(false);
                 }
                 let acc = state.accounts.find(a => a.email === email);
                 if (!acc && hasOwner() && syncCfg.endpoint) { await syncNow(); acc = state.accounts.find(a => a.email === email); }
@@ -3237,7 +3043,7 @@
                 sessionId = acc.id;
                 try { localStorage.setItem(SESSION_KEY, acc.id); } catch (err) {}
                 state.currentRole = acc.role;
-                if (acc.staffId) state.activeStaffId = acc.staffId;
+                state.activeStaffId = acc.role === 'owner' ? '' : (acc.staffId || '');
                 activeMainTab = 'staff';
                 saveState();
                 hideGate();
@@ -3264,8 +3070,9 @@
                 try { sid = localStorage.getItem(SESSION_KEY); } catch (err) {}
                 const acc = state.accounts.find(a => a.id === sid);
                 if (acc) {
-                    sessionId = acc.id; state.currentRole = acc.role;
-                    if (acc.staffId) state.activeStaffId = acc.staffId;
+                    sessionId = acc.id;
+                    state.currentRole = acc.role;
+                    state.activeStaffId = acc.role === 'owner' ? '' : (acc.staffId || '');
                     renderAll();
                     if (autoOn()) syncNow();
                 } else { showGate(); if (autoOn()) syncNow(); }
@@ -3276,6 +3083,18 @@
                 if (chip) chip.innerHTML = a ? `${avatarHtml(a, 28)}<div class="leading-tight"><div class="text-xs font-bold text-core-cream">${esc(nick(a))}</div><div class="text-[10px] text-core-gold">${esc(a.title) || ROLE_LABEL[a.role]}</div></div><button type="button" data-st="logout" class="ml-1 px-2 py-1 rounded-lg bg-core-deep border border-core-border text-core-creamDim hover:text-rose-300 text-xs" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></button>` : '';
                 const fr = $('btnFactoryReset');
                 if (fr) fr.classList.toggle('hidden', !(a && a.role === 'owner'));
+            }
+
+            // ---- Helper dựng danh sách thẻ nhân sự để liên kết tài khoản (cho cả Manager & Nhân viên) ----
+            function buildStaffLinkOptions(selectedStaffId, excludeAccountId) {
+                let html = `<option value="">-- Chưa liên kết thẻ --</option>`;
+                state.staff.forEach(s => {
+                    const linkedAcc = state.accounts.find(x => x.staffId === s.id && x.id !== excludeAccountId);
+                    const isSel = s.id === selectedStaffId;
+                    const suffix = linkedAcc ? ` [Đã gán: ${linkedAcc.email}]` : '';
+                    html += `<option value="${esc(s.id)}" ${isSel ? 'selected' : ''} ${linkedAcc ? 'disabled' : ''}>${esc(s.id)} — ${esc(s.name)} (${esc(s.role)})${esc(suffix)}</option>`;
+                });
+                return html;
             }
 
             // ---- Giao diện Cài đặt ----
@@ -3299,7 +3118,7 @@
                 const ownerProfile = card('Thông tin Chủ Quán', 'Tên hiển thị, chức danh và cấu hình đăng nhập Google.', `
                     <div class="grid sm:grid-cols-2 gap-3 text-xs">
                         ${field('Tên hiển thị', `<input id="stOwnName" value="${esc(me.displayName)}" class="${INP}">`)}
-                        ${field('Chức danh', `<input id="stOwnTitle" value="${esc(me.title || '')}" placeholder="VD: Founder / Chủ quán" class="${INP}">`)}
+                        ${field('Chức danh', `<input id="stOwnTitle" value="${esc(me.title || '')}" placeholder="Chủ quán" class="${INP}">`)}
                         <div class="sm:col-span-2">${field('Google OAuth Client ID', `<input id="stCid" value="${esc(gClientId())}" class="${INP}">`)}</div>
                     </div>
                     ${btn('owner-save', '', 'Lưu thông tin')}`);
@@ -3321,21 +3140,26 @@
                     </div>`);
                 const rows = state.accounts.map(a => {
                     const st = a.staffId ? state.staff.find(s => s.id === a.staffId) : null;
+                    const linkBadge = a.role === 'owner'
+                        ? '<span class="text-core-creamDim">• Chủ quán (không cần thẻ)</span>'
+                        : (st
+                            ? `<span class="text-emerald-400">• Đã liên kết thẻ ${esc(st.id)} (${esc(st.name)})</span>`
+                            : `<span class="text-core-amber">• Chưa liên kết thẻ nhân sự</span>`);
                     return `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-core-deep border border-core-border">
-                        <div class="flex items-center gap-2.5">${avatarHtml(a, 36)}<div><div class="text-xs font-bold text-core-cream">${esc(nick(a))} <span class="text-core-creamDim font-normal">${esc(a.email)}</span></div><div class="text-[11px] text-core-goldLight">${ROLE_LABEL[a.role]}${a.title ? ' • ' + esc(a.title) : ''}${st ? ' • thẻ ' + esc(st.id) + ' ' + esc(st.name) : ''}</div></div></div>
+                        <div class="flex items-center gap-2.5">${avatarHtml(a, 36)}<div><div class="text-xs font-bold text-core-cream">${esc(nick(a))} <span class="text-core-creamDim font-normal">${esc(a.email)}</span></div><div class="text-[11px] text-core-goldLight">${ROLE_LABEL[a.role]}${a.title ? ' • ' + esc(a.title) : ''} ${linkBadge}</div></div></div>
                         <div class="flex gap-1.5">
-                            ${btn('acc-view', a.id, 'Hồ sơ')}
-                            
+                            ${btn('acc-view', a.id, 'Hồ sơ & Liên kết thẻ')}
                             ${a.id !== me.id ? btn('acc-del', a.id, 'Xóa', dangerCls) : ''}
                         </div></div>`;
                 }).join('');
-                const acc = card('Tài khoản & phân quyền', 'Chỉ Chủ quán mới tạo được Chủ quán khác, định danh Manager và tài khoản Nhân viên.', `<div class="space-y-2">${rows}</div>${btn('acc-add', '', '<i class="fa-solid fa-user-plus mr-1"></i>Tạo tài khoản mới', 'bg-core-gold hover:bg-core-goldLight text-core-deep border-transparent')}`);
+                const acc = card('Tài khoản & phân quyền', 'Mỗi cá nhân (Manager hoặc Nhân viên, ngoại trừ Chủ quán) đều được liên kết với một thẻ nhân sự ở mục Nhân viên để định danh & bảo mật lương.', `<div class="space-y-2">${rows}</div>${btn('acc-add', '', '<i class="fa-solid fa-user-plus mr-1"></i>Tạo tài khoản & phân quyền', 'bg-core-gold hover:bg-core-goldLight text-core-deep border-transparent')}`);
                 return ownerProfile + sync + acc + lockBtn;
             }
 
             function memberSettings(a) {
                 const p = prof(a.id);
-                const profile = card('Hồ sơ cá nhân', 'Đổi nickname và ảnh đại diện áp dụng ngay.', `
+                const linkedSt = a.staffId ? findStaff(a.staffId) : null;
+                const profile = card('Hồ sơ cá nhân', `Đổi nickname và ảnh đại diện áp dụng ngay (ảnh đại diện cũng sẽ hiển thị trên thẻ nhân sự ${linkedSt ? esc(linkedSt.name) : 'của bạn'}).`, `
                     <div class="flex flex-wrap items-center gap-4 text-xs">
                         ${avatarHtml(a, 64)}
                         <div class="flex-1 min-w-[200px] space-y-2">
@@ -3375,8 +3199,10 @@
                 }).join('') || '<p class="text-core-creamDim italic">Chưa có thông tin liên hệ nào.</p>';
                 const qrs = p.qrs.map(q => `<div class="p-2.5 rounded-xl bg-core-deep border border-core-border text-center space-y-2"><img src="${esc(q.image)}" alt="QR" class="w-32 h-32 object-contain bg-white rounded-lg mx-auto"><div class="font-bold text-core-cream">${esc(q.label)}</div><div class="flex justify-center gap-1.5">${ob('oq-edit', q.id, 'Sửa')}${ob('oq-del', q.id, 'Xóa', dangerCls)}</div></div>`).join('');
                 const roleOpts = ['owner', 'manager', 'staff'].map(r => `<option value="${r}" ${r === a.role ? 'selected' : ''}>${ROLE_LABEL[r]}</option>`).join('');
-                const staffOpts = `<option value="">Không liên kết</option>` + state.staff.map(s => `<option value="${esc(s.id)}" ${s.id === a.staffId ? 'selected' : ''}>${esc(s.id)} - ${esc(s.name)}</option>`).join('');
-                openModal(`Hồ sơ: ${a.displayName}`, `<div class="space-y-4 text-xs">
+                const staffOpts = buildStaffLinkOptions(a.staffId, a.id);
+                const isOwnerRole = a.role === 'owner';
+
+                openModal(`Hồ sơ & Phân quyền: ${a.displayName}`, `<div class="space-y-4 text-xs">
                     <div class="flex items-center gap-3">${avatarHtml(a, 64)}<div class="flex flex-wrap gap-2">${ob('oa-pick', '', '<i class="fa-solid fa-image mr-1"></i>Đổi ảnh')}${(p.avatar || a.picture) ? ob('oa-del', '', 'Gỡ ảnh', dangerCls) : ''}</div></div>
                     <form id="formOwnerProf" data-id="${esc(a.id)}" class="space-y-3">
                         <div class="grid sm:grid-cols-2 gap-3">
@@ -3384,9 +3210,12 @@
                             ${field('Biệt danh', `<input name="nickname" value="${esc(p.nickname)}" maxlength="30" class="${INP}">`)}
                             ${field('Chức danh', `<input name="title" value="${esc(a.title || '')}" class="${INP}">`)}
                             ${field('Gmail đăng nhập', `<input type="email" name="email" required value="${esc(a.email)}" class="${INP}">`)}
-                            ${field('Vai trò', `<select name="role" ${self ? 'disabled' : ''} class="${INP}">${roleOpts}</select>`)}
-                            ${field('Liên kết thẻ nhân viên', `<select name="staffId" class="${INP}">${staffOpts}</select>`)}
+                            ${field('Vai trò', `<select name="role" id="selEditAccRole" ${self ? 'disabled' : ''} class="${INP}">${roleOpts}</select>`)}
+                            <div id="boxEditAccStaffLink" class="${isOwnerRole ? 'opacity-50' : ''}">
+                                ${field('Liên kết thẻ nhân sự (Manager & Nhân viên)', `<select name="staffId" id="selEditAccStaff" ${isOwnerRole ? 'disabled' : ''} class="${INP}">${staffOpts}</select>`)}
+                            </div>
                         </div>
+                        ${state.staff.length === 0 && !isOwnerRole ? `<p class="text-core-amber text-[11px]"><i class="fa-solid fa-circle-info mr-1"></i>Hiện chưa có thẻ nhân sự nào trong mục Nhân viên. Hãy tạo thẻ nhân sự trước để liên kết!</p>` : ''}
                         <div class="form-actions pt-2"><button type="submit" class="px-4 py-2 rounded-xl bg-core-gold text-core-deep font-bold">Lưu hồ sơ</button></div>
                     </form>
                     <div class="space-y-2"><h4 class="font-bold text-core-gold">Liên hệ</h4>${rows}${ob('oc-add', '', '<i class="fa-solid fa-plus mr-1"></i>Thêm liên hệ')}</div>
@@ -3410,23 +3239,58 @@
                 openModal(id ? (pend ? 'Đề xuất sửa mã QR' : 'Sửa mã QR') : 'Thêm mã QR thanh toán', `
                     <form id="formQr" data-acc="${esc(accId || '')}" data-id="${esc(id || '')}" class="space-y-3 text-xs">
                         ${pend ? '<div class="p-2.5 rounded-xl bg-core-amber/15 border border-core-amber/45 text-core-cream">Thay đổi sẽ gửi Chủ quán duyệt trước khi áp dụng.</div>' : ''}
-                        ${field('Tên gợi nhớ (VD: Vietcombank - Minh Vũ)', `<input name="label" required value="${q ? esc(q.label) : ''}" class="${INP}">`)}
+                        ${field('Tên gợi nhớ (Ngân hàng - Chủ TK)', `<input name="label" required value="${q ? esc(q.label) : ''}" class="${INP}">`)}
                         ${field(id ? 'Ảnh QR mới (bỏ trống nếu giữ ảnh cũ)' : 'Ảnh QR', `<input type="file" name="image" accept="image/*" ${id ? '' : 'required'} class="${INP}">`)}
                         ${actions(id ? (pend ? 'Gửi duyệt' : 'Lưu') : 'Thêm QR')}
                     </form>`);
             }
             function modalAccAdd() {
-                openModal('Tạo tài khoản mới', `
+                const staffOpts = buildStaffLinkOptions('', '');
+                openModal('Tạo tài khoản & phân quyền', `
                     <form id="formAccAdd" class="space-y-3 text-xs">
-                        ${field('Vai trò', `<select name="role" class="${INP}"><option value="manager">Manager</option><option value="staff">Nhân Viên</option><option value="owner">Chủ Quán (đồng sở hữu)</option></select>`)}
-                        ${field('Gmail của người được cấp quyền', `<input type="email" name="email" required placeholder="ten@gmail.com" class="${INP}">`)}
-                        ${field('Tên hiển thị', `<input name="displayName" required class="${INP}">`)}
-                        ${field('Chức danh', `<input name="title" placeholder="VD: Quản lý ca tối" class="${INP}">`)}
-                        ${field('Liên kết thẻ nhân viên (bắt buộc với vai trò Nhân Viên)', `<select name="staffId" class="${INP}"><option value="">Không liên kết</option>${state.staff.map(s => `<option value="${esc(s.id)}">${esc(s.id)} - ${esc(s.name)}</option>`).join('')}</select>`)}
+                        ${field('Vai trò', `<select name="role" id="selAddAccRole" class="${INP}"><option value="manager">Manager</option><option value="staff">Nhân Viên</option><option value="owner">Chủ Quán (đồng sở hữu)</option></select>`)}
+                        ${field('Gmail của người được cấp quyền *', `<input type="email" name="email" required placeholder="ten@gmail.com" class="${INP}">`)}
+                        ${field('Tên hiển thị *', `<input name="displayName" required placeholder="Nhập họ và tên" class="${INP}">`)}
+                        ${field('Chức danh', `<input name="title" placeholder="Nhập chức danh" class="${INP}">`)}
+                        <div id="boxAddAccStaffLink">
+                            ${field('Liên kết thẻ nhân sự để định danh * (áp dụng cho cả Manager & Nhân viên)', `<select name="staffId" id="selAddAccStaff" class="${INP}">${staffOpts}</select>`)}
+                            ${state.staff.length === 0 ? `<p class="text-core-amber text-[11px] mt-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bạn chưa tạo thẻ nhân sự nào ở mục Nhân viên. Hãy sang tab <strong>Nhân viên</strong> tạo thẻ trước để liên kết!</p>` : ''}
+                        </div>
                         ${actions('Tạo tài khoản')}
                     </form>`);
             }
-                        
+
+            // Tự động bật/tắt ô chọn thẻ nhân sự khi đổi vai trò giữa Chủ quán và Manager/Nhân viên
+            document.addEventListener('change', function (e) {
+                if (e.target.id === 'selAddAccRole') {
+                    const isOwn = e.target.value === 'owner';
+                    const box = $('boxAddAccStaffLink'), sel = $('selAddAccStaff');
+                    if (box && sel) {
+                        box.classList.toggle('hidden', isOwn);
+                        sel.disabled = isOwn;
+                        if (isOwn) sel.value = '';
+                    }
+                } else if (e.target.id === 'selEditAccRole') {
+                    const isOwn = e.target.value === 'owner';
+                    const box = $('boxEditAccStaffLink'), sel = $('selEditAccStaff');
+                    if (box && sel) {
+                        box.classList.toggle('opacity-50', isOwn);
+                        sel.disabled = isOwn;
+                        if (isOwn) sel.value = '';
+                    }
+                } else if (e.target.id === 'selAddAccStaff') {
+                    // Tự động điền tên & chức danh theo thẻ được chọn nếu người dùng chưa nhập
+                    const st = findStaff(e.target.value);
+                    const f = $('formAccAdd');
+                    if (st && f) {
+                        const dn = f.querySelector('[name="displayName"]');
+                        const tt = f.querySelector('[name="title"]');
+                        if (dn && !dn.value.trim()) dn.value = st.name;
+                        if (tt && !tt.value.trim()) tt.value = st.role;
+                    }
+                }
+            });
+
             // ---- Yêu cầu Pending cho hồ sơ cá nhân (chỉ cần Chủ quán duyệt) ----
             function sendProfReq(type, title, summary, payload) {
                 const a = curAcc();
@@ -3448,7 +3312,7 @@
                 else if (req.actionType === 'PROF_QR_DELETE') { pr.qrs = pr.qrs.filter(x => x.id !== p.qrId); }
             }
 
-            // ---- Sự kiện click ----
+            // ---- Sự kiện click cài đặt ----
             document.addEventListener('click', function (e) {
                 const b = e.target.closest('[data-st]');
                 if (!b) return;
@@ -3545,35 +3409,64 @@
                 }
             });
 
-            // ---- Sự kiện submit ----
+            // ---- Sự kiện submit tạo/sửa tài khoản & liên kết thẻ nhân sự ----
             document.addEventListener('submit', async function (e) {
+                const f = e.target, fid = f.getAttribute('id');
+                if (!['formAccAdd', 'formOwnerProf', 'formContact', 'formQr'].includes(fid)) return;
                 e.preventDefault();
-                const f = e.target, fd = new FormData(f), fid = f.getAttribute('id');
+                const fd = new FormData(f);
                 const str = k => String(fd.get(k) || '').trim();
 
-                                const a = curAcc();
+                const a = curAcc();
                 if (!a) return;
 
                 if (fid === 'formAccAdd' && a.role === 'owner') {
                     const o = { role: str('role'), email: str('email').toLowerCase(), displayName: str('displayName'), staffId: str('staffId'), title: str('title') };
                     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) { showToast('Email không hợp lệ.', 'error'); return; }
                     if (state.accounts.some(x => x.email === o.email)) { showToast('Email này đã được cấp quyền.', 'error'); return; }
-                    if (o.role === 'staff' && !o.staffId) { showToast('Tài khoản Nhân Viên cần liên kết một thẻ nhân viên.', 'error'); return; }
-                    if (o.role !== 'staff') o.staffId = '';
+                    if (o.role !== 'owner') {
+                        if (!o.staffId) {
+                            showToast('Mỗi tài khoản Manager hoặc Nhân viên đều cần chọn liên kết với một thẻ nhân sự!', 'error');
+                            return;
+                        }
+                        if (state.accounts.some(x => x.staffId === o.staffId)) {
+                            showToast('Thẻ nhân sự này đã được liên kết với một tài khoản khác!', 'error');
+                            return;
+                        }
+                    } else {
+                        o.staffId = '';
+                    }
                     state.accounts.push(mkAccount(o));
                     saveState(); closeModal(); renderAll();
                     showToast(`Đã cấp quyền ${ROLE_LABEL[o.role]} cho ${o.email}.`, 'success');
                 } else if (fid === 'formOwnerProf' && a.role === 'owner') {
                     const id = f.dataset.id, tg = state.accounts.find(x => x.id === id);
                     if (!tg) return;
-                    const email = str('email').toLowerCase(), role = str('role') || tg.role, staffId = str('staffId');
+                    const email = str('email').toLowerCase();
+                    // Trường hợp Chủ quán tự sửa hồ sơ chính mình: select[name=role] bị disabled nên lấy tg.role
+                    const role = str('role') || tg.role;
+                    const staffId = role === 'owner' ? '' : str('staffId');
+
                     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showToast('Email không hợp lệ.', 'error'); return; }
                     if (state.accounts.some(x => x.id !== id && x.email === email)) { showToast('Email này đã được cấp quyền.', 'error'); return; }
                     if (tg.role === 'owner' && role !== 'owner' && state.accounts.filter(x => x.role === 'owner').length < 2) { showToast('Phải còn ít nhất một Chủ Quán.', 'error'); return; }
-                    if (role === 'staff' && !staffId) { showToast('Tài khoản Nhân Viên cần liên kết một thẻ nhân viên.', 'error'); return; }
-                    tg.email = email; tg.displayName = str('displayName') || tg.displayName; tg.title = str('title'); tg.role = role; tg.staffId = role === 'staff' ? staffId : '';
+                    if (role !== 'owner') {
+                        if (!staffId) {
+                            showToast('Tài khoản Manager hoặc Nhân viên cần được liên kết với một thẻ nhân sự!', 'error');
+                            return;
+                        }
+                        if (state.accounts.some(x => x.id !== id && x.staffId === staffId)) {
+                            showToast('Thẻ nhân sự này đã được liên kết với một tài khoản khác!', 'error');
+                            return;
+                        }
+                    }
+                    tg.email = email;
+                    tg.displayName = str('displayName') || tg.displayName;
+                    tg.title = str('title');
+                    tg.role = role;
+                    tg.staffId = staffId;
                     prof(id).nickname = str('nickname');
-                    saveState(); renderAll(); modalOwnerProfile(id); showToast('Đã lưu hồ sơ.', 'success');
+                    saveState(); closeModal(); renderAll(); showToast('Đã lưu hồ sơ & liên kết thẻ.', 'success');
                 } else if (fid === 'formContact' && a.role === 'owner' && f.dataset.acc) {
                     const type = str('type'), value = str('value'), id = f.dataset.id, pr = prof(f.dataset.acc);
                     if (!value) return;
@@ -3610,7 +3503,7 @@
                 }
             });
 
-            // Boot application safely on DOMContentLoaded / window.onload
+            // Boot application safely on DOMContentLoaded
             window.addEventListener('DOMContentLoaded', function () { renderAll(); initAuth(); });
         })();
     </script>
