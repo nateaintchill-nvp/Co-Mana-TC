@@ -13,6 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tạo & đọc mã QR chấm công -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
@@ -98,8 +101,8 @@
         #hdrTop #liveClock { grid-area: clock; justify-self: end; white-space: nowrap; }
         #hdrTop #btnLang, #hdrTop #btnNotifMobile { min-height: 2.75rem; min-width: 2.75rem; white-space: nowrap; }
 
-        /* Điện thoại: 6 mục thành thanh điều hướng cố định ở đáy, bấm bằng ngón cái */
-        #mainNavTabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: .35rem .25rem calc(.35rem + env(safe-area-inset-bottom)); background: #0B130F; border-top: 1px solid rgba(212, 175, 55, .35); }
+        /* Điện thoại: 7 mục thành thanh điều hướng cố định ở đáy, bấm bằng ngón cái */
+        #mainNavTabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: .35rem .25rem calc(.35rem + env(safe-area-inset-bottom)); background: #0B130F; border-top: 1px solid rgba(212, 175, 55, .35); }
         #mainNavTabs .nav-tab-btn { position: relative; flex-direction: column; justify-content: flex-start; gap: .2rem; min-height: 3.5rem; padding: .45rem 0 .25rem; font-size: .66rem; line-height: .85rem; white-space: normal; text-align: center; }
         #mainNavTabs .nav-tab-btn > i { font-size: 1rem; }
         #mainNavTabs #badgePendingTab { position: absolute; top: .1rem; left: calc(50% + .35rem); padding: 0 .3rem; font-size: .65rem; }
@@ -142,6 +145,7 @@
         /* Hộp thoại: điện thoại trượt từ đáy lên, nút Hủy / Lưu luôn nhìn thấy */
         #appModalBox { display: flex; flex-direction: column; max-height: 92vh; max-height: 92dvh; }
         #appModalBody { flex: 1; min-height: 0; }
+        #attQrBox svg { width: 100%; height: 100%; display: block; }
         .form-actions { display: flex; justify-content: flex-end; gap: .5rem; }
         .form-actions button { min-height: 2.75rem; }
         #appModalBody > form > .form-actions { position: sticky; bottom: -1.25rem; margin: 0 -1.25rem -1.25rem; padding: .75rem 1.25rem; background: #111C16; border-top: 1px solid #2D4637; }
@@ -167,7 +171,7 @@
             .row-actions > * { flex: 0 0 auto; min-height: 2.5rem; }
         }
 
-        /* Tablet: header một hàng, 6 mục chia đều */
+        /* Tablet: header một hàng, 7 mục chia đều */
         @media (min-width: 768px) {
             #hdrTop { display: flex; gap: .625rem; }
             #hdrBrand { margin-right: auto; }
@@ -179,7 +183,7 @@
 
         /* PC: tab nằm ngang, nút canh phải theo tiêu đề */
         @media (min-width: 1024px) {
-            #mainNavTabs { display: flex; }
+            #mainNavTabs { display: flex; flex-wrap: wrap; }
             #mainNavTabs .nav-tab-btn { position: static; flex-direction: row; min-height: 2.5rem; gap: .5rem; padding: .5rem 1rem; font-size: .875rem; white-space: nowrap; }
             #mainNavTabs .nav-tab-btn > i { font-size: .875rem; }
             #mainNavTabs #badgePendingTab { position: static; padding: 0 .5rem; font-size: .75rem; }
@@ -264,13 +268,16 @@
                 </div>
             </div>
 
-            <!-- 6 Main Navigation Tabs -->
+            <!-- 7 Main Navigation Tabs -->
             <nav id="mainNavTabs">
                 <button type="button" data-tab="staff" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-id-card-clip"></i> Nhân viên
                 </button>
                 <button type="button" data-tab="schedule" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-calendar-week"></i> Lịch & ca làm
+                </button>
+                <button type="button" data-tab="attendance" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode"></i> Chấm công
                 </button>
                 <button type="button" data-tab="events" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-martini-glass-citrus"></i> Sự kiện
@@ -367,6 +374,49 @@
                     </table>
                 </div>
             </div>
+        </section>
+
+        <!-- ==================== CHẤM CÔNG ==================== -->
+        <section id="panel-attendance" class="tab-panel hidden space-y-5">
+            <div class="speakeasy-card rounded-2xl p-4 sm:p-5 sec-head">
+                <div>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-core-gold tracking-wide">Chấm Công Trong Ngày</h2>
+                    <p id="attSubText" class="text-xs text-core-creamDim mt-1"></p>
+                </div>
+                <div id="attHeaderActions" class="cta-bar"></div>
+            </div>
+            <div id="attSyncWarn" class="hidden p-3 rounded-xl bg-core-amber/15 border border-core-amber/45 text-xs text-core-cream">
+                <i class="fa-solid fa-triangle-exclamation text-core-amber mr-1"></i>Máy này chưa bật đồng bộ. Lượt chấm công từ điện thoại khác sẽ không hiện ở đây cho tới khi Chủ quán cài Đồng bộ nhiều máy.
+            </div>
+
+            <div id="attManagerView" class="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-5 items-start">
+                <div class="speakeasy-card rounded-2xl p-4 sm:p-5 text-center space-y-3">
+                    <h3 class="font-display text-base font-bold text-core-gold">Mã QR Chấm Công</h3>
+                    <div id="attQrBox" data-notr class="mx-auto w-full max-w-[280px] aspect-square rounded-xl bg-white overflow-hidden flex items-center justify-center"></div>
+                    <p class="text-[11px] text-core-creamDim">Mã tự đổi mỗi 30 giây nên ảnh chụp lại sẽ mau hết hạn.</p>
+                </div>
+                <div class="speakeasy-card rounded-2xl p-4 sm:p-5 space-y-3 min-w-0">
+                    <h3 class="font-display text-base font-bold text-core-gold">Danh Sách Chấm Công</h3>
+                    <div id="attSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                    <div class="grid grid-cols-2 xl:grid-cols-4 gap-2.5">
+                        <input type="text" id="attSearch" placeholder="Tìm tên, mã NV..." class="bg-core-deep border border-core-gold/35 rounded-xl px-3 py-2 min-h-[2.75rem] text-xs text-core-cream focus:outline-none focus:border-core-gold w-full min-w-0">
+                        <input type="date" id="attDate" class="bg-core-deep border border-core-gold/35 rounded-xl px-3 py-2 min-h-[2.75rem] text-xs text-core-cream focus:outline-none focus:border-core-gold w-full min-w-0">
+                        <select id="attStatus" class="bg-core-deep border border-core-gold/35 rounded-xl px-3 py-2 min-h-[2.75rem] text-xs text-core-cream focus:outline-none focus:border-core-gold w-full min-w-0">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="early">Đến sớm</option>
+                            <option value="ontime">Đúng giờ</option>
+                            <option value="late">Đi muộn</option>
+                            <option value="verylate">Muộn từ 10 phút</option>
+                            <option value="offplan">Ngoài lịch</option>
+                            <option value="absent">Chưa chấm công</option>
+                        </select>
+                        <select id="attShift" class="bg-core-deep border border-core-gold/35 rounded-xl px-3 py-2 min-h-[2.75rem] text-xs text-core-cream focus:outline-none focus:border-core-gold w-full min-w-0"></select>
+                    </div>
+                    <div id="attList" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div id="attStaffView" class="hidden space-y-5"></div>
         </section>
 
         <!-- ==================== TAB 3: SỰ KIỆN / EVENT ==================== -->
@@ -507,7 +557,8 @@
                     events: [],
                     notifications: [],
                     pendingRequests: [],
-                    history: []
+                    history: [],
+                    attendance: []
                 };
             }
 
@@ -575,10 +626,9 @@
                 if (!time24 || !time24.includes(':')) return time24 || '';
                 const parts = time24.split(':');
                 const h = parseInt(parts[0], 10);
-                if (h === 0) return '0AM';
-                if (h === 12) return '12PM';
-                if (h > 12) return (h - 12) + 'PM';
-                return h + 'AM';
+                const m = parts[1] && parts[1] !== '00' ? ':' + parts[1] : '';
+                if (h >= 12) return (h === 12 ? 12 : h - 12) + m + 'PM';
+                return h + m + 'AM';
             }
 
             function nowFormatted() {
@@ -1076,7 +1126,7 @@
                     return;
                 }
 
-                const sorted = [...visibleList].sort((a, b) => (a.status === 'pending' ? -1 : 1));
+                const sorted = [...visibleList].sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1));
                 container.innerHTML = sorted.map(req => {
                     const isStaffReq = req.requesterRole === 'staff' && String(req.actionType).indexOf('PROF_') !== 0;
                     const isPending = req.status === 'pending';
@@ -1216,6 +1266,7 @@
                 renderEvents();
                 renderPendingQueue();
                 renderHistoryAndRestore();
+                renderAttendance();
             }
 
             // ==================== WORKFLOW ACTIONS & MODALS ====================
@@ -1574,7 +1625,7 @@
                 if (role !== 'owner' && role !== 'manager') return;
                 const isEdit = Boolean(eventId);
                 const ev = isEdit ? state.events.find(e => e.id === eventId) : null;
-                const todayIso = new Date().toISOString().slice(0, 10);
+                const todayIso = isoDate(new Date());
 
                 openModal(isEdit ? `Chỉnh Sửa Sự Kiện: ${ev.name}` : 'Tạo Chương Trình / Sự Kiện Mới', `
                     <form id="formEventSubmit" data-event-id="${isEdit ? escapeHTML(ev.id) : ''}" class="space-y-3 text-xs">
@@ -1713,6 +1764,7 @@
                 if (navTab) {
                     activeMainTab = navTab.getAttribute('data-tab');
                     renderHeaderAndRole();
+                    renderAttendance();
                     window.scrollTo({ top: 0 });
                     return;
                 }
@@ -1777,6 +1829,7 @@
                 if (target.closest('#btnFactoryReset')) {
                     if (!window.confirm('Khôi phục toàn bộ dữ liệu vận hành về trạng thái trống ban đầu?')) return;
                     state = createDefaultData();
+                    state.attendanceResetAt = Date.now();
                     saveState();
                     renderAll();
                     showToast('Đã làm sạch dữ liệu vận hành về mặc định!', 'success');
@@ -2541,6 +2594,7 @@
 
             state.accounts = state.accounts || [];
             state.profiles = state.profiles || {};
+            state.attendance = state.attendance || [];
             state.accounts = state.accounts.filter(a => a.email);
             function gClientId() {
                 let v = '';
@@ -2648,7 +2702,7 @@
             try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'vi'; } catch (err) {}
             const DAYS_EN = { 'Thứ 2': 'Mon', 'Thứ 3': 'Tue', 'Thứ 4': 'Wed', 'Thứ 5': 'Thu', 'Thứ 6': 'Fri', 'Thứ 7': 'Sat', 'Chủ Nhật': 'Sun' };
             const EN = {
-                'Nhân viên': 'Staff', 'Lịch & ca làm': 'Schedule & Shifts', 'Sự kiện': 'Events', 'Chờ duyệt': 'Pending', 'Lịch sử': 'History', 'Cài đặt': 'Settings',
+                'Nhân viên': 'Staff', 'Chấm công': 'Check-in', 'Quét QR chấm công': 'Scan QR to check in', 'Lịch & ca làm': 'Schedule & Shifts', 'Sự kiện': 'Events', 'Chờ duyệt': 'Pending', 'Lịch sử': 'History', 'Cài đặt': 'Settings',
                 'Thông Báo Chủ Quán': 'Owner Notifications', 'Chủ Quán': 'Owner', 'Nhân Viên': 'Staff', 'Manager': 'Manager', 'Chủ quán': 'Owner',
                 'Danh Sách Thẻ Định Danh Nhân Sự': 'Staff ID Cards',
                 'Bấm vào từng thẻ để xem thông tin hồ sơ. Mục tiền lương được bảo mật riêng theo từng tài khoản (chỉ chính chủ, Manager và Chủ quán được xem).': 'Tap a card to view details. Salary figures are kept private per account (visible only to the cardholder, Manager and Owner).',
@@ -2674,6 +2728,48 @@
                 'Đồng bộ nhiều máy': 'Multi-device Sync', 'Tài khoản & phân quyền': 'Accounts & Permissions', 'Hồ sơ': 'Profile', 'Tạo tài khoản mới': 'Create new account',
                 'Thông tin Chủ Quán': 'Owner Information', 'Bảo mật tài khoản': 'Account Security', 'Đăng xuất': 'Sign out',
                 'Hồ sơ cá nhân': 'Personal Profile', 'Liên hệ & tài khoản cá nhân': 'Contacts & Personal Accounts', 'QR thanh toán cá nhân': 'Personal Payment QR',
+                "Không phận sự miễn click!": "Authorized personnel only!",
+                "Chấm Công Trong Ngày": "Today's Attendance",
+                "Nhân viên quét mã QR bên dưới để chấm công. Danh sách tự cập nhật.": "Staff scan the QR code below to check in. The list updates automatically.",
+                "Bấm Quét QR rồi hướng camera vào mã trên máy của Chủ quán / Manager.": "Tap Scan QR, then point the camera at the code on the Owner's / Manager's device.",
+                "Máy này chưa bật đồng bộ. Lượt chấm công từ điện thoại khác sẽ không hiện ở đây cho tới khi Chủ quán cài Đồng bộ nhiều máy.": "Sync is off on this device. Check-ins from other phones will not appear here until the Owner sets up Multi-device Sync.",
+                "Mã QR Chấm Công": "Check-in QR Code",
+                "Mã tự đổi mỗi 30 giây nên ảnh chụp lại sẽ mau hết hạn.": "The code changes every 30 seconds, so screenshots expire quickly.",
+                "Danh Sách Chấm Công": "Attendance List",
+                "Tìm tên, mã NV...": "Search name, staff ID...",
+                "Tất cả trạng thái": "All statuses",
+                "Tất cả ca": "All shifts",
+                "Đến sớm": "Early",
+                "Đúng giờ": "On time",
+                "Đi muộn": "Late",
+                "Muộn từ 10 phút": "10+ min late",
+                "Ngoài lịch": "Unscheduled",
+                "Chưa chấm công": "Not checked in",
+                "Đã chấm công": "Checked in",
+                "Sớm / đúng giờ": "Early / on time",
+                "Vừa đúng giờ": "Right on time",
+                "Không có ca trong lịch": "No scheduled shift",
+                "Không có kết quả khớp bộ lọc.": "No results match the filters.",
+                "Chưa có dữ liệu chấm công cho ngày này.": "No attendance data for this day.",
+                "Ca hôm nay của bạn": "Your shift today",
+                "Lịch sử chấm công của bạn": "Your check-in history",
+                "Hôm nay bạn không có ca trong lịch.": "You have no shift scheduled today.",
+                "Bạn chưa có lượt chấm công nào.": "No check-ins yet.",
+                "Tài khoản của bạn chưa được liên kết với thẻ nhân sự nào. Vui lòng nhờ Chủ quán liên kết trong mục Cài đặt.": "Your account is not linked to a staff card yet. Ask the Owner to link it in Settings.",
+                "Đang mở camera...": "Opening camera...",
+                "Đưa mã QR vào giữa khung hình.": "Center the QR code in the frame.",
+                "Camera không mở? Chụp ảnh mã QR": "Camera not opening? Take a photo of the QR",
+                "Không mở được camera. Hãy cấp quyền camera cho trang (cần địa chỉ HTTPS), hoặc dùng nút chụp ảnh bên dưới.": "Cannot open the camera. Allow camera access (HTTPS required) or use the photo button below.",
+                "Mã QR đã hết hạn. Hãy quét mã đang hiện trên màn hình, không dùng ảnh chụp cũ.": "This QR code has expired. Scan the code currently on screen.",
+                "Máy này chưa nhận ra mã của quán. Kiểm tra đồng bộ dữ liệu rồi quét lại.": "This device does not recognise the code yet. Check data sync and scan again.",
+                "Đây không phải mã chấm công của quán.": "This is not a check-in code of this bar.",
+                "Không đọc được mã QR trong ảnh. Hãy chụp rõ và đủ cả mã.": "No QR code found in the photo. Capture the whole code clearly.",
+                "Không đọc được ảnh.": "Cannot read the image.",
+                "Không tải được thư viện tạo mã QR. Kiểm tra mạng rồi tải lại trang.": "The QR library failed to load. Check the network and reload.",
+                "Chấm công thành công": "Check-in successful",
+                "Bạn đã chấm công rồi": "You already checked in",
+                "Giờ chấm:": "Checked in at:",
+                "Đóng": "Close",
                 'Khu vực cài đặt Chủ Quán': 'Owner Settings Area', 'Khóa lại khu vực thiết lập': 'Lock settings area'
             };
             const VIX = {
@@ -2684,11 +2780,13 @@
                 ['Sync Endpoint', 'Địa chỉ đồng bộ'], ['Google Sign-In', 'Đăng nhập Google'], ['thưởng/tips', 'thưởng/tiền boa'], ['Nickname', 'Biệt danh'], ['nickname', 'biệt danh'], ['Token', 'Mã truy cập']
             ].sort((a, b) => b[0].length - a[0].length);
             const VIRX = [[/\bPending\b/g, 'chờ duyệt'], [/\bRestore\b/g, 'Khôi phục'], [/\brestore\b/g, 'khôi phục'], [/\bEvents?\b/g, 'sự kiện'], [/\bMANAGER\b/g, 'QUẢN LÝ'], [/\bManager\b/g, 'Quản lý'], [/\bNV\b/g, 'nhân sự']];
-            const TIMERE = /\b(\d{1,2})(AM|PM)\b/g;
+            const TIMERE = /\b(\d{1,2})(:\d{2})?(AM|PM)\b/g;
             const DAYRE = /Thứ [2-7]|Chủ Nhật/g;
 
             function enFix(o) {
-                return o.replace(DAYRE, d => DAYS_EN[d]).replace(/\((\d+) ca\)/g, '($1 shifts)').replace(/Tổng (\d+) ca/g, 'Total $1 shifts').replace(TIMERE, (m, h, ap) => (h === '0' ? '12' : h) + ap);
+                return o.replace(DAYRE, d => DAYS_EN[d]).replace(/\((\d+) ca\)/g, '($1 shifts)').replace(/Tổng (\d+) ca/g, 'Total $1 shifts').replace(TIMERE, (m, h, min, ap) => (h === '0' ? '12' : h) + (min || '') + ap)
+                    .replace(/(^|• )Muộn (\d+) phút$/, '$1$2 min late').replace(/(^|• )Sớm (\d+) phút$/, '$1$2 min early')
+                    .replace(/vào ca (\d{2}:\d{2})/gi, 'shift starts $1').replace(/bạn chấm lúc/, 'you checked in at').replace(/^Ca Mở Quán(?= •)/, 'Opening Shift').replace(/^Ca Đêm \(Cuối tuần \/ Event\)(?= •)/, 'Late Shift (Weekend / Event)');
             }
             function trCore(c) {
                 if (EN[c] !== undefined) return enFix(EN[c]);
@@ -2699,7 +2797,7 @@
                 let o = c;
                 for (const [a, b] of VIPH) { if (o.indexOf(a) !== -1) o = o.split(a).join(b); }
                 for (const [re, b] of VIRX) o = o.replace(re, b);
-                return o.replace(TIMERE, (m, h, ap) => { let n = +h; if (ap === 'PM' && n < 12) n += 12; if (ap === 'AM' && n === 12) n = 0; return String(n).padStart(2, '0') + ':00'; });
+                return o.replace(TIMERE, (m, h, min, ap) => { let n = +h; if (ap === 'PM' && n < 12) n += 12; if (ap === 'AM' && n === 12) n = 0; return String(n).padStart(2, '0') + (min || ':00'); });
             }
             function trText(s) {
                 const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
@@ -2850,8 +2948,8 @@
             function syncStatusHtml() { return 'Lần đồng bộ gần nhất: ' + esc(syncCfg.last || 'chưa có') + (syncCfg.err ? ' • Lỗi gần nhất: ' + esc(syncCfg.err) : ''); }
             function updateSyncStatus() { const el = $('syncStatus'); if (el) el.innerHTML = syncStatusHtml(); }
 
-            const KEYED = { accounts: 'id', staff: 'id', events: 'id', notifications: 'id', pendingRequests: 'id', history: 'id', shifts: 'id', operatingHours: 'dayIndex' };
-            const FRONT = ['events', 'notifications', 'pendingRequests', 'history'];
+            const KEYED = { accounts: 'id', staff: 'id', events: 'id', notifications: 'id', pendingRequests: 'id', history: 'id', attendance: 'id', shifts: 'id', operatingHours: 'dayIndex' };
+            const FRONT = ['events', 'notifications', 'pendingRequests', 'history', 'attendance'];
             function pickItem(b, l, r, locNewer) {
                 const sb = b === undefined ? null : stable(b), sl = l === undefined ? null : stable(l), sr = r === undefined ? null : stable(r);
                 if (sl === sr) return l;
@@ -2929,6 +3027,11 @@
                         else if (sb !== null && sr === sb) { push = true; }
                         else { result = mergeState(base, loc, rem, (loc.updatedAt || 0) >= (rem.updatedAt || 0)); push = true; }
                     }
+                    if (hasRem && hasLocal && mode !== 'pull' && mode !== 'push') {
+                        result = Object.assign({}, result, attMergeSync(loc, rem));
+                        if (contentOf(result) !== contentOf(rem)) push = true;
+                        if (contentOf(result) === contentOf(loc)) result = loc;
+                    }
                     if (fbOld) push = true;
                     if (result !== loc && !applyRemote(result, true)) throw new Error('Dữ liệu không hợp lệ');
                     const fin = syncPayload();
@@ -2977,6 +3080,7 @@
                 applyingRemote = true;
                 Object.assign(state, o, keep, { version: 5 });
                 state.profiles = state.profiles || {};
+                state.attendance = state.attendance || [];
                 state.accounts = (state.accounts || []).filter(a => a.email);
                 lastHash = contentOf(syncPayload());
                 saveState();
@@ -3576,6 +3680,376 @@
                     }
                 }
             });
+
+            // ==================== CHẤM CÔNG (QR) ====================
+            const ATT_STEP = 30000;        // mã QR đổi mỗi 30 giây
+            const ATT_TOLERANCE = 2;       // chấp nhận lệch tối đa 2 nhịp (đồng hồ 2 máy lệch nhẹ)
+            const ATT_CUTOFF_HOUR = 6;     // trước 06:00 vẫn tính là ca của đêm hôm trước
+            const ATT_KEEP_DAYS = 90;
+            const ATT_STATUS = {
+                early:    { label: 'Đến sớm',       cls: 'bg-sky-500/15 text-sky-300 border-sky-500/40',             icon: 'fa-fire',                 msg: 'Chúc mừng bạn, trái tim của bạn thật cháy bỏng' },
+                ontime:   { label: 'Đúng giờ',      cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', icon: 'fa-circle-check',         msg: 'Chúc mừng bạn, bạn đang tiến bộ từng ngày' },
+                late:     { label: 'Đi muộn',       cls: 'bg-core-amber/20 text-core-cream border-core-amber/50',    icon: 'fa-hourglass-half',       msg: 'Cố lên nhé, hãy tiến bộ mỗi ngày bằng những chấm công đúng giờ thôi nhé <3' },
+                verylate: { label: 'Muộn từ 10 phút', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40',       icon: 'fa-triangle-exclamation', msg: 'Đ*t m*, muộn nữa là chịu đấy, tụt lùi đấy.' },
+                offplan:  { label: 'Ngoài lịch',    cls: 'bg-core-card text-core-goldLight border-core-gold/40',     icon: 'fa-calendar-xmark',       msg: 'Đã ghi nhận chấm công. Hôm nay bạn không có ca trong lịch.' },
+                absent:   { label: 'Chưa chấm công', cls: 'bg-core-deep text-core-creamDim border-core-border',      icon: 'fa-clock',                msg: '' }
+            };
+            let attFilterDate = '';        // '' = hôm nay
+            let attDrawnQr = '';
+            let attScan = null;            // phiên quét camera đang mở
+
+            const pad2 = n => String(n).padStart(2, '0');
+            const isoDate = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+            const hhmm = min => `${pad2(Math.floor(min / 60) % 24)}:${pad2(min % 60)}`;
+
+            function attBizDay(now) {
+                const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                if (now.getHours() < ATT_CUTOFF_HOUR) base.setDate(base.getDate() - 1);
+                return { base, iso: isoDate(base), dayIdx: (base.getDay() + 6) % 7 };
+            }
+            function attParseRange(text) {
+                const m = String(text || '').match(/(\d{1,2})\s*[:h]\s*(\d{2})?\s*[-–—]\s*(\d{1,2})\s*[:h]\s*(\d{2})?/i);
+                if (!m) return null;
+                let start = (+m[1] % 24) * 60 + (+m[2] || 0);
+                let end = (+m[3] % 24) * 60 + (+m[4] || 0);
+                if (start < ATT_CUTOFF_HOUR * 60) start += 1440;
+                while (end <= start) end += 1440;
+                return { start, end };
+            }
+            // Các ca nối tiếp nhau được gộp thành một lượt, chỉ chấm công một lần
+            function attBlocks(staffId, dayIdx) {
+                const list = state.shifts
+                    .filter(sh => (state.schedule[`${sh.id}_${dayIdx}`] || []).includes(staffId))
+                    .map(sh => ({ sh, r: attParseRange(sh.timeRange) }))
+                    .filter(x => x.r)
+                    .sort((a, b) => a.r.start - b.r.start);
+                const blocks = [];
+                list.forEach(({ sh, r }) => {
+                    const last = blocks[blocks.length - 1];
+                    if (last && r.start <= last.end) {
+                        last.end = Math.max(last.end, r.end); last.ids.push(sh.id); last.names.push(sh.name);
+                    } else blocks.push({ start: r.start, end: r.end, ids: [sh.id], names: [sh.name] });
+                });
+                return blocks;
+            }
+            const attRecordsOf = (date, staffId) => state.attendance.filter(r => r.date === date && (!staffId || r.staffId === staffId));
+            const attCovers = (rec, block) => (rec.shiftIds || []).some(id => block.ids.includes(id));
+            function attClassify(diffMin) {
+                if (diffMin <= -5) return 'early';
+                if (diffMin < 1) return 'ontime';
+                if (diffMin < 10) return 'late';
+                return 'verylate';
+            }
+            function attCheckIn(staffId, now) {
+                const st = findStaff(staffId);
+                if (!st) return null;
+                const day = attBizDay(now);
+                const nowMin = (now - day.base) / 60000;
+                const mine = attRecordsOf(day.iso, staffId);
+                const block = attBlocks(staffId, day.dayIdx).find(b => nowMin < b.end);
+                const done = block ? mine.find(r => attCovers(r, block)) : mine[0];
+                if (done) return { duplicate: true, record: done };
+
+                const diffMin = block ? Math.floor(nowMin - block.start) : null;
+                const record = {
+                    id: `ATT-${day.iso}-${staffId}-${block ? block.ids[0] : 'ngoai'}`,
+                    date: day.iso, staffId, staffName: st.name,
+                    shiftIds: block ? block.ids : [],
+                    shiftName: block ? block.names.join(' + ') : '',
+                    shiftStart: block ? hhmm(block.start) : '',
+                    ts: now.getTime(), time: `${pad2(now.getHours())}:${pad2(now.getMinutes())}`,
+                    diffMin, status: block ? attClassify(diffMin) : 'offplan'
+                };
+                state.attendance.unshift(record);
+                state.attendance = state.attendance.filter(r => r.ts > Date.now() - ATT_KEEP_DAYS * 864e5);
+                saveState();
+                return { duplicate: false, record };
+            }
+
+            // Gộp dữ liệu chấm công giữa các máy: chỉ cộng thêm, không để máy này ghi đè mất lượt của máy kia
+            function attMergeSync(loc, rem) {
+                const resetAt = Math.max(loc.attendanceResetAt || 0, rem.attendanceResetAt || 0);
+                const floor = Math.max(resetAt, Date.now() - ATT_KEEP_DAYS * 864e5);
+                const map = new Map();
+                (rem.attendance || []).concat(loc.attendance || []).forEach(r => {
+                    const old = map.get(r.id);
+                    if (r.ts > floor && (!old || r.ts < old.ts)) map.set(r.id, r);
+                });
+                const out = { attendance: Array.from(map.values()).sort((a, b) => b.ts - a.ts || a.id.localeCompare(b.id)) };
+                if (resetAt) out.attendanceResetAt = resetAt;
+                const secret = rem.attendanceSecret || loc.attendanceSecret;
+                if (secret) out.attendanceSecret = secret;
+                return out;
+            }
+
+            // ---- Mã QR động ----
+            function attHash(text) {
+                let a = 0x811c9dc5, b = 0x1000193;
+                for (let i = 0; i < text.length; i++) {
+                    a = Math.imul(a ^ text.charCodeAt(i), 0x01000193) >>> 0;
+                    b = Math.imul(b ^ text.charCodeAt(text.length - 1 - i), 0x85ebca6b) >>> 0;
+                }
+                return a.toString(36) + b.toString(36);
+            }
+            const attWindow = () => Math.floor(Date.now() / ATT_STEP);
+            const attPayload = w => `TCATT1|${w}|${attHash(state.attendanceSecret + '|' + w)}`;
+            function attVerify(text) {
+                const p = String(text || '').split('|');
+                if (p.length !== 3 || p[0] !== 'TCATT1') return 'invalid';
+                if (!state.attendanceSecret || p[2] !== attHash(state.attendanceSecret + '|' + p[1])) return 'unknown';
+                return Math.abs(attWindow() - Number(p[1])) <= ATT_TOLERANCE ? 'ok' : 'expired';
+            }
+            function attDrawQr() {
+                const box = $('attQrBox');
+                if (!box || activeMainTab !== 'attendance' || !curAcc() || state.currentRole === 'staff') return;
+                if (typeof window.qrcode !== 'function') {
+                    box.innerHTML = '<p class="text-xs text-rose-600 text-center p-4">Không tải được thư viện tạo mã QR. Kiểm tra mạng rồi tải lại trang.</p>';
+                    attDrawnQr = '';
+                    return;
+                }
+                if (!state.attendanceSecret) {
+                    state.attendanceSecret = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
+                    saveState();
+                }
+                const payload = attPayload(attWindow());
+                if (payload === attDrawnQr && box.firstElementChild) return;
+                const qr = window.qrcode(0, 'M');
+                qr.addData(payload);
+                qr.make();
+                box.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 16, scalable: true });
+                attDrawnQr = payload;
+            }
+
+            // ---- Giao diện ----
+            const attBadge = key => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border whitespace-nowrap ${ATT_STATUS[key].cls}">${ATT_STATUS[key].label}</span>`;
+            const attDiffText = r => r.diffMin === null || r.diffMin === undefined ? '' : (r.diffMin > 0 ? `Muộn ${r.diffMin} phút` : (r.diffMin < 0 ? `Sớm ${-r.diffMin} phút` : 'Vừa đúng giờ'));
+            const attDateVN = iso => iso.split('-').reverse().join('/');
+
+            function attRows(date) {
+                const today = attBizDay(new Date());
+                const rows = attRecordsOf(date).map(r => ({ ...r, name: (findStaff(r.staffId) || {}).name || r.staffName }));
+                // Người có ca nhưng chưa quét: chỉ tính cho hôm nay vì lịch tuần có thể đã đổi với ngày cũ
+                if (date === today.iso) {
+                    state.staff.forEach(s => {
+                        attBlocks(s.id, today.dayIdx).forEach(b => {
+                            if (rows.some(r => r.staffId === s.id && attCovers(r, b))) return;
+                            rows.push({ staffId: s.id, name: s.name, shiftIds: b.ids, shiftName: b.names.join(' + '), shiftStart: hhmm(b.start), time: '', diffMin: null, status: 'absent', ts: 0 });
+                        });
+                    });
+                }
+                return rows.sort((a, b) => b.ts - a.ts || a.name.localeCompare(b.name, 'vi'));
+            }
+
+            function renderAttendanceList() {
+                const listEl = $('attList');
+                if (!listEl) return;
+                const today = attBizDay(new Date()).iso;
+                const date = attFilterDate || today;
+                if ($('attDate') !== document.activeElement) $('attDate').value = date;
+
+                const shiftSel = $('attShift'), keep = shiftSel.value;
+                const opts = '<option value="">Tất cả ca</option>' + state.shifts.map(sh => `<option value="${esc(sh.id)}">${esc(sh.name)}</option>`).join('');
+                if (shiftSel.dataset.opts !== opts) { shiftSel.innerHTML = opts; shiftSel.dataset.opts = opts; shiftSel.value = keep; if (shiftSel.selectedIndex < 0) shiftSel.value = ''; }
+
+                const all = attRows(date);
+                const n = k => all.filter(r => r.status === k).length;
+                $('attSummary').innerHTML = [
+                    ['Đã chấm công', all.length - n('absent'), 'text-core-gold'],
+                    ['Sớm / đúng giờ', n('early') + n('ontime'), 'text-emerald-400'],
+                    ['Đi muộn', n('late') + n('verylate'), 'text-core-amber'],
+                    ['Chưa chấm công', n('absent'), 'text-core-cream']
+                ].map(([l, v, c]) => `<div class="p-3 rounded-xl bg-core-deep border border-core-border"><div class="text-[11px] text-core-creamDim">${l}</div><div class="font-display text-xl font-bold ${c}">${v}</div></div>`).join('');
+
+                const kw = $('attSearch').value.toLowerCase().trim();
+                const status = $('attStatus').value, shift = shiftSel.value;
+                const rows = all.filter(r =>
+                    (!kw || r.name.toLowerCase().includes(kw) || r.staffId.toLowerCase().includes(kw)) &&
+                    (!status || r.status === status) &&
+                    (!shift || (r.shiftIds || []).includes(shift))
+                );
+                listEl.innerHTML = rows.length ? rows.map(r => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-core-deep border border-core-border">
+                        <div class="flex items-center gap-3 min-w-0">
+                            ${staffAvatarHtml(findStaff(r.staffId) || { id: r.staffId, name: r.name }, 40)}
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-core-cream truncate" data-notr>${esc(r.name)}</div>
+                                <div class="text-[11px] text-core-creamDim">${r.shiftName ? esc(r.shiftName) + ' • vào ca ' + r.shiftStart : 'Không có ca trong lịch'}</div>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0 space-y-1">
+                            <div class="text-sm font-bold text-core-gold tabular-nums">${r.time || '--:--'}</div>
+                            ${attBadge(r.status)}
+                            ${attDiffText(r) ? `<div class="text-[11px] text-core-creamDim">${attDiffText(r)}</div>` : ''}
+                        </div>
+                    </div>`).join('')
+                    : `<div class="p-8 text-center text-xs text-core-creamDim">${all.length ? 'Không có kết quả khớp bộ lọc.' : 'Chưa có dữ liệu chấm công cho ngày này.'}</div>`;
+            }
+
+            function renderAttendance() {
+                if (!$('panel-attendance')) return;
+                const isStaff = state.currentRole === 'staff';
+                $('attManagerView').classList.toggle('hidden', isStaff);
+                $('attStaffView').classList.toggle('hidden', !isStaff);
+                $('attSubText').textContent = isStaff
+                    ? 'Bấm Quét QR rồi hướng camera vào mã trên máy của Chủ quán / Manager.'
+                    : 'Nhân viên quét mã QR bên dưới để chấm công. Danh sách tự cập nhật.';
+                const me = isStaff ? findStaff(state.activeStaffId) : null;
+                $('attHeaderActions').innerHTML = me
+                    ? '<button type="button" id="btnAttScan" class="px-5 py-3 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-sm transition flex items-center gap-2 shadow"><i class="fa-solid fa-qrcode"></i> Quét QR chấm công</button>'
+                    : '';
+
+                const warn = $('attSyncWarn');
+                warn.classList.toggle('hidden', !!syncCfg.endpoint);
+
+                if (!isStaff) { attDrawQr(); renderAttendanceList(); return; }
+                $('attQrBox').innerHTML = ''; attDrawnQr = '';
+                if (!me) {
+                    $('attStaffView').innerHTML = '<div class="speakeasy-card rounded-2xl p-6 text-xs text-core-creamDim">Tài khoản của bạn chưa được liên kết với thẻ nhân sự nào. Vui lòng nhờ Chủ quán liên kết trong mục Cài đặt.</div>';
+                    return;
+                }
+                const day = attBizDay(new Date());
+                const blocks = attBlocks(me.id, day.dayIdx), mine = attRecordsOf(day.iso, me.id);
+                const todayHtml = blocks.map(b => {
+                    const r = mine.find(x => attCovers(x, b));
+                    return `<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-core-deep border border-core-border">
+                        <div><div class="text-sm font-bold text-core-cream">${esc(b.names.join(' + '))}</div><div class="text-[11px] text-core-creamDim">Vào ca ${hhmm(b.start)}${r ? ' • bạn chấm lúc ' + r.time : ''}</div></div>
+                        ${attBadge(r ? r.status : 'absent')}
+                    </div>`;
+                }).join('') || '<p class="text-xs text-core-creamDim italic">Hôm nay bạn không có ca trong lịch.</p>';
+                const history = state.attendance.filter(r => r.staffId === me.id).slice(0, 14).map(r => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-core-deep border border-core-border">
+                        <div><div class="text-xs font-bold text-core-cream">${attDateVN(r.date)} • ${r.time}</div><div class="text-[11px] text-core-creamDim">${esc(r.shiftName || 'Không có ca trong lịch')}${attDiffText(r) ? ' • ' + attDiffText(r) : ''}</div></div>
+                        ${attBadge(r.status)}
+                    </div>`).join('') || '<p class="text-xs text-core-creamDim italic">Bạn chưa có lượt chấm công nào.</p>';
+                $('attStaffView').innerHTML = `
+                    <div class="speakeasy-card rounded-2xl p-4 sm:p-5 space-y-3"><h3 class="font-display text-base font-bold text-core-gold">Ca hôm nay của bạn</h3>${todayHtml}</div>
+                    <div class="speakeasy-card rounded-2xl p-4 sm:p-5 space-y-3"><h3 class="font-display text-base font-bold text-core-gold">Lịch sử chấm công của bạn</h3>${history}</div>`;
+            }
+
+            // ---- Quét QR bằng camera ----
+            function attStopScan() {
+                if (!attScan) return;
+                clearTimeout(attScan.timer);
+                if (attScan.stream) attScan.stream.getTracks().forEach(t => t.stop());
+                attScan = null;
+            }
+            function attSetScanMsg(text) { const el = $('attScanMsg'); if (el && el.textContent !== text) el.textContent = text; }
+
+            async function attDecode(source, width, height) {
+                if (!width || !height) return '';
+                const k = Math.min(1, 900 / Math.max(width, height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(width * k); c.height = Math.round(height * k);
+                const ctx = c.getContext('2d', { willReadFrequently: true });
+                ctx.drawImage(source, 0, 0, c.width, c.height);
+                if (typeof window.jsQR === 'function') {
+                    const hit = window.jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+                    return hit ? hit.data : '';
+                }
+                if ('BarcodeDetector' in window) {
+                    try { const hits = await new window.BarcodeDetector({ formats: ['qr_code'] }).detect(c); return hits.length ? hits[0].rawValue : ''; } catch (err) {}
+                }
+                return '';
+            }
+
+            async function attHandleCode(session, text) {
+                let result = attVerify(text);
+                if (result === 'unknown' && syncCfg.endpoint) { await syncNow(); result = attVerify(text); }
+                if (attScan !== session) return true;
+                if (result !== 'ok') {
+                    attSetScanMsg(result === 'expired' ? 'Mã QR đã hết hạn. Hãy quét mã đang hiện trên màn hình, không dùng ảnh chụp cũ.'
+                        : (result === 'unknown' ? 'Máy này chưa nhận ra mã của quán. Kiểm tra đồng bộ dữ liệu rồi quét lại.'
+                            : 'Đây không phải mã chấm công của quán.'));
+                    return false;
+                }
+                const out = attCheckIn(state.activeStaffId, new Date());
+                if (!out) return false;
+                attStopScan();
+                renderAttendance();
+                attShowResult(out);
+                if (!out.duplicate && autoOn()) syncNow();
+                return true;
+            }
+
+            function attShowResult(out) {
+                const r = out.record, s = ATT_STATUS[r.status];
+                openModal(out.duplicate ? 'Bạn đã chấm công rồi' : 'Chấm công thành công', `
+                    <div class="text-center space-y-4 py-2">
+                        <div class="w-20 h-20 mx-auto rounded-full border-2 flex items-center justify-center text-3xl ${s.cls}"><i class="fa-solid ${s.icon}"></i></div>
+                        ${out.duplicate ? '' : `<p id="attResultMsg" data-notr class="font-display text-xl font-bold text-core-cream leading-snug">${esc(s.msg)}</p>`}
+                        <p class="text-sm text-core-creamDim">Giờ chấm: <strong class="text-core-gold">${r.time}</strong>${r.shiftName ? ` • ${esc(r.shiftName)} (vào ca ${r.shiftStart})` : ''}</p>
+                        <div class="flex justify-center items-center gap-2">${attBadge(r.status)}<span class="text-xs text-core-creamDim">${attDiffText(r)}</span></div>
+                        <div class="form-actions justify-center"><button type="button" class="btn-cancel-modal px-6 py-2 rounded-xl bg-core-gold text-core-deep font-bold text-sm">Đóng</button></div>
+                    </div>`);
+            }
+
+            async function attOpenScanner() {
+                if (state.currentRole !== 'staff' || !findStaff(state.activeStaffId)) return;
+                openModal('Quét QR chấm công', `
+                    <div class="space-y-3 text-xs text-center">
+                        <video id="attVideo" playsinline muted autoplay class="w-full max-h-[55vh] rounded-xl bg-black object-cover"></video>
+                        <p id="attScanMsg" class="text-core-creamDim">Đang mở camera...</p>
+                        <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-core-card border border-core-gold/40 text-core-gold font-semibold cursor-pointer">
+                            <i class="fa-solid fa-camera"></i> Camera không mở? Chụp ảnh mã QR
+                            <input type="file" id="attPhoto" accept="image/*" capture="environment" class="hidden">
+                        </label>
+                    </div>`);
+                const session = attScan = { stream: null, timer: null };
+                if (autoOn()) syncNow();   // lấy lịch ca mới nhất trước khi chấm
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+                    if (attScan !== session) { stream.getTracks().forEach(t => t.stop()); return; }
+                    session.stream = stream;
+                    const video = $('attVideo');
+                    video.srcObject = stream;
+                    await video.play();
+                    attSetScanMsg('Đưa mã QR vào giữa khung hình.');
+                    const tick = async () => {
+                        if (attScan !== session) return;
+                        const text = await attDecode(video, video.videoWidth, video.videoHeight);
+                        if (attScan !== session) return;
+                        if (text && await attHandleCode(session, text)) return;
+                        session.timer = setTimeout(tick, 300);
+                    };
+                    tick();
+                } catch (err) {
+                    if (attScan === session) attSetScanMsg('Không mở được camera. Hãy cấp quyền camera cho trang (cần địa chỉ HTTPS), hoặc dùng nút chụp ảnh bên dưới.');
+                }
+            }
+
+            const _openModal = openModal;
+            openModal = function (title, html) { attStopScan(); _openModal(title, html); };
+            const _closeModal = closeModal;
+            closeModal = function () { attStopScan(); _closeModal(); };
+
+            document.addEventListener('click', e => { if (e.target.closest('#btnAttScan')) attOpenScanner(); });
+            ['input', 'change'].forEach(n => document.addEventListener(n, e => {
+                const id = e.target.id;
+                if (id === 'attDate') attFilterDate = e.target.value === attBizDay(new Date()).iso ? '' : e.target.value;
+                if (id === 'attDate' || id === 'attSearch' || id === 'attStatus' || id === 'attShift') renderAttendanceList();
+            }));
+            document.addEventListener('change', async e => {
+                if (e.target.id !== 'attPhoto' || !e.target.files[0] || !attScan) return;
+                const session = attScan, url = URL.createObjectURL(e.target.files[0]);
+                e.target.value = '';
+                try {
+                    const img = new Image();
+                    img.src = url;
+                    await img.decode();
+                    const text = await attDecode(img, img.naturalWidth, img.naturalHeight);
+                    if (!text) attSetScanMsg('Không đọc được mã QR trong ảnh. Hãy chụp rõ và đủ cả mã.');
+                    else await attHandleCode(session, text);
+                } catch (err) { attSetScanMsg('Không đọc được ảnh.'); }
+                finally { URL.revokeObjectURL(url); }
+            });
+
+            // Đổi mã QR đúng nhịp; sang ngày mới thì vẽ lại danh sách
+            let attLastDay = attBizDay(new Date()).iso;
+            setInterval(() => {
+                attDrawQr();
+                const d = attBizDay(new Date()).iso;
+                if (d !== attLastDay) { attLastDay = d; renderAttendance(); }
+            }, 1000);
 
             // Boot application safely on DOMContentLoaded
             window.addEventListener('DOMContentLoaded', function () { renderAll(); initAuth(); });
