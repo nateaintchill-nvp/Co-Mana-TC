@@ -469,7 +469,7 @@
                 </div>
                 <div id="historyHeaderActions" class="cta-bar"></div>
             </div>
-
+            <div id="historyFilterBar" class="flex flex-wrap gap-2"></div>
             <div id="historyListContainer" class="space-y-3.5"></div>
         </section>
 
@@ -1190,7 +1190,36 @@
                     `;
                 }).join('');
             }
-
+            // ---- Phân loại Lịch sử ----
+            let historyFilter = 'all';
+            const HISTORY_CATS = {
+                all:    { label: 'Tất cả',  icon: 'fa-layer-group' },
+                luong:  { label: 'Lương',   icon: 'fa-money-check-dollar' },
+                noibo:  { label: 'Nội bộ',  icon: 'fa-people-group' },
+                sukien: { label: 'Sự kiện', icon: 'fa-martini-glass-citrus' }
+            };
+            // Phân loại theo tiêu đề nên các ghi chép cũ cũng được chia mục
+            function historyCategory(h) {
+                const title = h.title || '';
+                if (/sự kiện|\bevent\b/i.test(title)) return 'sukien';
+                if (/trả lương|chốt lương|thưởng\/phạt/i.test(title)) return 'luong';
+                return 'noibo';
+            }
+            // "dd/mm/yyyy hh:mm" -> "yyyymmdd hh:mm" để sắp xếp
+            function historySortKey(h) {
+                const [date, time] = String(h.time || '').split(' ');
+                return date.split('/').reverse().join('') + ' ' + (time || '');
+            }
+            // Tiêu đề ngày: chỉ hiện khi sang ngày khác
+            function historyDayHeader(h, prev) {
+                const day = String(h.time || '').split(' ')[0];
+                if (prev && String(prev.time || '').split(' ')[0] === day) return '';
+                const y = new Date();
+                y.setDate(y.getDate() - 1);
+                const yesterday = `${String(y.getDate()).padStart(2, '0')}/${String(y.getMonth() + 1).padStart(2, '0')}/${y.getFullYear()}`;
+                const label = day === nowFormatted().split(' ')[0] ? 'Hôm nay' : (day === yesterday ? 'Hôm qua' : escapeHTML(day));
+                return `<h3 class="font-display text-sm font-bold text-core-goldLight pt-2">${label}</h3>`;
+            }
             // ==================== TAB 5 RENDER: HISTORY & RESTORE ====================
             function renderHistoryAndRestore() {
                 const role = state.currentRole;
@@ -1213,12 +1242,26 @@
                     ? state.history.filter(h => !/lương|Lương|₫|VND/i.test((h.title || '') + ' ' + (h.detail || '')))
                     : state.history;
 
-                if (visibleHistory.length === 0) {
+                                // Nhân viên không có mục Lương
+                const cats = Object.keys(HISTORY_CATS).filter(k => !(role === 'staff' && k === 'luong'));
+                if (!cats.includes(historyFilter)) historyFilter = 'all';
+                document.getElementById('historyFilterBar').innerHTML = cats.map(k => {
+                    const count = visibleHistory.filter(h => k === 'all' || historyCategory(h) === k).length;
+                    const on = k === historyFilter;
+                    return `<button type="button" data-cat="${k}" class="his-filter px-4 py-2 min-h-[2.75rem] rounded-xl text-xs font-bold border transition flex items-center gap-2 ${on ? 'bg-core-gold text-core-deep border-core-gold' : 'bg-core-card text-core-creamDim border-core-border hover:text-core-cream'}"><i class="fa-solid ${HISTORY_CATS[k].icon}"></i><span>${HISTORY_CATS[k].label}</span><span class="px-2 rounded-full bg-core-deep text-core-gold">${count}</span></button>`;
+                }).join('');
+
+                // Lọc theo mục, mới nhất lên đầu
+                const shown = visibleHistory
+                    .filter(h => historyFilter === 'all' || historyCategory(h) === historyFilter)
+                    .sort((a, b) => historySortKey(b).localeCompare(historySortKey(a)));
+
+                if (shown.length === 0) {
                     listEl.innerHTML = `<div class="speakeasy-card rounded-2xl p-10 text-center text-xs text-core-creamDim">Chưa có mốc lịch sử nào được ghi nhận.</div>`;
                     return;
                 }
 
-                listEl.innerHTML = visibleHistory.map(h => {
+                                listEl.innerHTML = shown.map((h, i) => {
                     const snap = h.snapshot;
                     const snapInfo = snap
                         ? `${snap.staff.length} nhân sự • ${snap.shifts.length} khung ca • ${snap.events.length} sự kiện`
@@ -1239,7 +1282,7 @@
                         }
                     }
 
-                    return `
+                                        return historyDayHeader(h, shown[i - 1]) + `
                         <div class="speakeasy-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -2161,7 +2204,13 @@
                     renderAll();
                     return;
                 }
-
+                // Lọc mục Lịch sử
+                const hisFilterBtn = target.closest('.his-filter');
+                if (hisFilterBtn) {
+                    historyFilter = hisFilterBtn.getAttribute('data-cat');
+                    renderHistoryAndRestore();
+                    return;
+                }
                 // History & Restore
                 if (target.closest('#btnManualSnapshot')) {
                     recordHistory('Tạo mốc sao lưu trạng thái thủ công', `Lưu toàn bộ ${state.staff.length} nhân sự, lịch tuần & giờ mở quán.`);
@@ -2313,7 +2362,11 @@
                     const st = findStaff(stId);
                     if (st) {
                         const fd = new FormData(form);
+                                                const oldBonus = Number(st.bonus) || 0;
                         st.bonus = parseInt(fd.get('bonus'), 10) || 0;
+                        if (st.bonus !== oldBonus) {
+                            recordHistory(`Điều chỉnh thưởng/phạt: ${st.name} (${st.id})`, `Từ ${formatVND(oldBonus)} thành ${formatVND(st.bonus)}.`);
+                        }
                         saveState();
                         renderStaffAndPayroll();
                         showStaffDetailModal(stId);
@@ -2770,6 +2823,7 @@
                 "Bạn đã chấm công rồi": "You already checked in",
                 "Giờ chấm:": "Checked in at:",
                 "Đóng": "Close",
+                                'Tất cả': 'All', 'Lương': 'Salary', 'Nội bộ': 'Internal', 'Hôm nay': 'Today', 'Hôm qua': 'Yesterday',
                 'Khu vực cài đặt Chủ Quán': 'Owner Settings Area', 'Khóa lại khu vực thiết lập': 'Lock settings area'
             };
             const VIX = {
