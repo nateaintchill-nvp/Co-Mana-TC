@@ -3893,7 +3893,7 @@
                 $('attSubText').textContent = isStaff
                     ? 'Bấm Quét QR rồi hướng camera vào mã trên máy của Chủ quán / Manager.'
                     : 'Nhân viên quét mã QR bên dưới để chấm công. Danh sách tự cập nhật.';
-                const me = isStaff ? findStaff(state.activeStaffId) : null;
+                const me = state.currentRole !== 'owner' ? findStaff(state.activeStaffId) : null;
                 $('attHeaderActions').innerHTML = me
                     ? '<button type="button" id="btnAttScan" class="px-5 py-3 rounded-xl bg-core-gold hover:bg-core-goldLight text-core-deep font-bold text-sm transition flex items-center gap-2 shadow"><i class="fa-solid fa-qrcode"></i> Quét QR chấm công</button>'
                     : '';
@@ -3984,7 +3984,7 @@
             }
 
             async function attOpenScanner() {
-                if (state.currentRole !== 'staff' || !findStaff(state.activeStaffId)) return;
+                if (state.currentRole === 'owner' || !findStaff(state.activeStaffId)) return;
                 openModal('Quét QR chấm công', `
                     <div class="space-y-3 text-xs text-center">
                         <video id="attVideo" playsinline muted autoplay class="w-full max-h-[55vh] rounded-xl bg-black object-cover"></video>
